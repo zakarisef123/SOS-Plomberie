@@ -26,7 +26,7 @@
      la vraie vidéo revient au premier toucher. */
   const mobile = matchMedia("(max-width:700px),(hover:none) and (pointer:coarse)").matches, format = matchMedia("(max-width:700px)").matches ? "-m" : "";
   /* Image du relais : Safari sait lire une vidéo MP4 comme une image, en pleine qualité ; les autres navigateurs reçoivent un WebP animé */
-  const VERSION = "?v=1"; let mp4 = !!format;
+  const VERSION = "?v=2"; let mp4 = !!format;
   const animer = (img, nom) => { const f = e => `/assets/video/${nom}${format}.${e}${VERSION}`; img.onerror = () => { mp4 = false; if (!img.src.includes(".webp")) img.src = f("webp"); }; img.src = f(mp4 ? "mp4" : "webp"); };
   $$("[data-hero],[data-film]").forEach(z => {
     const v = $("video", z), film = z.matches("[data-film]"), img = new Image();
