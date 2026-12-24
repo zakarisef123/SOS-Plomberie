@@ -10,7 +10,7 @@ from urllib.parse import quote
 from contenu import *
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = (os.environ.get("SITE_URL") or os.environ.get("URL") or "").rstrip("/")
+SITE = re.sub(r"^http://", "https://", (os.environ.get("SITE_URL") or os.environ.get("URL") or "").rstrip("/"))
 ANNEE = 2026
 DATE = "2026-12-24"   # date de dernière révision des textes (guides, sitemap, llms.txt)
 SEUIL_INDEX = 1000   # les communes plus petites ont leur page, mais elle n'est pas proposée à Google
@@ -270,7 +270,7 @@ def b_form(h2="Décrivez votre besoin", commune="", service=""):
 {ul(["Devis gratuit et sans engagement", "Prix annoncé avant les travaux", "Réponse 7 jours sur 7"])}
 <p class="demande__u"><b>L'eau coule en ce moment ?</b> Appelez : c'est plus rapide. Une photo de la panne à montrer ? Envoyez-la sur WhatsApp.</p><div class="actions">{appel()}{whatsapp()}</div></div>
 <form name="demande" method="POST" action="/merci/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="societe" aria-label="Demande d'intervention ou de devis">
-<input type="hidden" name="form-name" value="demande"><input type="hidden" name="subject" data-remove-prefix value="Nouvelle demande : {MARQUE} Finistère"><p class="cache" aria-hidden="true"><label>Ne pas remplir <input name="societe" tabindex="-1" autocomplete="off"></label></p>
+<input type="hidden" name="form-name" value="demande"><input type="hidden" name="subject" value="Nouvelle demande : {MARQUE} Finistère"><p class="cache" aria-hidden="true"><label>Ne pas remplir <input name="societe" tabindex="-1" autocomplete="off"></label></p>
 <p class="note">Les champs marqués d'une étoile <b class="etoile">*</b> sont obligatoires.</p>
 <fieldset class="partie"><legend>Vos coordonnées</legend>
 <div class="champ"><label for="f-nom">Nom et prénom {OB}</label><input id="f-nom" name="nom" autocomplete="name" required></div>
