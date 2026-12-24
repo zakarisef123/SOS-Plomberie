@@ -56,7 +56,8 @@ def km(a, b):
     return 12742 * math.asin(math.sqrt(h))
 def nb(n): return f"{n:,}".replace(",", "\u202f")
 
-def ico(n, c="ico"): return f'<svg class="{c}" aria-hidden="true"><use href="/assets/icones.svg#{n}"/></svg>'
+ICONES = {"phone", "search", "x", "menu", "chevron-down", "plus", "minus", "maximize", "arrow-right"}   # commandes seulement, aucun pictogramme décoratif
+def ico(n, c="ico"): return "" if n not in ICONES else f'<svg class="{c}" aria-hidden="true"><use href="/assets/icones.svg#{n}"/></svg>'
 def img(k, alt="", sizes="100vw", eager=False, cls=""):
     w, h = DIM[k]
     small = f"/assets/img/{k}-700.webp 700w, " if w > 700 else ""
@@ -77,13 +78,20 @@ def devis(txt="Demander un devis gratuit", service="", commune="", cls="btn btn-
 def lien(href, txt): return f'<a class="lien" href="{href}">{txt}{ico("arrow-right")}</a>'
 def faq_html(items, first=False):
     return '<div class="faq">' + "".join(f'<details name="faq"{" open" if first and i == 0 else ""}><summary>{E(q)}{ico("plus")}</summary><div><p>{E(r)}</p></div></details>' for i, (q, r) in enumerate(items)) + "</div>"
-def ul(items, cls="coches", i="check"): return f'<ul class="{cls}">' + "".join(f"<li>{ico(i)}<span>{E(x)}</span></li>" for x in items) + "</ul>"
+def ul(items, cls="coches", i="check"): return f'<ul class="{cls}">' + "".join(f"<li><span>{E(x)}</span></li>" for x in items) + "</ul>"
 
 # ------------------------------------------------------------------ gabarit
-NAV = [("/zones-intervention/", "Ma commune", "map-pin"), ("/tarifs/", "Tarifs", "euro"), ("/realisations/", "Réalisations", "image"),
-       ("/notre-entreprise/", "L'entreprise", "building-2"), ("/conseils/", "Conseils", "book-open"), ("/contact/", "Contact et devis", "mail")]
+NAV = [("/zones-intervention/", "Zones", "map-pin"), ("/tarifs/", "Tarifs", "euro"), ("/realisations/", "Réalisations", "image"),
+       ("/notre-entreprise/", "L'entreprise", "building-2"), ("/conseils/", "Conseils", "book-open"), ("/contact/", "Contact", "mail")]
 SVC_ICO = {"recherche-de-fuite": "droplets", "debouchage-canalisation": "toilet", "chauffe-eau": "heater", "installation-sanitaire": "shower-head",
            "degat-des-eaux": "umbrella", "renovation-salle-de-bain": "bath", "assainissement": "waves"}
+def sous_menu(cur):
+    return "".join(f'<a href="/{s["slug"]}/"{cur("/" + s["slug"] + "/")}><img src="/assets/img/{s["photo"]}-700.webp" width="64" height="64" loading="lazy" alt=""><span><b>{E(s["court"])}</b>{prix(s["slug"])}</span></a>' for s in SERVICES)
+def video(nom, classe, eager=False):
+    """Vidéo muette et décorative : une version légère sur mobile, une image fixe si l'on a réduit les animations."""
+    return (f'<video class="{classe}" muted loop playsinline width="1280" height="720" poster="/assets/video/{nom}.webp" aria-hidden="true" tabindex="-1" ' + ('autoplay preload="auto"' if eager else 'preload="none" loading="lazy"') + ">"
+            + f'<source src="/assets/video/{nom}-m.mp4" type="video/mp4" media="(max-width:700px)"><source src="/assets/video/{nom}.webm" type="video/webm"><source src="/assets/video/{nom}.mp4" type="video/mp4"></video>'
+            + ("<script>matchMedia('(prefers-reduced-motion: reduce)').matches&&document.currentScript.previousElementSibling.removeAttribute('autoplay')</script>" if eager else ""))
 def marque(clair=False):
     return (f'<a class="marque" href="/" aria-label="{MARQUE} Finistère, accueil"><img src="/assets/logo{"-clair" if clair else ""}.svg" width="130" height="130" alt="">'
             f'<span class="marque__t"><b>SOS</b><span>Plomberie</span><i>Finistère</i></span></a>')
@@ -109,7 +117,7 @@ def page(path, titre, desc, corps, *, ld=(), index=True, fil=(), nav="", wa="dan
 <title>{E(typo(titre))}</title>
 <meta name="description" content="{E(typo(desc))}">
 <meta name="robots" content="{"index, follow, max-snippet:-1, max-image-preview:large" if index else "noindex, follow"}">
-<meta name="theme-color" content="#0B5D51">
+<meta name="theme-color" content="#17212B">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="{MARQUE} Finistère">
@@ -126,13 +134,12 @@ def page(path, titre, desc, corps, *, ld=(), index=True, fil=(), nav="", wa="dan
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
-<header class="rail">
+<header class="haut"><div class="haut__g">
   {marque()}
-  {cherche("q1")}
-  <nav class="menu" aria-label="Navigation principale">{menu}</nav>
-  <div class="rail__b"><p>7 jours sur 7</p>{appel()}{whatsapp()}</div>
-</header>
-<div class="haut">{marque()}<button class="ouvrir" type="button" aria-haspopup="dialog">{ico("search")}<span>Chercher</span></button></div>
+  <nav class="nav" aria-label="Navigation principale"><a class="nav__u" href="/urgence-plombier/"{cur("/urgence-plombier/")}>Urgence</a><details class="nav__d"><summary{' class="la"' if act else ''}>Prestations{ico("chevron-down", "ico fl")}</summary><div>{sous_menu(cur)}<a class="nav__t" href="/prestations/"{cur("/prestations/")}>Toutes les prestations</a></div></details>{"".join(f'<a href="{u}"{cur(u)}>{n}</a>' for u, n, _ in NAV)}</nav>
+  <div class="haut__a"><button class="ouvrir" type="button" aria-haspopup="dialog" aria-label="Chercher un problème ou une commune">{ico("search")}</button><a class="btn btn--clair haut__w" href="https://wa.me/{WA_NUMERO}?text=@WA@" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_LOGO}</a>{appel()}</div>
+  <button class="ouvrir2" type="button" aria-haspopup="dialog">{ico("menu")}<span>Menu</span></button>
+</div></header>
 <dialog class="tiroir" aria-label="Menu">
   <div class="tiroir__h">{marque()}<button type="button" class="fermer" aria-label="Fermer le menu">{ico("x")}</button></div>
   {cherche("q2")}
@@ -152,7 +159,7 @@ def page(path, titre, desc, corps, *, ld=(), index=True, fil=(), nav="", wa="dan
     <p class="bas__l">© {ANNEE} {MARQUE}, un nom commercial de {SOCIETE}, SIRET {SIRET}. <a href="/mentions-legales/">Mentions légales</a> <a href="/confidentialite/">Confidentialité</a> <a href="/credits/">Crédits photos</a></p>
   </div>
 </footer>
-<nav class="barre" aria-label="Accès rapide"><a href="/prestations/"{cur("/prestations/")}>{ico("wrench")}Services</a><a href="/zones-intervention/"{cur("/zones-intervention/")}>{ico("map-pin")}Ma ville</a><a class="barre__a" href="{TEL_LIEN}">{ico("phone")}Appeler</a>{whatsapp(cls="barre__w")}<button type="button" class="ouvrir2" aria-haspopup="dialog">{ico("menu")}Menu</button></nav>
+<nav class="barre" aria-label="Nous joindre"><a class="barre__a" href="{TEL_LIEN}">{ico("phone")}Appeler</a>{whatsapp(cls="barre__w")}<a href="/contact/#demande">Devis</a></nav>
 </body>
 </html>
 """
@@ -177,7 +184,7 @@ def b_gestes(h2="Que se passe-t-il chez vous ?", tout=False):
     pans = "".join(f"""<div class="geste" role="tabpanel" id="g-{g['id']}" aria-labelledby="o-{g['id']}" tabindex="0">
       <h3>{E(g['nom'])}</h3><p class="geste__r">{E(g['resume'])}</p>
       <ol>{"".join(f"<li>{E(x)}</li>" for x in g['gestes'])}</ol>
-      <p class="geste__e">{ico("x")}<span>{E(g['eviter'])}</span></p>
+      <p class="geste__e"><span>{E(g['eviter'])}</span></p>
       <div class="actions">{appel("Appeler un plombier")}<a class="lien" href="/{g['lien']}/">Comment nous réparons{ico("arrow-right")}</a></div></div>""" for g in GESTES)
     return f"""<section class="bloc gestes" id="gestes"><div class="cadre">
 {titre(h2, "Choisissez votre situation. Nous vous disons quoi faire tout de suite, avant même d'appeler.")}
@@ -191,15 +198,32 @@ def b_services(h2="Nos sept métiers et leurs prix", p="", commune=""):
     return f"""<section class="bloc" id="prestations"><div class="cadre">{titre(h2, p or "Chacun a sa page : les signes à surveiller, notre méthode et les réponses à vos questions.")}
 <div class="index" data-index><ul>{lignes}</ul><div class="index__v">{vues}</div></div><p class="note">{E(PRIX_NOTE)} <a href="/tarifs/">Voir les tarifs</a></p></div></section>"""
 
-VAGUE = '<svg class="vague" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46c120-46 240-46 360 0s240 46 360 0 240-46 360 0 240 46 360 0v44H0z"/></svg>'
+def b_services_detail():
+    """Accueil : une photo et une présentation complète par métier."""
+    blocs = "".join(f"""<article class="metier" id="m-{s['slug']}"><a class="metier__i" href="/{s['slug']}/" tabindex="-1" aria-hidden="true">{img(s['photo'], "", "(min-width:1000px) 600px, 94vw")}</a>
+<div class="metier__t"><p class="metier__p"><b>{prix(s['slug'], True)}</b><span>{E(PRIX[s['slug']][1])}</span></p><h3><a href="/{s['slug']}/">{E(s['nom'])}</a></h3><p>{E(s['lead'])}</p>{ul(s['fait'])}
+<div class="actions">{devis("Devis gratuit", service=s['slug'], cls="btn btn--sos")}{lien(f"/{s['slug']}/", "Tout le détail")}</div></div></article>""" for s in SERVICES)
+    sauts = "".join(f'<a href="#m-{s["slug"]}">{E(s["court"])}</a>' for s in SERVICES)
+    return f"""<section class="bloc" id="prestations"><div class="cadre">{titre("Nos prestations en détail", "Sept métiers, de la fuite sous l'évier à la salle de bain complète. Les prix de départ sont affichés, le prix exact est annoncé avant les travaux.")}
+<nav class="sauts" aria-label="Aller à une prestation">{sauts}</nav><div class="metiers">{blocs}</div><p class="note">{E(PRIX_NOTE)} <a href="/tarifs/">Voir les tarifs</a></p></div></section>"""
+
+URGENCES = [("Fuite d'eau", "Fermez le robinet d'arrêt général, souvent près du compteur ou sous l'évier.", "recherche-de-fuite"),
+            ("WC ou évier bouché", "Ne tirez plus la chasse et ne versez aucun produit chimique.", "debouchage-canalisation"),
+            ("Dégât des eaux", "Coupez l'eau, puis le courant si l'eau approche des prises. Photographiez.", "degat-des-eaux"),
+            ("Chauffe-eau qui fuit", "Coupez le disjoncteur du ballon, puis son arrivée d'eau froide.", "chauffe-eau")]
+def b_urgence():
+    cas = "".join(f'<li><h3><a href="/{u}/">{E(n)}</a></h3><p>{E(g)}</p></li>' for n, g, u in URGENCES)
+    return f"""<section class="urgence" aria-labelledby="urg"><div class="cadre"><div class="urgence__t"><div><h2 id="urg">Une urgence plomberie ?</h2><p>Faites le premier geste, puis appelez. Nous vous guidons au téléphone, 7 jours sur 7.</p></div>
+<div class="actions">{appel(cls="btn btn--blanc")}{whatsapp(cls="btn btn--blanc")}</div></div><ul class="urgence__c">{cas}</ul><p class="urgence__l"><a href="/urgence-plombier/">Tous les premiers gestes, panne par panne</a></p></div></section>"""
+
 CHOIX = [("recherche-de-fuite", "Une fuite d'eau"), ("debouchage-canalisation", "Un bouchon"), ("chauffe-eau", "Le chauffe-eau"), ("degat-des-eaux", "Un dégât des eaux"),
          ("installation-sanitaire", "WC, douche, robinet"), ("renovation-salle-de-bain", "Une salle de bain"), ("assainissement", "Fosse ou égout"), ("urgence-plombier", "Je ne sais pas")]
 def b_guide():
-    puces = "".join(f'<label><input type="radio" name="besoin" value="{v}"{" checked" if i == 0 else ""}><span>{ico(SVC_ICO.get(v, "circle-help"))}{E(n)}</span></label>' for i, (v, n) in enumerate(CHOIX))
+    opts = "".join(f'<option value="{v}">{E(n)}</option>' for v, n in CHOIX)
     return f"""<form class="guide" data-guide action="/prestations/" aria-label="Trouver la bonne page">
-<fieldset><legend>Quel est le problème ?</legend><div class="guide__c">{puces}</div></fieldset>
-<div class="guide__v"><label for="ou">Dans quelle commune ?</label><div class="cherche" data-communes>{ico("map-pin")}<input id="ou" name="commune" type="text" placeholder="Brest, Crozon, 29900…" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ou-l" aria-autocomplete="list"><ul id="ou-l" role="listbox" aria-label="Communes" hidden></ul></div>
-<button class="btn btn--fonce" type="submit">Voir la solution et le prix{ico("arrow-right")}</button><p>Ou joignez-nous directement, 7 jours sur 7</p><div class="actions">{appel()}{whatsapp()}</div></div></form>"""
+<div class="champ"><label for="quoi">Votre problème</label><select id="quoi" name="besoin">{opts}</select></div>
+<div class="champ"><label for="ou">Votre commune</label><div class="cherche" data-communes><input id="ou" name="commune" type="text" placeholder="Brest, Crozon, 29900…" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ou-l" aria-autocomplete="list"><ul id="ou-l" role="listbox" aria-label="Communes" hidden></ul></div></div>
+<button class="btn btn--fonce" type="submit">Voir la solution et le prix</button></form>"""
 
 def carte(commune="", secteur="", mini=False):
     a = f' data-commune="{commune}"' if commune else ""
@@ -241,9 +265,13 @@ def b_bref(q, rep, faits):
     """Réponse directe en tête de page : lisible d'un coup d'œil, reprise telle quelle par les moteurs et les IA."""
     return f"""<section class="bloc bref"><div class="cadre bref__g"><div><h2>{E(q)}</h2><p>{E(rep)}</p></div><dl>{"".join(f"<div><dt>{E(a)}</dt><dd>{b}</dd></div>" for a, b in faits)}</dl></div></section>"""
 
+PAUSE = '<button type="button" class="pause" hidden>Mettre la vidéo en pause</button>'
 def b_etapes(h2="Comment se passe une intervention"):
-    return f"""<section class="bloc doux"><div class="cadre etapes">{titre(h2, "Quatre étapes, et le prix connu à la troisième.")}
-<ol>{"".join(f"<li><h3>{E(t)}</h3><p>{E(p)}</p></li>" for t, p in ETAPES)}</ol></div></section>"""
+    n = len(ETAPES)
+    caps = "".join(f'<li{" class=on" if i == 0 else ""}><p class="film__k">Étape {i + 1} sur {n}</p><h3>{E(a)}</h3><p>{E(b)}</p></li>' for i, (a, b) in enumerate(ETAPES))
+    tabs = "".join(f'<button type="button"{" aria-current=step" if i == 0 else ""} aria-label="Étape {i + 1} : {E(a)}"><i></i><span>{i + 1}. {E(a)}</span></button>' for i, (a, _) in enumerate(ETAPES))
+    return f"""<section class="film" data-film aria-label="{E(h2)}">{video("etapes", "film__v")}<div class="cadre film__g"><div class="film__h"><h2>{E(h2)}</h2><p>Quatre étapes, et le prix connu à la troisième.</p></div>
+<ol class="film__c">{caps}</ol><div class="film__o">{tabs}</div></div>{PAUSE}</section>"""
 
 def b_chantiers(n=3, h2="Avant, après", services=None):
     lst = [c for c in CHANTIERS if not services or c[3] in services][:n]
@@ -312,15 +340,15 @@ def ld_faq(items): return {"@type": "FAQPage", "mainEntity": [{"@type": "Questio
 def accueil():
     q = [FAQ[0][1][0], FAQ[1][1][0], FAQ[2][1][0], FAQ[0][1][2], FAQ[3][1][0]]
     PHARE = f'<div class="phare__i">{img("phare", "Le phare du Petit Minou à Plouzané, à l’entrée de la rade de Brest", "100vw")}</div>' if "phare" in DIM else ""
-    corps = f"""<section class="hero"><div class="hero__g"><div class="hero__t"><h1>Plombier dans tout le Finistère</h1>
-  <p class="chapo">Dites-nous le problème et votre commune. Vous saurez quoi faire tout de suite, ce que cela coûte au départ et qui appeler.</p>
-  <ul class="hero__f"><li>{ico("euro")}Prix annoncé avant travaux</li><li>{ico("shield-check")}Garantie décennale</li></ul></div>
-  <div class="hero__i">{img("plombier", "Un plombier serre un raccord sur un réseau de tuyaux et de vannes", "(min-width:1100px) 45vw, 100vw", True)}</div></div>{VAGUE}</section>
-<div class="cadre">{b_guide()}</div>""" + b_services() + b_gestes("Les premiers gestes, en attendant") + b_carte() + b_confiance() + b_etapes() + b_chantiers() + f"""<section class="phare">{PHARE}<div class="cadre texte2">
+    corps = f"""<section class="hero" data-hero>{video("hero", "hero__v", True)}<div class="cadre hero__g"><h1>Plombier dans tout le Finistère, 7 jours sur 7</h1>
+  <p class="chapo">Fuite, canalisation bouchée, chauffe-eau en panne ou salle de bain à refaire. Un plombier se déplace dans les 277 communes du département et annonce son prix avant de commencer.</p>
+  <div class="actions">{appel()}{whatsapp()}<a class="btn btn--verre" href="#demande">Devis gratuit</a></div>
+  <ul class="hero__f"><li>Prix annoncé avant travaux</li><li>Garantie décennale</li></ul></div>{PAUSE}</section>
+<div class="cadre">{b_guide()}</div>""" + b_urgence() + b_services_detail() + b_etapes() + b_confiance() + b_chantiers(6) + b_assureurs() + b_carte() + f"""<section class="phare">{PHARE}<div class="cadre texte2">
 {titre("Un métier, un département, un numéro")}
 <div class="prose"><p>{MARQUE} est le nom sous lequel {SOCIETE} intervient dans le Finistère. L'équipe a dix ans de métier : dépannage, recherche de fuite, chauffe-eau, sanitaires, salles de bain et assainissement.</p>
 <p>Le Finistère a ses particularités, et la plomberie aussi. L'eau y est douce et use les métaux au lieu de les entartrer. Le sel attaque les robinets du littoral. Brest a ses colonnes d'immeubles de la reconstruction, Morlaix ses maisons tout en hauteur, les campagnes leurs longères et leurs fosses. On ne cherche pas une fuite de la même façon derrière un mur de granit et derrière une plaque de plâtre.</p>
-<p>Ce qui ne change pas, c'est la manière de travailler. Nous diagnostiquons, nous expliquons, nous donnons un prix, et vous décidez.</p>{lien("/notre-entreprise/", "Découvrir l'entreprise")}</div></div></section>""" + b_assureurs() + b_faq(q) + b_form()
+<p>Ce qui ne change pas, c'est la manière de travailler. Nous diagnostiquons, nous expliquons, nous donnons un prix, et vous décidez.</p>{lien("/notre-entreprise/", "Découvrir l'entreprise")}</div></div></section>""" + b_faq(q) + b_form()
     page("/", f"Plombier dans le Finistère, 7j/7 : Brest, Quimper, Morlaix | {MARQUE}", "Fuite, débouchage, chauffe-eau, salle de bain : un plombier dans tout le Finistère, 7 jours sur 7. Devis gratuit, prix annoncé avant les travaux.", corps, ld=[{"@type": "WebSite", "@id": SITE + "/#site", "name": MARQUE, "inLanguage": "fr-FR", "publisher": {"@id": SITE + "/#entreprise"}, **({"url": SITE + "/"} if SITE else {})}, ld_plombier(), ld_faq(q)])
 
 def urgence():
@@ -454,7 +482,7 @@ def simples():
 <h2>Assurance et médiation</h2><p>L'entreprise dispose d'une assurance décennale et d'une responsabilité civile professionnelle. L'attestation, avec le nom de l'assureur et la zone couverte, est remise sur demande et avant tous travaux.</p><p>[À COMPLÉTER : nom de l'assureur, médiateur de la consommation, numéro de TVA]</p>
 <h2>Hébergement</h2><p>Netlify, Inc., San Francisco, Californie, États-Unis (www.netlify.com).</p><h2>Données et images</h2><p>Voir la <a href="/confidentialite/">politique de confidentialité</a> et les <a href="/credits/">crédits</a>. Certaines photographies sont des illustrations.</p>""")
     legal("/confidentialite/", "Politique de confidentialité", "Vos données", f"""<p class="chapo">Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.</p><h2>Ce que nous recevons</h2><p>Quand vous envoyez le formulaire : votre nom, votre téléphone, votre e-mail, l'adresse et le type de logement, votre message et vos photos si vous en joignez. Ils servent à vous répondre et à préparer un devis. {SOCIETE} est responsable de ce traitement, fondé sur votre demande.</p><h2>Combien de temps</h2><p>Sans suite de votre part, votre demande est effacée au plus tard trois ans après le dernier échange. Les devis et factures sont gardés dix ans, comme la loi l'impose.</p><h2>Qui y a accès</h2><p>Notre équipe, et Netlify, qui héberge le site et achemine les formulaires. Vos données ne sont ni vendues ni louées.</p><h2>WhatsApp</h2><p>Le bouton WhatsApp ouvre une conversation avec nous dans cette application, éditée par WhatsApp Ireland Limited (groupe Meta), qui applique ses propres règles de confidentialité. Rien ne lui est transmis tant que vous ne cliquez pas.</p><h2>La carte</h2><p>Le bouton « Me localiser » demande votre position à votre navigateur, avec votre accord. Le calcul se fait sur votre appareil : la position n'est ni envoyée ni enregistrée.</p><h2>Vos droits</h2><p>Vous pouvez demander l'accès, la correction ou la suppression de vos données par le <a href="/contact/">formulaire de contact</a> ou au {TEL_AFFICHE}. Vous pouvez aussi saisir la CNIL (www.cnil.fr).</p>""")
-    legal("/credits/", "Crédits", "Crédits", "<p>Les photos de chantiers avant et après sont celles de nos plombiers. Les photos d'illustration proviennent des autres sites de l'entreprise et d'Unsplash, sous la licence Unsplash.</p><p>" + ("Photo du phare du Petit Minou, à Plouzané : William Bout, Unsplash, CC0, via Wikimedia Commons.</p><p>" if "phare" in DIM else "") + "Contours des communes et populations : geo.api.gouv.fr, Licence Ouverte. Icônes : Lucide, licence ISC. Polices : Bricolage Grotesque et Instrument Sans, licence SIL Open Font.</p><p>Le logo WhatsApp et ceux des assureurs appartiennent à leurs propriétaires.</p>")
+    legal("/credits/", "Crédits", "Crédits", "<p>Les vidéos de l'accueil et des étapes sont des montages de plans Mixkit, sous licence Mixkit, et de la photo du phare du Petit Minou. Elles illustrent le métier et ne montrent pas nos plombiers.</p><p>Les photos de chantiers avant et après sont celles de nos plombiers. Les photos d'illustration proviennent des autres sites de l'entreprise et d'Unsplash, sous la licence Unsplash.</p><p>" + ("Photo du phare du Petit Minou, à Plouzané : William Bout, Unsplash, CC0, via Wikimedia Commons.</p><p>" if "phare" in DIM else "") + "Contours des communes et populations : geo.api.gouv.fr, Licence Ouverte. Icônes : Lucide, licence ISC. Polices : Bricolage Grotesque et Instrument Sans, licence SIL Open Font.</p><p>Le logo WhatsApp et ceux des assureurs appartiennent à leurs propriétaires.</p>")
 
 ROBOTS_IA = ["Googlebot", "Google-Extended", "Bingbot", "Applebot", "Applebot-Extended", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-User", "Claude-SearchBot",
              "PerplexityBot", "Perplexity-User", "MistralAI-User", "DuckAssistBot", "meta-externalagent", "Amazonbot", "CCBot"]

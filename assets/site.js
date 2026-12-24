@@ -13,8 +13,36 @@
   const tiroir = $(".tiroir");
   $(".ouvrir")?.addEventListener("click", () => { tiroir.showModal(); $("input", tiroir).focus(); });
   $(".ouvrir2")?.addEventListener("click", () => { tiroir.showModal(); $(".fermer", tiroir).focus(); });
+  const sousmenu = $(".nav__d");
+  if (sousmenu) {
+    document.addEventListener("click", e => { if (!sousmenu.contains(e.target)) sousmenu.open = false; });
+    sousmenu.addEventListener("keydown", e => { if (e.key === "Escape" && sousmenu.open) { sousmenu.open = false; $("summary", sousmenu).focus(); } });
+    sousmenu.addEventListener("focusout", e => { if (e.relatedTarget && !sousmenu.contains(e.relatedTarget)) sousmenu.open = false; });
+  }
+
+  /* Vidéos : lecture seulement à l'écran, bouton pause, rien ne bouge si les animations sont réduites */
+  $$("[data-hero],[data-film]").forEach(z => {
+    const v = $("video", z), b = $(".pause", z), film = z.matches("[data-film]"); let arret = calme.matches, vue = false;
+    const lire = () => { if (vue && !arret) v.play().catch(() => {}); else v.pause(); };
+    const dire = () => { b.textContent = arret ? "Lire la vidéo" : "Mettre la vidéo en pause"; };
+    b.hidden = false; dire();
+    b.addEventListener("click", () => { arret = !arret; dire(); lire(); });
+    calme.addEventListener("change", e => { arret = e.matches; dire(); lire(); });
+    new IntersectionObserver(es => { vue = es.at(-1).isIntersecting; lire(); }, { rootMargin: "80px" }).observe(z);
+    if (!film) return;
+    const debuts = [0, 3.75, 7.5, 11.25], fin = 15.6, textes = $$(".film__c li", z), onglets = $$(".film__o button", z); let ici = 0;
+    z.classList.add("anime");
+    const montrer = i => { ici = i; textes.forEach((x, k) => x.classList.toggle("on", k === i)); onglets.forEach((x, k) => k === i ? x.setAttribute("aria-current", "step") : x.removeAttribute("aria-current")); };
+    const suivre = () => {
+      const s = v.currentTime + .3; let i = debuts.findLastIndex(d => s >= d); if (i < 0) i = 0; if (i !== ici) montrer(i);
+      onglets.forEach((x, k) => x.style.setProperty("--p", k < i ? 1 : k > i ? 0 : Math.min(1, Math.max(0, (v.currentTime - debuts[i]) / ((debuts[i + 1] ?? fin) - debuts[i])))));
+      if (!v.paused) requestAnimationFrame(suivre);
+    };
+    v.addEventListener("play", suivre); v.addEventListener("seeked", suivre);
+    onglets.forEach((x, i) => x.addEventListener("click", () => { montrer(i); const aller = () => { v.currentTime = debuts[i] + .4; }; if (v.readyState) aller(); else { v.preload = "auto"; v.addEventListener("loadedmetadata", aller, { once: true }); v.load(); } lire(); }));
+  });
   $(".fermer")?.addEventListener("click", () => tiroir.close());
-  matchMedia("(min-width:1100px)").addEventListener("change", e => { if (e.matches && tiroir.open) tiroir.close(); });
+  matchMedia("(min-width:1251px)").addEventListener("change", e => { if (e.matches && tiroir.open) tiroir.close(); });
 
   /* Champ avec suggestions : liste = [{ nom, aide, cles }] */
   function suggerer(champ, ul, source, choisir, vide) {
@@ -132,7 +160,7 @@
     const remplir = (t, sous, pannes, href, lien) => {
       const h = document.createElement("h3"), p = document.createElement("p"), u = document.createElement("ul"), a = document.createElement("a");
       h.textContent = t; p.textContent = sous; a.href = href; a.textContent = lien; a.className = "btn btn--clair";
-      pannes.forEach(x => { const l = document.createElement("li"), s = document.createElement("span"); l.innerHTML = '<svg class="ico" aria-hidden="true"><use href="/assets/icones.svg#wrench"/></svg>'; s.textContent = x; l.append(s); u.append(l); });
+      pannes.forEach(x => { const l = document.createElement("li"), s = document.createElement("span"); s.textContent = x; l.append(s); u.append(l); });
       fiche.replaceChildren(h, p, u, a);
     };
     const choisir = (i, bouger = true) => {

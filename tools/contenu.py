@@ -80,7 +80,7 @@ GESTES = [
 
 # ------------------------------------------------------------------ prestations
 SERVICES = [
- {"slug": "recherche-de-fuite", "bref": ("Comment trouver une fuite d'eau cachée ?", "Fermez tous les robinets et relevez le compteur : s'il avance en une heure, il y a une fuite. Un plombier la localise ensuite sans casser, par écoute acoustique, mise en pression ou caméra. Dans le Finistère, notre recherche de fuite démarre à 149 € TTC et le prix de la réparation est annoncé avant les travaux."),
+ {"slug": "recherche-de-fuite", "fait": ['Fuite visible sous un évier, un WC ou un chauffe-eau', 'Fuite cachée sous une dalle, dans un mur ou au jardin', 'Localisation par écoute, mise en pression ou caméra', 'Réparation, puis contrôle au compteur'], "bref": ("Comment trouver une fuite d'eau cachée ?", "Fermez tous les robinets et relevez le compteur : s'il avance en une heure, il y a une fuite. Un plombier la localise ensuite sans casser, par écoute acoustique, mise en pression ou caméra. Dans le Finistère, notre recherche de fuite démarre à 149 € TTC et le prix de la réparation est annoncé avant les travaux."),
   "nom": "Recherche et réparation de fuite", "court": "Fuite d'eau", "photo": "fuite", "photo2": "fuite-2",
   "alt": "Un détecteur de fuite orange tenu au-dessus d'un sol extérieur", "alt2": "De l'eau jaillit d'un robinet de cuisine",
   "ligne": "Compteur qui tourne, tache au mur, facture en hausse : on trouve la fuite avant d'ouvrir.",
@@ -107,7 +107,7 @@ SERVICES = [
           ("Est-ce forcément une fuite si ma facture a doublé ?", "Pas toujours. Un WC qui coule en continu ou un groupe de sécurité usé suffisent. Fermez le robinet des WC et regardez si le compteur s'arrête : cela élimine la première cause."),
           ("L'assurance rembourse-t-elle la recherche de fuite ?", "Beaucoup de contrats habitation la prennent en charge lorsque la fuite a causé un dégât des eaux. Relisez votre contrat ou appelez votre assureur : notre facture détaillée sert de justificatif.")]},
 
- {"slug": "debouchage-canalisation", "bref": ('Combien coûte un débouchage dans le Finistère ?', "Le débouchage d'un WC, d'un évier ou d'une douche démarre à 89 € TTC, main-d'œuvre comprise. Le prix final dépend de l'emplacement du bouchon et de l'outil nécessaire : pompe, furet manuel ou furet motorisé. Il vous est annoncé sur place, avant de commencer."),
+ {"slug": "debouchage-canalisation", "fait": ['WC, évier, douche et baignoire', 'Canalisation et regard extérieur', 'Furet ou pompe, sans produit chimique', 'Écoulement vérifié avant de partir'], "bref": ('Combien coûte un débouchage dans le Finistère ?', "Le débouchage d'un WC, d'un évier ou d'une douche démarre à 89 € TTC, main-d'œuvre comprise. Le prix final dépend de l'emplacement du bouchon et de l'outil nécessaire : pompe, furet manuel ou furet motorisé. Il vous est annoncé sur place, avant de commencer."),
   "nom": "Débouchage de WC et canalisations", "court": "Débouchage", "photo": "debouchage", "photo2": "evier",
   "alt": "Débouchage d'un WC avec une pompe à pression", "alt2": "Un plombier démonte le siphon sous un évier",
   "ligne": "Évier, douche, WC ou regard : au furet ou à la pompe, sans produit chimique.",
@@ -133,7 +133,7 @@ SERVICES = [
           ("J'ai déjà versé un déboucheur, que faire ?", "Dites-le nous au téléphone et n'ajoutez rien d'autre. Le plombier viendra avec les protections nécessaires. Ne mélangez jamais deux produits."),
           ("Débouchez-vous les regards extérieurs ?", "Oui, ainsi que la canalisation jusqu'à la limite de votre propriété. Au-delà, le réseau appartient en général à la commune ou à l'agglomération.")]},
 
- {"slug": "chauffe-eau", "bref": ('Chauffe-eau en panne : réparer ou remplacer ?', "Réparez si la cuve est saine et qu'une seule pièce est en cause : résistance, thermostat, anode ou groupe de sécurité. Remplacez si la cuve est percée ou si les pannes s'enchaînent. Le dépannage démarre à 99 € TTC, hors pièces, dans tout le Finistère."),
+ {"slug": "chauffe-eau", "fait": ['Panne, eau tiède ou disjoncteur qui saute', 'Fuite du ballon ou du groupe de sécurité', 'Réparation quand elle vaut le coup', 'Remplacement du ballon et remise en eau'], "bref": ('Chauffe-eau en panne : réparer ou remplacer ?', "Réparez si la cuve est saine et qu'une seule pièce est en cause : résistance, thermostat, anode ou groupe de sécurité. Remplacez si la cuve est percée ou si les pannes s'enchaînent. Le dépannage démarre à 99 € TTC, hors pièces, dans tout le Finistère."),
   "nom": "Chauffe-eau et ballon", "court": "Chauffe-eau", "photo": "chauffe-eau", "photo2": "tuyaux",
   "alt": "Un chauffe-eau électrique blanc fixé au mur", "alt2": "Canalisations et vannes fixées sur un mur de briques",
   "ligne": "Panne, fuite, disjoncteur qui saute : réparer si ça vaut le coup, remplacer sinon.",
@@ -159,7 +159,7 @@ SERVICES = [
           ("Combien de temps pour changer un chauffe-eau ?", "En général une journée ou moins, une fois l'appareil choisi. Le délai réel dépend de l'accès et de la disponibilité du modèle : il figure sur le devis."),
           ("Intervenez-vous sur toutes les marques ?", "Oui, sur tous les ballons électriques. Pour un modèle ancien, nous vérifions d'abord que la pièce existe encore.")]},
 
- {"slug": "installation-sanitaire", "bref": ("Combien coûte la pose d'un WC ou d'un lavabo ?", "La pose démarre à 149 € TTC, hors matériel. Le prix dépend de l'état des arrivées et des évacuations, et du type d'appareil : un WC suspendu demande plus de travail qu'un WC posé. Vous pouvez fournir votre matériel."),
+ {"slug": "installation-sanitaire", "fait": ['WC, lavabo et évier', 'Douche et baignoire', 'Mitigeurs et robinets', 'Raccordement des machines'], "bref": ("Combien coûte la pose d'un WC ou d'un lavabo ?", "La pose démarre à 149 € TTC, hors matériel. Le prix dépend de l'état des arrivées et des évacuations, et du type d'appareil : un WC suspendu demande plus de travail qu'un WC posé. Vous pouvez fournir votre matériel."),
   "nom": "Robinetterie et sanitaires", "court": "Sanitaires", "photo": "sanitaire", "photo2": "robinet",
   "alt": "Un WC et un bidet suspendus blancs dans une salle de bain grise", "alt2": "Un robinet chromé au-dessus d'une baignoire",
   "ligne": "WC, lavabo, douche, mitigeur : pose, raccordement et contrôle d'étanchéité.",
@@ -186,7 +186,7 @@ SERVICES = [
           ("Faites-vous aussi le carrelage ?", "Pour une simple pose, nous faisons la plomberie et l'équipement. Si la pièce est à refaire, voyez notre page rénovation de salle de bain."),
           ("Mon mitigeur goutte, faut-il le changer ?", "Pas forcément. Une cartouche neuve suffit souvent, si la marque la fournit encore.")]},
 
- {"slug": "degat-des-eaux", "bref": ('Que faire en cas de dégât des eaux ?', "Coupez l'eau au robinet général, puis l'électricité si l'eau approche des prises. Prenez des photos, prévenez le voisin ou le syndic et appelez un plombier. Déclarez ensuite le sinistre à votre assureur dans les cinq jours ouvrés. La mise en sécurité démarre à 119 € TTC."),
+ {"slug": "degat-des-eaux", "fait": ["Arrêt de l'eau et mise en sécurité", "Recherche de l'origine", 'Réparation de la cause', 'Facture détaillée pour votre assurance'], "bref": ('Que faire en cas de dégât des eaux ?', "Coupez l'eau au robinet général, puis l'électricité si l'eau approche des prises. Prenez des photos, prévenez le voisin ou le syndic et appelez un plombier. Déclarez ensuite le sinistre à votre assureur dans les cinq jours ouvrés. La mise en sécurité démarre à 119 € TTC."),
   "nom": "Dégât des eaux", "court": "Dégât des eaux", "photo": "degat", "photo2": "fuite-3",
   "alt": "Le sol d'une cuisine recouvert d'eau", "alt2": "Une caméra thermique posée près d'une douche pour localiser une fuite",
   "ligne": "Arrêter l'eau, trouver la cause, réparer et documenter pour l'assurance.",
@@ -213,7 +213,7 @@ SERVICES = [
           ("La fuite vient du voisin, pouvez-vous intervenir ?", "Oui, chez lui et avec son accord. S'il est absent, prévenez le syndic ou le propriétaire, qui peut faire couper la colonne."),
           ("Et le week-end ?", "Nous répondons 7 jours sur 7. Au téléphone, nous vous disons quoi couper et quel délai nous pouvons vraiment tenir pour votre commune.")]},
 
- {"slug": "renovation-salle-de-bain", "bref": ('Comment se passe une rénovation de salle de bain ?', 'Un plombier vient mesurer la pièce et vérifier les arrivées, les évacuations et les supports. Vous recevez un devis gratuit, poste par poste, avec un délai. Comptez quelques jours pour remplacer une baignoire par une douche, davantage pour une pièce entière.'),
+ {"slug": "renovation-salle-de-bain", "fait": ['Baignoire remplacée par une douche', "Salle d'eau supplémentaire", 'Pentes, raccords et étanchéité repris', 'Un seul interlocuteur, du devis à la réception'], "bref": ('Comment se passe une rénovation de salle de bain ?', 'Un plombier vient mesurer la pièce et vérifier les arrivées, les évacuations et les supports. Vous recevez un devis gratuit, poste par poste, avec un délai. Comptez quelques jours pour remplacer une baignoire par une douche, davantage pour une pièce entière.'),
   "nom": "Rénovation de salle de bain", "court": "Salle de bain", "photo": "salle-de-bain", "photo2": "sdb-bois",
   "alt": "Une salle de bain claire avec double vasque, baignoire et miroirs éclairés", "alt2": "Une salle de bain avec baignoire encastrée et lambris de bois",
   "ligne": "Douche à la place de la baignoire, WC suspendu, pièce refaite : un seul interlocuteur.",
@@ -239,7 +239,7 @@ SERVICES = [
           ("Pourrai-je utiliser les WC pendant le chantier ?", "Le plus souvent oui, le soir. Nous vous disons à l'avance les jours où l'eau sera coupée."),
           ("Le devis est-il gratuit ?", "Oui, visite comprise, et il ne vous engage à rien.")]},
 
- {"slug": "assainissement", "bref": ("Qui s'occupe d'une fosse ou d'un regard bouché ?", "Entre la maison et la limite de propriété, l'installation est à la charge du propriétaire : un plombier la débouche, la répare ou la remet en conformité. Au-delà, c'est le service d'assainissement public. Nos interventions démarrent à 249 € TTC dans le Finistère."),
+ {"slug": "assainissement", "fait": ['Vidange de fosse et curage', 'Regard et poste de relevage', "Raccordement à l'égout", 'Mise en conformité après un contrôle du SPANC'], "bref": ("Qui s'occupe d'une fosse ou d'un regard bouché ?", "Entre la maison et la limite de propriété, l'installation est à la charge du propriétaire : un plombier la débouche, la répare ou la remet en conformité. Au-delà, c'est le service d'assainissement public. Nos interventions démarrent à 249 € TTC dans le Finistère."),
   "nom": "Assainissement", "court": "Assainissement", "photo": "assainissement", "photo2": "assainissement-2",
   "alt": "Un technicien contrôle une cuve d'assainissement dans un jardin", "alt2": "Un technicien passe un furet motorisé dans un regard",
   "ligne": "Fosse, regard, poste de relevage, raccordement à l'égout, mise en conformité SPANC.",
