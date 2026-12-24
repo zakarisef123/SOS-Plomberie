@@ -89,10 +89,12 @@ SVC_ICO = {"recherche-de-fuite": "droplets", "debouchage-canalisation": "toilet"
 def sous_menu(cur):
     return "".join(f'<a href="/{s["slug"]}/"{cur("/" + s["slug"] + "/")}><img src="/assets/img/{s["photo"]}-700.webp" width="64" height="64" loading="lazy" alt=""><span><b>{E(s["court"])}</b>{prix(s["slug"])}</span></a>' for s in SERVICES)
 def video(nom, classe, eager=False):
-    """Vidéo muette et décorative : une version verticale sur mobile, une image fixe si l'on a réduit les animations."""
-    return (f'<video class="{classe}" muted loop playsinline width="1280" height="720" poster="/assets/video/{nom}.webp" aria-hidden="true" tabindex="-1" ' + ('autoplay preload="auto"' if eager else 'preload="none" loading="lazy"') + ">"
+    """Vidéo muette et décorative : une version verticale sur mobile, une image fixe si l'on a réduit les animations.
+    La vidéo reste invisible tant qu'elle ne joue pas : en économie d'énergie, l'iPhone poserait ses propres boutons dessus."""
+    fixe = classe.replace("__v", "__i")
+    return (f'<picture><source srcset="{V(f"assets/video/{nom}-m.webp")}" media="(max-width:700px)"><img class="{fixe}" src="{V(f"assets/video/{nom}.webp")}" alt="" width="1280" height="720" ' + ('fetchpriority="high"' if eager else 'loading="lazy"') + "></picture>"
+            + f'<video class="{classe}" muted loop playsinline disablepictureinpicture disableremoteplayback width="1280" height="720" aria-hidden="true" tabindex="-1" ' + ('autoplay preload="auto"' if eager else 'preload="none" loading="lazy"') + ">"
             + f'<source src="{V(f"assets/video/{nom}-m.mp4")}" type="video/mp4" media="(max-width:700px)"><source src="{V(f"assets/video/{nom}.webm")}" type="video/webm"><source src="{V(f"assets/video/{nom}.mp4")}" type="video/mp4"></video>'
-            + f"<script>matchMedia('(max-width:700px)').matches&&(document.currentScript.previousElementSibling.poster='{V(f'assets/video/{nom}-m.webp')}')</script>"
             + ("<script>matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('(max-width:700px),(hover:none) and (pointer:coarse)').matches&&document.querySelector('.hero__v').removeAttribute('autoplay')</script>" if eager else ""))
 def marque(clair=False):
     return (f'<a class="marque" href="/" aria-label="{MARQUE} Morbihan, accueil"><img src="{V("assets/logo-clair.svg" if clair else "assets/logo.svg")}" width="130" height="130" alt="">'

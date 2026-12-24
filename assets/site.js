@@ -42,6 +42,11 @@
       garde = setTimeout(relais, 4000);
     };
     v.addEventListener("playing", () => { clearTimeout(garde); if (secours) { secours = false; img.remove(); etape(false); } });
+    /* Visible seulement pendant la lecture ; sur ordinateur, une vidéo mise en pause reste affichée */
+    const voir = oui => v.classList.toggle("joue", oui);
+    v.addEventListener("playing", () => voir(true));
+    if (mobile) for (const e of ["pause", "emptied", "error"]) v.addEventListener(e, () => voir(false)); else v.addEventListener("seeked", () => voir(true));
+    if (!v.paused && v.readyState > 2) voir(true);
     const toucher = () => { if (secours && vue && !arret) v.play().catch(() => {}); };
     document.addEventListener("touchend", toucher, { passive: true }); document.addEventListener("click", toucher);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) lire(); });
