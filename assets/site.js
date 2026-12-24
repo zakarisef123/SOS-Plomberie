@@ -20,26 +20,55 @@
     sousmenu.addEventListener("focusout", e => { if (e.relatedTarget && !sousmenu.contains(e.relatedTarget)) sousmenu.open = false; });
   }
 
-  /* Vidéos : lecture seulement à l'écran, bouton pause, rien ne bouge si les animations sont réduites */
+  /* Vidéos : lecture seulement à l'écran. Sur mobile, elles se lancent toujours seules, sans bouton (choix de l'entreprise).
+     Sur ordinateur : bouton pause, et rien ne bouge si les animations sont réduites.
+     Si le téléphone refuse la lecture automatique (économie d'énergie), des images animées prennent le relais ;
+     la vraie vidéo revient au premier toucher. */
+  const mobile = matchMedia("(max-width:700px),(hover:none) and (pointer:coarse)").matches;
   $$("[data-hero],[data-film]").forEach(z => {
-    const v = $("video", z), b = $(".pause", z), film = z.matches("[data-film]"); let arret = calme.matches, vue = false;
-    const lire = () => { if (vue && !arret) v.play().catch(() => {}); else v.pause(); };
+    const v = $("video", z), b = $(".pause", z), film = z.matches("[data-film]"), img = new Image();
+    let arret = calme.matches && !mobile, vue = false, secours = false, garde = 0, etape = () => {};
+    v.muted = v.defaultMuted = true; img.className = v.className; img.alt = "";
     const dire = () => { b.textContent = arret ? "Lire la vidéo" : "Mettre la vidéo en pause"; };
-    b.hidden = false; dire();
+    const relais = () => { if (secours || arret || !v.paused) return; secours = true; v.removeAttribute("autoplay"); lire(); };
+    const lire = () => {
+      clearTimeout(garde); const oui = vue && !arret;
+      if (secours) { if (oui) { if (!film) img.src = "/assets/video/hero-anim.webp"; v.after(img); } else img.remove(); etape(oui); return; }
+      if (!oui) { v.pause(); return; }
+      v.play().catch(e => { if (e.name === "NotAllowedError") relais(); });
+      garde = setTimeout(relais, 4000);
+    };
+    v.addEventListener("playing", () => { clearTimeout(garde); if (secours) { secours = false; img.remove(); etape(false); } });
+    const toucher = () => { if (secours && vue && !arret) v.play().catch(() => {}); };
+    document.addEventListener("touchend", toucher, { passive: true }); document.addEventListener("click", toucher);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) lire(); });
+    window.addEventListener("pageshow", e => { if (e.persisted) lire(); });
+    b.hidden = mobile; dire();
     b.addEventListener("click", () => { arret = !arret; dire(); lire(); });
-    calme.addEventListener("change", e => { arret = e.matches; dire(); lire(); });
-    new IntersectionObserver(es => { vue = es.at(-1).isIntersecting; lire(); }, { rootMargin: "80px" }).observe(z);
+    calme.addEventListener("change", e => { arret = e.matches && !mobile; dire(); lire(); });
+    new IntersectionObserver(es => { vue = es[es.length - 1].isIntersecting; lire(); }, { rootMargin: "80px" }).observe(z);
     if (!film) return;
-    const debuts = [0, 3.75, 7.5, 11.25], fin = 15.6, textes = $$(".film__c li", z), onglets = $$(".film__o button", z); let ici = 0;
+    const debuts = [0, 3.75, 7.5, 11.25], fin = 15.6, textes = $$(".film__c li", z), onglets = $$(".film__o button", z); let ici = 0, t0 = 0, tour = 0;
     z.classList.add("anime");
+    const barre = p => onglets.forEach((x, k) => x.style.setProperty("--p", k < ici ? 1 : k > ici ? 0 : Math.min(1, Math.max(0, p))));
     const montrer = i => { ici = i; textes.forEach((x, k) => x.classList.toggle("on", k === i)); onglets.forEach((x, k) => k === i ? x.setAttribute("aria-current", "step") : x.removeAttribute("aria-current")); };
     const suivre = () => {
-      const s = v.currentTime + .3; let i = debuts.findLastIndex(d => s >= d); if (i < 0) i = 0; if (i !== ici) montrer(i);
-      onglets.forEach((x, k) => x.style.setProperty("--p", k < i ? 1 : k > i ? 0 : Math.min(1, Math.max(0, (v.currentTime - debuts[i]) / ((debuts[i + 1] ?? fin) - debuts[i])))));
+      if (secours) return;
+      const s = v.currentTime + .3; let i = 3; while (i && s < debuts[i]) i--; if (i !== ici) montrer(i);
+      barre((v.currentTime - debuts[i]) / ((debuts[i + 1] ?? fin) - debuts[i]));
       if (!v.paused) requestAnimationFrame(suivre);
     };
-    v.addEventListener("play", suivre); v.addEventListener("seeked", suivre);
-    onglets.forEach((x, i) => x.addEventListener("click", () => { montrer(i); const aller = () => { v.currentTime = debuts[i] + .4; }; if (v.readyState) aller(); else { v.preload = "auto"; v.addEventListener("loadedmetadata", aller, { once: true }); v.load(); } lire(); }));
+    v.addEventListener("playing", suivre); v.addEventListener("seeked", suivre);
+    /* Relais : une image animée par étape, le texte avance au même rythme */
+    const plan = i => { montrer(i); img.src = `/assets/video/etapes-${i + 1}.webp`; t0 = performance.now(); new Image().src = `/assets/video/etapes-${(i + 1) % 4 + 1}.webp`; };
+    const avancer = () => { const p = (performance.now() - t0) / 4000; barre(p); if (p >= 1) plan((ici + 1) % 4); tour = requestAnimationFrame(avancer); };
+    etape = oui => { cancelAnimationFrame(tour); if (oui) { plan(ici); avancer(); } };
+    onglets.forEach((x, i) => x.addEventListener("click", () => {
+      if (secours && !arret) plan(i); else montrer(i);
+      const aller = () => { v.currentTime = debuts[i] + .4; };
+      if (v.readyState) aller(); else { v.preload = "auto"; v.addEventListener("loadedmetadata", aller, { once: true }); v.load(); }
+      if (!secours) lire();
+    }));
   });
   $(".fermer")?.addEventListener("click", () => tiroir.close());
   matchMedia("(min-width:1251px)").addEventListener("change", e => { if (e.matches && tiroir.open) tiroir.close(); });

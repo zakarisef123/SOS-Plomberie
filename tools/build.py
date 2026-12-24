@@ -92,7 +92,7 @@ def video(nom, classe, eager=False):
     """Vidéo muette et décorative : une version légère sur mobile, une image fixe si l'on a réduit les animations."""
     return (f'<video class="{classe}" muted loop playsinline width="1280" height="720" poster="/assets/video/{nom}.webp" aria-hidden="true" tabindex="-1" ' + ('autoplay preload="auto"' if eager else 'preload="none" loading="lazy"') + ">"
             + f'<source src="/assets/video/{nom}-m.mp4" type="video/mp4" media="(max-width:700px)"><source src="/assets/video/{nom}.webm" type="video/webm"><source src="/assets/video/{nom}.mp4" type="video/mp4"></video>'
-            + ("<script>matchMedia('(prefers-reduced-motion: reduce)').matches&&document.currentScript.previousElementSibling.removeAttribute('autoplay')</script>" if eager else ""))
+            + ("<script>matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('(max-width:700px),(hover:none) and (pointer:coarse)').matches&&document.currentScript.previousElementSibling.removeAttribute('autoplay')</script>" if eager else ""))
 def marque(clair=False):
     return (f'<a class="marque" href="/" aria-label="{MARQUE} Finistère, accueil"><img src="/assets/logo{"-clair" if clair else ""}.svg" width="130" height="130" alt="">'
             f'<span class="marque__t"><b>SOS</b><span>Plomberie</span><i>Finistère</i></span></a>')
