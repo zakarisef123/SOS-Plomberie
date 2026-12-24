@@ -27,5 +27,5 @@ puis Notifications > Email, et saisir l'adresse qui reçoit les demandes (jusqu'
 ## À compléter par l'entreprise
 
 - Prix de départ (`PRIX`) : indicatifs, repris de Plombi Express, à valider pour le Finistère.
-- Mentions légales : assureur, médiateur de la consommation, numéro de TVA (`[À COMPLÉTER]`).
+- Identité de l'entreprise (`SOCIETE`, `ADRESSE`, `SIREN`, `SIRET` dans `tools/contenu.py`), puis mentions légales : assureur, médiateur de la consommation, numéro de TVA (`[À COMPLÉTER]`).
 - Téléphone et adresse propres au Finistère, s'il y en a.

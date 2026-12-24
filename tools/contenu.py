@@ -5,14 +5,15 @@ Apostrophes et espaces avant « : ; ? ! » sont mises en forme automatiquement p
 
 # ------------------------------------------------------------------ entreprise
 MARQUE = "SOS Plomberie"
-SOCIETE = "SOS RENOV"
+# Identité de l'entreprise : à remplir quand elle sera connue. Vide = rien ne s'affiche, et les mentions légales restent « à compléter ».
+SOCIETE = ""
 TEL_AFFICHE = "07 54 86 49 39"
 TEL_LIEN = "tel:+33754864939"
 WA_AFFICHE = "06 75 89 83 05"
 WA_NUMERO = "33675898305"
-ADRESSE = "22 rue Canteduc, 30000 Nîmes"
-SIREN = "102 042 009"
-SIRET = "102 042 009 00013"
+ADRESSE = ""
+SIREN = ""
+SIRET = ""
 
 # Tarifs indicatifs TTC repris du site Plombi Express (main-d'œuvre, hors pièces). À VALIDER PAR L'ENTREPRISE.
 PRIX = {

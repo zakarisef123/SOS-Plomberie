@@ -157,7 +157,7 @@ def page(path, titre, desc, corps, *, ld=(), index=True, fil=(), nav="", wa="dan
       <nav aria-label="Secteurs"><h2>Secteurs</h2>{"".join(f'<a href="/zones-intervention/{s["slug"]}/">{s["court"]}</a>' for s in SECTEURS)}<a href="/zones-intervention/">Les 277 communes</a></nav>
       <nav aria-label="Informations"><h2>Informations</h2><a href="/notre-entreprise/">L'entreprise</a><a href="/tarifs/">Tarifs</a><a href="/realisations/">Réalisations</a><a href="/conseils/">Conseils</a><a href="/faq/">Questions fréquentes</a><a href="/contact/">Contact</a></nav>
     </div>
-    <p class="bas__l">© {ANNEE} {MARQUE}, un nom commercial de {SOCIETE}, SIRET {SIRET}. <a href="/mentions-legales/">Mentions légales</a> <a href="/confidentialite/">Confidentialité</a> <a href="/credits/">Crédits photos</a></p>
+    <p class="bas__l">© {ANNEE} {MARQUE}{f', un nom commercial de {SOCIETE}, SIRET {SIRET}' if SOCIETE else ''}. <a href="/mentions-legales/">Mentions légales</a> <a href="/confidentialite/">Confidentialité</a> <a href="/credits/">Crédits photos</a></p>
   </div>
 </footer>
 <nav class="barre" aria-label="Nous joindre"><a class="barre__a" href="{TEL_LIEN}">{ico("phone")}Appeler</a>{whatsapp(cls="barre__w")}<a href="/contact/#demande">Devis</a></nav>
@@ -253,12 +253,12 @@ def b_carte(h2="Votre commune est sur la carte", secteur="", p="Tapez son nom ou
 
 def b_confiance():
     oui = "".join(f"<li><h4>{E(t)}</h4><p>{E(p)}</p></li>" for t, p in TOUJOURS)
+    ident = f"<div><p><b>Une entreprise déclarée</b>{SOCIETE}, SIRET {SIRET}. Vérifiable sur l'annuaire officiel des entreprises.</p></div>" if SOCIETE else ""
     return f"""<section class="bloc" id="engagements"><div class="cadre">
 {titre("Nos règles, écrites noir sur blanc", "Le dépannage à domicile a mauvaise réputation, et souvent à raison. Voici ce que vous pouvez exiger de nous à chaque passage.")}
 <div class="regles"><div class="regles__o"><h3>À chaque fois</h3><ul>{oui}</ul></div>
 <div class="regles__n"><h3>Jamais</h3>{ul(JAMAIS, "croix", "x")}<p>Si l'une de ces règles n'est pas respectée chez vous, appelez-nous. La direction reprend le dossier.</p></div></div>
-<div class="preuves"><div>{ico("badge-check")}<p><b>Une entreprise déclarée</b>{SOCIETE}, SIRET {SIRET}. Vérifiable sur l'annuaire officiel des entreprises.</p></div>
-<div>{ico("shield-check")}<p><b>Assurée</b>Garantie décennale et responsabilité civile professionnelle. L'attestation vous est envoyée sur demande.</p></div>
+<div class="preuves">{ident}<div>{ico("shield-check")}<p><b>Assurée</b>Garantie décennale et responsabilité civile professionnelle. L'attestation vous est envoyée sur demande.</p></div>
 <div>{ico("receipt")}<p><b>Des factures qui servent</b>Origine de la panne, pièces, main-d'œuvre : ce que votre assureur veut lire.</p></div></div>
 </div></section>"""
 
@@ -326,13 +326,14 @@ def b_form(h2="Décrivez votre besoin", commune="", service=""):
 
 # ------------------------------------------------------------------ données structurées
 def ld_plombier(zone=None):
-    d = {"@type": "Plumber", "@id": SITE + "/#entreprise", "name": f"{MARQUE} Finistère", "alternateName": MARQUE, "legalName": SOCIETE, "telephone": "+33754864939",
-         "description": "Dépannage et travaux de plomberie dans tout le Finistère, 7 jours sur 7.", "identifier": {"@type": "PropertyValue", "propertyID": "SIRET", "value": SIRET.replace(" ", "")},
+    d = {"@type": "Plumber", "@id": SITE + "/#entreprise", "name": f"{MARQUE} Finistère", "alternateName": MARQUE, "telephone": "+33754864939",
+         "description": "Dépannage et travaux de plomberie dans tout le Finistère, 7 jours sur 7.",
          "areaServed": [{"@type": "AdministrativeArea", "name": "Finistère", "identifier": "29"}] + ([{"@type": "City", "name": zone["nom"], "postalCode": zone["cp"][0], "geo": {"@type": "GeoCoordinates", "latitude": zone["lat"], "longitude": zone["lon"]}}] if zone else []),
-         "address": {"@type": "PostalAddress", "streetAddress": "22 rue Canteduc", "postalCode": "30000", "addressLocality": "Nîmes", "addressCountry": "FR"},
+         "address": {"@type": "PostalAddress", "addressRegion": "Finistère", "addressCountry": "FR"},
          "knowsAbout": [s["nom"] for s in SERVICES],
          "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+33754864939", "areaServed": "FR", "availableLanguage": "fr"}, {"@type": "ContactPoint", "contactType": "customer service", "name": "WhatsApp", "telephone": "+" + WA_NUMERO, "url": f"https://wa.me/{WA_NUMERO}", "areaServed": "FR", "availableLanguage": "fr"}],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Prestations de plomberie", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["nom"], **({"url": f"{SITE}/{s['slug']}/"} if SITE else {})}} for s in SERVICES]}}
+    if SOCIETE: d |= {"legalName": SOCIETE, "identifier": {"@type": "PropertyValue", "propertyID": "SIRET", "value": SIRET.replace(" ", "")}}
     if SITE: d |= {"url": SITE + "/", "logo": SITE + "/icone-512.png", "image": SITE + "/partage.jpg"}
     return d
 def ld_faq(items): return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": typo(q), "acceptedAnswer": {"@type": "Answer", "text": typo(r)}} for q, r in items]}
@@ -347,7 +348,7 @@ def accueil():
   <ul class="hero__f"><li>Prix annoncé avant travaux</li><li>Garantie décennale</li></ul></div>{PAUSE}</section>
 <div class="cadre">{b_guide()}</div>""" + b_urgence() + b_services_detail() + b_etapes() + b_confiance() + b_chantiers(6) + b_assureurs() + b_carte() + f"""<section class="phare">{PHARE}<div class="cadre texte2">
 {titre("Un métier, un département, un numéro")}
-<div class="prose"><p>{MARQUE} est le nom sous lequel {SOCIETE} intervient dans le Finistère. L'équipe a dix ans de métier : dépannage, recherche de fuite, chauffe-eau, sanitaires, salles de bain et assainissement.</p>
+<div class="prose"><p>{MARQUE} intervient dans tout le Finistère : dépannage, recherche de fuite, chauffe-eau, sanitaires, salles de bain et assainissement.</p>
 <p>Le Finistère a ses particularités, et la plomberie aussi. L'eau y est douce et use les métaux au lieu de les entartrer. Le sel attaque les robinets du littoral. Brest a ses colonnes d'immeubles de la reconstruction, Morlaix ses maisons tout en hauteur, les campagnes leurs longères et leurs fosses. On ne cherche pas une fuite de la même façon derrière un mur de granit et derrière une plaque de plâtre.</p>
 <p>Ce qui ne change pas, c'est la manière de travailler. Nous diagnostiquons, nous expliquons, nous donnons un prix, et vous décidez.</p>{lien("/notre-entreprise/", "Découvrir l'entreprise")}</div></div></section>""" + b_faq(q) + b_form()
     page("/", f"Plombier dans le Finistère, 7j/7 : Brest, Quimper, Morlaix | {MARQUE}", "Fuite, débouchage, chauffe-eau, salle de bain : un plombier dans tout le Finistère, 7 jours sur 7. Devis gratuit, prix annoncé avant les travaux.", corps, ld=[{"@type": "WebSite", "@id": SITE + "/#site", "name": MARQUE, "inLanguage": "fr-FR", "publisher": {"@id": SITE + "/#entreprise"}, **({"url": SITE + "/"} if SITE else {})}, ld_plombier(), ld_faq(q)])
@@ -436,15 +437,16 @@ def commune(c):
 
 def entreprise():
     fil = [("L'entreprise", "/notre-entreprise/")]
-    corps = entete("Une entreprise de plomberie que vous pouvez vérifier", "Un nom, un SIRET, une assurance et des règles écrites. Avant de nous ouvrir votre porte, vous avez le droit de savoir qui nous sommes.", fil,
+    identite = f'''<section class="bloc doux"><div class="cadre">{titre("Fiche d'identité")}<dl class="identite"><div><dt>Raison sociale</dt><dd>{SOCIETE}</dd></div><div><dt>SIRET du siège</dt><dd>{SIRET}</dd></div><div><dt>Siège</dt><dd>{ADRESSE}</dd></div><div><dt>Assurances</dt><dd>Décennale et responsabilité civile professionnelle</dd></div></dl></div></section>''' if SOCIETE else ""
+    corps = entete("Des plombiers aux règles claires", "Un seul numéro, une assurance et des règles écrites. Avant de nous ouvrir votre porte, vous avez le droit de savoir comment nous travaillons.", fil,
         f'<div class="entete__i">{img("devis-client", "Un plombier montre un devis à un client dans une cuisine", "(min-width:900px) 45vw, 100vw", True)}</div>') + f"""
 <section class="bloc"><div class="cadre texte2">{titre("Qui sommes-nous ?")}<div class="prose">
-<p>{MARQUE} est un nom commercial de {SOCIETE}, entreprise de plomberie. Notre équipe a dix ans de métier dans le dépannage, l'installation et la rénovation.</p>
+<p>{MARQUE} s'occupe de dépannage, d'installation et de rénovation dans les 277 communes du Finistère, 7 jours sur 7.</p>
 <p>Nous avons gardé un fonctionnement simple : un seul numéro. L'entreprise qui vient est celle que vous avez appelée, et c'est elle que vous rappelez si vous avez une question.</p>
 <h3>Notre matériel</h3><p>Caméra d'inspection, matériel de détection de fuite, pompe à pression, furet et hydrocurage. Nous posons beaucoup de questions au téléphone, parfois nous demandons une photo : c'est pour venir avec le bon outil et la bonne pièce.</p>
 <h3>Ce que nous refusons de promettre</h3><p>Nous ne donnons pas de prix ferme sans avoir vu l'installation, et nous n'annonçons pas « 30 minutes partout ». Entre Brest et Quimperlé, ce serait faux. Nous préférons un délai réaliste, tenu.</p></div></div></section>""" + b_confiance() + b_etapes() + b_assureurs() + b_chantiers() + f"""
-<section class="bloc doux"><div class="cadre">{titre("Fiche d'identité")}<dl class="identite"><div><dt>Raison sociale</dt><dd>{SOCIETE}, SASU</dd></div><div><dt>SIRET du siège</dt><dd>{SIRET}</dd></div><div><dt>Siège</dt><dd>{ADRESSE}</dd></div><div><dt>Zone d'intervention</dt><dd>Finistère, 277 communes</dd></div><div><dt>Assurances</dt><dd>Décennale et responsabilité civile professionnelle</dd></div><div><dt>Téléphone</dt><dd><a href="{TEL_LIEN}">{TEL_AFFICHE}</a></dd></div></dl></div></section>""" + b_form()
-    page("/notre-entreprise/", f"L'entreprise de plomberie | {MARQUE} Finistère", "Qui nous sommes, nos règles écrites, notre assurance et notre SIRET : tout ce que vous devez savoir avant de faire venir un plombier.", corps, ld=[ld_plombier()], fil=fil)
+{identite}""" + b_form()
+    page("/notre-entreprise/", f"L'entreprise de plomberie | {MARQUE} Finistère", "Notre façon de travailler, nos règles écrites et notre assurance : tout ce que vous devez savoir avant de faire venir un plombier.", corps, ld=[ld_plombier()], fil=fil)
 
 def realisations():
     fil = [("Réalisations", "/realisations/")]
@@ -479,10 +481,10 @@ def simples():
     page("/merci/", f"Demande envoyée | {MARQUE}", "Votre demande est bien envoyée.", f'<section class="entete entete--court"><div class="cadre entete__g entete__g--seul"><div class="entete__t"><h1>Merci, votre demande est envoyée</h1><p class="chapo">Nous vous rappelons au numéro indiqué. Si la situation s\'aggrave entre-temps, n\'attendez pas notre appel.</p><div class="actions">{appel()}{whatsapp()}<a class="btn btn--clair" href="/urgence-plombier/">Les premiers gestes</a></div></div></div></section>', index=False)
     page("/404.html", f"Page introuvable | {MARQUE}", "Cette page n'existe pas.", f'<section class="entete entete--court"><div class="cadre entete__g entete__g--seul"><div class="entete__t"><h1>Cette page a pris l\'eau</h1><p class="chapo">L\'adresse n\'existe pas ou a changé. Le plus simple est de repartir de l\'accueil ou de chercher votre commune.</p><div class="actions"><a class="btn btn--fonce" href="/">Retour à l\'accueil</a><a class="btn btn--clair" href="/zones-intervention/">Chercher ma commune</a></div></div></div></section>', index=False)
     legal = lambda path, t, h1, txt: page(path, f"{t} | {MARQUE}", t + f" du site {MARQUE}.", f'<section class="bloc"><div class="cadre article article--seul"><div class="prose">{fil_html([(t, path)])}<h1>{h1}</h1>{txt}</div></div></section>', index=False)
-    legal("/mentions-legales/", "Mentions légales", "Mentions légales", f"""<h2>Éditeur</h2><p>{SOCIETE}, qui exerce ici sous le nom commercial {MARQUE}. SASU au capital de 1 000 €. Siège : {ADRESSE}. SIREN {SIREN}, SIRET {SIRET}, code APE 4399C, immatriculée au Registre national des entreprises le 06/03/2026.</p><p>Téléphone : <a href="{TEL_LIEN}">{TEL_AFFICHE}</a>. WhatsApp : <a href="https://wa.me/{WA_NUMERO}">{WA_AFFICHE}</a>. Contact écrit : <a href="/contact/">formulaire de contact</a>. Directeur de la publication : Mickaël Morelli, président.</p>
+    legal("/mentions-legales/", "Mentions légales", "Mentions légales", f"""<h2>Éditeur</h2><p>{MARQUE}. {f'Raison sociale : {SOCIETE}. Siège : {ADRESSE}. SIREN {SIREN}, SIRET {SIRET}.' if SOCIETE else '[À COMPLÉTER : raison sociale, forme et capital, siège, SIRET, directeur de la publication]'}</p><p>Téléphone : <a href="{TEL_LIEN}">{TEL_AFFICHE}</a>. WhatsApp : <a href="https://wa.me/{WA_NUMERO}">{WA_AFFICHE}</a>. Contact écrit : <a href="/contact/">formulaire de contact</a>.</p>
 <h2>Assurance et médiation</h2><p>L'entreprise dispose d'une assurance décennale et d'une responsabilité civile professionnelle. L'attestation, avec le nom de l'assureur et la zone couverte, est remise sur demande et avant tous travaux.</p><p>[À COMPLÉTER : nom de l'assureur, médiateur de la consommation, numéro de TVA]</p>
 <h2>Hébergement</h2><p>Netlify, Inc., San Francisco, Californie, États-Unis (www.netlify.com).</p><h2>Données et images</h2><p>Voir la <a href="/confidentialite/">politique de confidentialité</a> et les <a href="/credits/">crédits</a>. Certaines photographies sont des illustrations.</p>""")
-    legal("/confidentialite/", "Politique de confidentialité", "Vos données", f"""<p class="chapo">Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.</p><h2>Ce que nous recevons</h2><p>Quand vous envoyez le formulaire : votre nom, votre téléphone, votre e-mail, l'adresse et le type de logement, votre message et vos photos si vous en joignez. Ils servent à vous répondre et à préparer un devis. {SOCIETE} est responsable de ce traitement, fondé sur votre demande.</p><h2>Combien de temps</h2><p>Sans suite de votre part, votre demande est effacée au plus tard trois ans après le dernier échange. Les devis et factures sont gardés dix ans, comme la loi l'impose.</p><h2>Qui y a accès</h2><p>Notre équipe, et Netlify, qui héberge le site et achemine les formulaires. Vos données ne sont ni vendues ni louées.</p><h2>WhatsApp</h2><p>Le bouton WhatsApp ouvre une conversation avec nous dans cette application, éditée par WhatsApp Ireland Limited (groupe Meta), qui applique ses propres règles de confidentialité. Rien ne lui est transmis tant que vous ne cliquez pas.</p><h2>La carte</h2><p>Le bouton « Me localiser » demande votre position à votre navigateur, avec votre accord. Le calcul se fait sur votre appareil : la position n'est ni envoyée ni enregistrée.</p><h2>Vos droits</h2><p>Vous pouvez demander l'accès, la correction ou la suppression de vos données par le <a href="/contact/">formulaire de contact</a> ou au {TEL_AFFICHE}. Vous pouvez aussi saisir la CNIL (www.cnil.fr).</p>""")
+    legal("/confidentialite/", "Politique de confidentialité", "Vos données", f"""<p class="chapo">Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.</p><h2>Ce que nous recevons</h2><p>Quand vous envoyez le formulaire : votre nom, votre téléphone, votre e-mail, l'adresse et le type de logement, votre message et vos photos si vous en joignez. Ils servent à vous répondre et à préparer un devis. {SOCIETE or MARQUE} est responsable de ce traitement, fondé sur votre demande.</p><h2>Combien de temps</h2><p>Sans suite de votre part, votre demande est effacée au plus tard trois ans après le dernier échange. Les devis et factures sont gardés dix ans, comme la loi l'impose.</p><h2>Qui y a accès</h2><p>Notre équipe, et Netlify, qui héberge le site et achemine les formulaires. Vos données ne sont ni vendues ni louées.</p><h2>WhatsApp</h2><p>Le bouton WhatsApp ouvre une conversation avec nous dans cette application, éditée par WhatsApp Ireland Limited (groupe Meta), qui applique ses propres règles de confidentialité. Rien ne lui est transmis tant que vous ne cliquez pas.</p><h2>La carte</h2><p>Le bouton « Me localiser » demande votre position à votre navigateur, avec votre accord. Le calcul se fait sur votre appareil : la position n'est ni envoyée ni enregistrée.</p><h2>Vos droits</h2><p>Vous pouvez demander l'accès, la correction ou la suppression de vos données par le <a href="/contact/">formulaire de contact</a> ou au {TEL_AFFICHE}. Vous pouvez aussi saisir la CNIL (www.cnil.fr).</p>""")
     legal("/credits/", "Crédits", "Crédits", "<p>Les vidéos de l'accueil et des étapes sont des montages de plans Mixkit, sous licence Mixkit, et de la photo du phare du Petit Minou. Elles illustrent le métier et ne montrent pas nos plombiers.</p><p>Les photos de chantiers avant et après sont celles de nos plombiers. Les photos d'illustration proviennent des autres sites de l'entreprise et d'Unsplash, sous la licence Unsplash.</p><p>" + ("Photo du phare du Petit Minou, à Plouzané : William Bout, Unsplash, CC0, via Wikimedia Commons.</p><p>" if "phare" in DIM else "") + "Contours des communes et populations : geo.api.gouv.fr, Licence Ouverte. Icônes : Lucide, licence ISC. Polices : Bricolage Grotesque et Instrument Sans, licence SIL Open Font.</p><p>Le logo WhatsApp et ceux des assureurs appartiennent à leurs propriétaires.</p>")
 
 ROBOTS_IA = ["Googlebot", "Google-Extended", "Bingbot", "Applebot", "Applebot-Extended", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-User", "Claude-SearchBot",
@@ -498,7 +500,7 @@ def llms():
 
 > {MARQUE} est un service de dépannage et de travaux de plomberie dans tout le Finistère (29), en Bretagne : 277 communes, îles comprises, 7 jours sur 7. Téléphone : {TEL_AFFICHE}. WhatsApp : {WA_AFFICHE} (https://wa.me/{WA_NUMERO}). Devis gratuit, prix annoncé avant les travaux.
 
-- Entreprise : {SOCIETE}, SASU, SIRET {SIRET}, siège {ADRESSE}. {MARQUE} est son nom commercial dans le Finistère.
+- Nom : {MARQUE} Finistère.
 - Assurances : garantie décennale et responsabilité civile professionnelle.
 - Villes principales : {", ".join(c["nom"] for c in sorted(COMMUNES, key=lambda c: -c["population"])[:16])}.
 - Prix : {PRIX_NOTE}
