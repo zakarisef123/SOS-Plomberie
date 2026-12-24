@@ -94,12 +94,12 @@ def video(nom, classe, eager=False):
             + f'<source src="/assets/video/{nom}-m.mp4" type="video/mp4" media="(max-width:700px)"><source src="/assets/video/{nom}.webm" type="video/webm"><source src="/assets/video/{nom}.mp4" type="video/mp4"></video>'
             + ("<script>matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('(max-width:700px),(hover:none) and (pointer:coarse)').matches&&document.currentScript.previousElementSibling.removeAttribute('autoplay')</script>" if eager else ""))
 def marque(clair=False):
-    return (f'<a class="marque" href="/" aria-label="{MARQUE} Morbihan, accueil"><img src="/assets/logo{"-clair" if clair else ""}.svg" width="130" height="130" alt="">'
+    return (f'<a class="marque" href="/" aria-label="{MARQUE} Morbihan, accueil"><img src="{V("assets/logo-clair.svg" if clair else "assets/logo.svg")}" width="130" height="130" alt="">'
             f'<span class="marque__t"><b>SOS</b><span>Plomberie</span><i>Morbihan</i></span></a>')
 
 def page(path, titre, desc, corps, *, ld=(), index=True, fil=(), nav="", wa="dans le Morbihan"):
     PAGES.append((path, index))
-    can = f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:url" content="{SITE}{path}">\n<meta property="og:image" content="{SITE}/partage.jpg">' if SITE else ""
+    can = f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:url" content="{SITE}{path}">\n<meta property="og:image" content="{SITE}{V('partage.jpg')}">' if SITE else ""
     data = list(ld)
     if fil:
         data.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": typo(n), **({"item": SITE + u} if SITE else {})} for i, (n, u) in enumerate([("Accueil", "/"), *fil])]})
@@ -125,8 +125,8 @@ def page(path, titre, desc, corps, *, ld=(), index=True, fil=(), nav="", wa="dan
 <meta property="og:title" content="{E(typo(titre))}">
 <meta property="og:description" content="{E(typo(desc))}">
 {can}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="icon" href="{V('favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{V('icone-180.png')}">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{V('assets/site.css')}">

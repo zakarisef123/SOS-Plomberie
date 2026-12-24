@@ -1,16 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" role="img" aria-label="SOS Plomberie Morbihan">
-  <path d="M34 25 4 12v12l30 5zM34 32 4 33v12l30-9z" fill="#B9CBD9"/>
-  <path d="M58 53h20c17 0 26 9 26 25v4H88v-3c0-7-3-10-10-10H58z" fill="#17212B"/>
-  <rect x="83" y="80" width="26" height="8" rx="2.5" fill="#17212B"/>
-  <path d="M96 90c4 5.500 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C89.500 98 92 95.500 96 90z" fill="#3F7CA3"/>
-  <path d="M34 46h26l6 64H28z" fill="#fff"/>
-  <path d="M34 46h26l1.300 14H32.700zM31.400 74h31.200l1.300 14H30.100zM28.800 102h36.400l.8 8H28z" fill="#CF2A1C"/>
-  <path d="M34 46h26l6 64H28z" fill="none" stroke="#17212B" stroke-width="4" stroke-linejoin="round"/>
-  <rect x="28" y="38" width="38" height="8" rx="2.500" fill="#17212B"/>
-  <path d="M37 21h20v17H37z" fill="#B9CBD9" stroke="#17212B" stroke-width="4"/>
-  <path d="M47 21v17" stroke="#17212B" stroke-width="3"/>
-  <path d="M33 21c1-8 7-12 14-12s13 4 14 12z" fill="#CF2A1C" stroke="#17212B" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M47 9V3" stroke="#17212B" stroke-width="4" stroke-linecap="round"/>
-  <path d="M6 113c9.700-8 19.300-8 29 0s19.300 8 29 0 19.300-8 29 0 19.300 8 29 0" fill="none" stroke="#17212B" stroke-width="6" stroke-linecap="round"/>
-  <path d="M20 124c7.300-5 14.700-5 22 0s14.700 5 22 0 14.700-5 22 0 14.700 5 22 0" fill="none" stroke="#3F7CA3" stroke-width="5" stroke-linecap="round"/>
+  <rect width="130" height="130" rx="26" fill="#fff"/>
+  <path d="M61 17v14" stroke="#CF2A1C" stroke-width="10"/>
+  <path d="M46 16h30" stroke="#CF2A1C" stroke-width="12" stroke-linecap="round"/>
+  <path d="M20 100V68a35 35 0 0 1 35-35h15a35 35 0 0 1 35 35v2" fill="none" stroke="#17212B" stroke-width="15"/>
+  <path d="M105 77c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z" fill="#3F7CA3"/>
+  <path d="M38 61l19-10 1 36H32zM64 56l17-9 8 40H64z" fill="#CF2A1C"/>
+  <path d="M12 110c11.700-9 23.300-9 35 0s23.300 9 35 0 23.300-9 35 0" fill="none" stroke="#17212B" stroke-width="10" stroke-linecap="round"/>
 </svg>

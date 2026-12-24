@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" role="img" aria-label="SOS Plomberie Morbihan">
-  <path d="M34 25 4 12v12l30 5zM34 32 4 33v12l30-9z" fill="#B9CBD9"/>
-  <path d="M58 53h20c17 0 26 9 26 25v4H88v-3c0-7-3-10-10-10H58z" fill="#17212B"/>
-  <rect x="83" y="80" width="26" height="8" rx="2.5" fill="#17212B"/>
-  <path d="M96 90c4 5.500 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C89.500 98 92 95.500 96 90z" fill="#3F7CA3"/>
-  <path d="M34 46h26l6 64H28z" fill="#fff"/>
-  <path d="M34 46h26l1.300 14H32.700zM31.400 74h31.200l1.300 14H30.100zM28.800 102h36.400l.8 8H28z" fill="#CF2A1C"/>
-  <path d="M34 46h26l6 64H28z" fill="none" stroke="#17212B" stroke-width="4" stroke-linejoin="round"/>
-  <rect x="28" y="38" width="38" height="8" rx="2.500" fill="#17212B"/>
-  <path d="M37 21h20v17H37z" fill="#B9CBD9" stroke="#17212B" stroke-width="4"/>
-  <path d="M47 21v17" stroke="#17212B" stroke-width="3"/>
-  <path d="M33 21c1-8 7-12 14-12s13 4 14 12z" fill="#CF2A1C" stroke="#17212B" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M47 9V3" stroke="#17212B" stroke-width="4" stroke-linecap="round"/>
-  <path d="M6 113c9.700-8 19.300-8 29 0s19.300 8 29 0 19.300-8 29 0 19.300 8 29 0" fill="none" stroke="#17212B" stroke-width="6" stroke-linecap="round"/>
-  <path d="M20 124c7.300-5 14.700-5 22 0s14.700 5 22 0 14.700-5 22 0 14.700 5 22 0" fill="none" stroke="#3F7CA3" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 8v16" stroke="#CF2A1C" stroke-width="8"/>
+  <path d="M46 8h32" stroke="#CF2A1C" stroke-width="9" stroke-linecap="round"/>
+  <path d="M17 103V62a37 37 0 0 1 37-37h17a37 37 0 0 1 37 37v3" fill="none" stroke="#17212B" stroke-width="13"/>
+  <rect x="96" y="63" width="24" height="9" rx="2.500" fill="#17212B"/>
+  <path d="M108 76c5 7 8 10.500 8 14.500a8 8 0 0 1-16 0c0-4 3-7.500 8-14.500z" fill="#3F7CA3"/>
+  <path d="M39 55l16-8 1 35H33zM60 51l21-11 7 42H60z" fill="#CF2A1C"/>
+  <path d="M28 86h65l-8 14c-9 6-32 7-44 1-7-3-11-9-13-15z" fill="#17212B"/>
+  <path d="M5 109c10-7.500 20-7.500 30 0s20 7.500 30 0 20-7.500 30 0 20 7.500 30 0" fill="none" stroke="#fff" stroke-width="13"/>
+  <path d="M5 109c10-7.500 20-7.500 30 0s20 7.500 30 0 20-7.500 30 0 20 7.500 30 0" fill="none" stroke="#17212B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M20 121.500c7.500-5 15-5 22.500 0s15 5 22.500 0 15-5 22.500 0 15 5 22.500 0" fill="none" stroke="#3F7CA3" stroke-width="5" stroke-linecap="round"/>
 </svg>
