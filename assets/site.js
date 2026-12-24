@@ -20,8 +20,8 @@
     sousmenu.addEventListener("focusout", e => { if (e.relatedTarget && !sousmenu.contains(e.relatedTarget)) sousmenu.open = false; });
   }
 
-  /* Vidéos : lecture seulement à l'écran. Sur mobile, elles se lancent toujours seules, sans bouton (choix de l'entreprise).
-     Sur ordinateur : bouton pause, et rien ne bouge si les animations sont réduites.
+  /* Vidéos : lecture seulement à l'écran, sans aucun bouton (choix de l'entreprise).
+     Sur ordinateur, rien ne bouge si les animations sont réduites dans les réglages.
      Si le téléphone refuse la lecture automatique (économie d'énergie), des images animées prennent le relais ;
      la vraie vidéo revient au premier toucher. */
   const mobile = matchMedia("(max-width:700px),(hover:none) and (pointer:coarse)").matches, format = matchMedia("(max-width:700px)").matches ? "-m" : "";
@@ -29,10 +29,9 @@
   const VERSION = "?v=1"; let mp4 = !!format;
   const animer = (img, nom) => { const f = e => `/assets/video/${nom}${format}.${e}${VERSION}`; img.onerror = () => { mp4 = false; if (!img.src.includes(".webp")) img.src = f("webp"); }; img.src = f(mp4 ? "mp4" : "webp"); };
   $$("[data-hero],[data-film]").forEach(z => {
-    const v = $("video", z), b = $(".pause", z), film = z.matches("[data-film]"), img = new Image();
+    const v = $("video", z), film = z.matches("[data-film]"), img = new Image();
     let arret = calme.matches && !mobile, vue = false, secours = false, garde = 0, etape = () => {};
     v.muted = v.defaultMuted = true; img.className = v.className; img.alt = "";
-    const dire = () => { b.textContent = arret ? "Lire la vidéo" : "Mettre la vidéo en pause"; };
     const relais = () => { if (secours || arret || !v.paused) return; secours = true; v.removeAttribute("autoplay"); lire(); };
     const lire = () => {
       clearTimeout(garde); const oui = vue && !arret;
@@ -42,7 +41,7 @@
       garde = setTimeout(relais, 4000);
     };
     v.addEventListener("playing", () => { clearTimeout(garde); if (secours) { secours = false; img.remove(); etape(false); } });
-    /* Visible seulement pendant la lecture ; sur ordinateur, une vidéo mise en pause reste affichée */
+    /* Visible seulement pendant la lecture ; sur ordinateur, la dernière image reste affichée */
     const voir = oui => v.classList.toggle("joue", oui);
     v.addEventListener("playing", () => voir(true));
     if (mobile) for (const e of ["pause", "emptied", "error"]) v.addEventListener(e, () => voir(false)); else v.addEventListener("seeked", () => voir(true));
@@ -51,9 +50,7 @@
     document.addEventListener("touchend", toucher, { passive: true }); document.addEventListener("click", toucher);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) lire(); });
     window.addEventListener("pageshow", e => { if (e.persisted) lire(); });
-    b.hidden = mobile; dire();
-    b.addEventListener("click", () => { arret = !arret; dire(); lire(); });
-    calme.addEventListener("change", e => { arret = e.matches && !mobile; dire(); lire(); });
+    calme.addEventListener("change", e => { arret = e.matches && !mobile; lire(); });
     new IntersectionObserver(es => { vue = es[es.length - 1].isIntersecting; lire(); }, { rootMargin: "80px" }).observe(z);
     if (!film) return;
     const debuts = [0, 3.75, 7.5, 11.25], fin = 15.6, textes = $$(".film__c li", z), onglets = $$(".film__o button", z); let ici = 0, t0 = 0, tour = 0;

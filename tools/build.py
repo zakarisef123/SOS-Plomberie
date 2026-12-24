@@ -269,13 +269,12 @@ def b_bref(q, rep, faits):
     """Réponse directe en tête de page : lisible d'un coup d'œil, reprise telle quelle par les moteurs et les IA."""
     return f"""<section class="bloc bref"><div class="cadre bref__g"><div><h2>{E(q)}</h2><p>{E(rep)}</p></div><dl>{"".join(f"<div><dt>{E(a)}</dt><dd>{b}</dd></div>" for a, b in faits)}</dl></div></section>"""
 
-PAUSE = '<button type="button" class="pause" hidden>Mettre la vidéo en pause</button>'
 def b_etapes(h2="Comment se passe une intervention"):
     n = len(ETAPES)
     caps = "".join(f'<li{" class=on" if i == 0 else ""}><p class="film__k">Étape {i + 1} sur {n}</p><h3>{E(a)}</h3><p>{E(b)}</p></li>' for i, (a, b) in enumerate(ETAPES))
     tabs = "".join(f'<button type="button"{" aria-current=step" if i == 0 else ""} aria-label="Étape {i + 1} : {E(a)}"><i></i><span>{i + 1}. {E(a)}</span></button>' for i, (a, _) in enumerate(ETAPES))
     return f"""<section class="film" data-film aria-label="{E(h2)}">{video("etapes", "film__v")}<div class="cadre film__g"><div class="film__h"><h2>{E(h2)}</h2><p>Quatre étapes, et le prix connu à la troisième.</p></div>
-<ol class="film__c">{caps}</ol><div class="film__o">{tabs}</div></div>{PAUSE}</section>"""
+<ol class="film__c">{caps}</ol><div class="film__o">{tabs}</div></div></section>"""
 
 def b_chantiers(n=3, h2="Avant, après", services=None):
     lst = [c for c in CHANTIERS if not services or c[3] in services][:n]
@@ -348,7 +347,7 @@ def accueil():
     corps = f"""<section class="hero" data-hero>{video("hero", "hero__v", True)}<div class="cadre hero__g"><h1>Plombier dans tout le Morbihan, 7 jours sur 7</h1>
   <p class="chapo">Fuite, canalisation bouchée, chauffe-eau en panne ou salle de bain à refaire. Un plombier se déplace dans les 249 communes du département et annonce son prix avant de commencer.</p>
   <div class="actions">{appel()}{whatsapp()}<a class="btn btn--verre" href="#demande">Devis gratuit</a></div>
-  <ul class="hero__f"><li>Prix annoncé avant travaux</li><li>Garantie décennale</li></ul></div>{PAUSE}</section>
+  <ul class="hero__f"><li>Prix annoncé avant travaux</li><li>Garantie décennale</li></ul></div></section>
 <div class="cadre">{b_guide()}</div>""" + b_urgence() + b_services_detail() + b_etapes() + b_confiance() + b_chantiers(6) + b_assureurs() + b_carte() + f"""<section class="paysage">{VUE}<div class="cadre texte2">
 {titre("Un métier, un département, un numéro")}
 <div class="prose"><p>{MARQUE} intervient dans tout le Morbihan : dépannage, recherche de fuite, chauffe-eau, sanitaires, salles de bain et assainissement.</p>
