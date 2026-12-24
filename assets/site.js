@@ -24,7 +24,10 @@
      Sur ordinateur : bouton pause, et rien ne bouge si les animations sont réduites.
      Si le téléphone refuse la lecture automatique (économie d'énergie), des images animées prennent le relais ;
      la vraie vidéo revient au premier toucher. */
-  const mobile = matchMedia("(max-width:700px),(hover:none) and (pointer:coarse)").matches;
+  const mobile = matchMedia("(max-width:700px),(hover:none) and (pointer:coarse)").matches, format = matchMedia("(max-width:700px)").matches ? "-m" : "";
+  /* Image du relais : Safari sait lire une vidéo MP4 comme une image, en pleine qualité ; les autres navigateurs reçoivent un WebP animé */
+  const VERSION = "?v=1"; let mp4 = !!format;
+  const animer = (img, nom) => { const f = e => `/assets/video/${nom}${format}.${e}${VERSION}`; img.onerror = () => { mp4 = false; if (!img.src.includes(".webp")) img.src = f("webp"); }; img.src = f(mp4 ? "mp4" : "webp"); };
   $$("[data-hero],[data-film]").forEach(z => {
     const v = $("video", z), b = $(".pause", z), film = z.matches("[data-film]"), img = new Image();
     let arret = calme.matches && !mobile, vue = false, secours = false, garde = 0, etape = () => {};
@@ -33,7 +36,7 @@
     const relais = () => { if (secours || arret || !v.paused) return; secours = true; v.removeAttribute("autoplay"); lire(); };
     const lire = () => {
       clearTimeout(garde); const oui = vue && !arret;
-      if (secours) { if (oui) { if (!film) img.src = "/assets/video/hero-anim.webp"; v.after(img); } else img.remove(); etape(oui); return; }
+      if (secours) { if (oui) { if (!film) animer(img, "hero-anim"); v.after(img); } else img.remove(); etape(oui); return; }
       if (!oui) { v.pause(); return; }
       v.play().catch(e => { if (e.name === "NotAllowedError") relais(); });
       garde = setTimeout(relais, 4000);
@@ -60,7 +63,7 @@
     };
     v.addEventListener("playing", suivre); v.addEventListener("seeked", suivre);
     /* Relais : une image animée par étape, le texte avance au même rythme */
-    const plan = i => { montrer(i); img.src = `/assets/video/etapes-${i + 1}.webp`; t0 = performance.now(); new Image().src = `/assets/video/etapes-${(i + 1) % 4 + 1}.webp`; };
+    const plan = i => { montrer(i); animer(img, `etapes-${i + 1}`); t0 = performance.now(); animer(new Image(), `etapes-${(i + 1) % 4 + 1}`); };
     const avancer = () => { const p = (performance.now() - t0) / 4000; barre(p); if (p >= 1) plan((ici + 1) % 4); tour = requestAnimationFrame(avancer); };
     etape = oui => { cancelAnimationFrame(tour); if (oui) { plan(ici); avancer(); } };
     onglets.forEach((x, i) => x.addEventListener("click", () => {

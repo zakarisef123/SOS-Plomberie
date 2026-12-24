@@ -242,7 +242,7 @@ form .note{margin:0}
   .haut__a .btn{display:none}.haut__g{width:calc(100% - 28px)}.haut .marque img,.tiroir .marque img{width:64px;height:64px}
   .barre{display:grid;grid-template-columns:1.2fr 1.35fr .9fr;gap:8px;position:fixed;inset:auto 0 0;z-index:21;background:#fff;border-top:1px solid var(--trait);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
   .barre a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:var(--rb);border:1.5px solid #BCC5CC;text-decoration:none;font-weight:600;font-size:1rem}.barre .wa{width:22px;height:22px}.barre .barre__a{background:var(--rouge);border-color:var(--rouge);color:#fff}
-  .hero::after{background:linear-gradient(0deg,rgb(15 22 30/.9),rgb(15 22 30/.62) 70%,rgb(15 22 30/.4))}.hero__g{min-height:min(640px,100svh - 148px);justify-content:flex-end;padding-block:84px 100px}.hero .chapo{margin:16px 0 24px}.hero__v{object-position:76% 50%}
+  .hero::after{background:linear-gradient(0deg,rgb(15 22 30/.9),rgb(15 22 30/.62) 70%,rgb(15 22 30/.4))}.hero__g{min-height:min(640px,100svh - 148px);justify-content:flex-end;padding-block:84px 100px}.hero .chapo{margin:16px 0 24px}.hero__v{object-position:50% 50%}
   .hero__f{margin-top:22px;font-size:.95rem}.hero__f li+li{margin-left:10px;padding-left:10px}.hero .actions>.btn{flex:1 1 45%;padding-inline:12px}.hero .actions>.btn:first-child{flex-basis:100%}
   form.guide{grid-template-columns:minmax(0,1fr);padding:20px;gap:16px}.pause{right:14px;top:14px}
   .metiers{grid-template-columns:minmax(0,1fr)}.metier .actions>:is(:first-child,.lien){grid-column:1/-1}.metier__t,.metier:first-child .metier__t{padding:22px 20px 24px}
