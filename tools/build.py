@@ -326,12 +326,12 @@ def b_form(h2="Décrivez votre besoin", commune="", service=""):
 
 # ------------------------------------------------------------------ données structurées
 def ld_plombier(zone=None):
-    d = {"@type": "Plumber", "@id": SITE + "/#entreprise", "name": f"{MARQUE} Finistère", "alternateName": MARQUE, "telephone": "+33754864939",
+    d = {"@type": "Plumber", "@id": SITE + "/#entreprise", "name": f"{MARQUE} Finistère", "alternateName": MARQUE, "telephone": "+33675898305",
          "description": "Dépannage et travaux de plomberie dans tout le Finistère, 7 jours sur 7.",
          "areaServed": [{"@type": "AdministrativeArea", "name": "Finistère", "identifier": "29"}] + ([{"@type": "City", "name": zone["nom"], "postalCode": zone["cp"][0], "geo": {"@type": "GeoCoordinates", "latitude": zone["lat"], "longitude": zone["lon"]}}] if zone else []),
          "address": {"@type": "PostalAddress", "addressRegion": "Finistère", "addressCountry": "FR"},
          "knowsAbout": [s["nom"] for s in SERVICES],
-         "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+33754864939", "areaServed": "FR", "availableLanguage": "fr"}, {"@type": "ContactPoint", "contactType": "customer service", "name": "WhatsApp", "telephone": "+" + WA_NUMERO, "url": f"https://wa.me/{WA_NUMERO}", "areaServed": "FR", "availableLanguage": "fr"}],
+         "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+33675898305", "areaServed": "FR", "availableLanguage": "fr"}, {"@type": "ContactPoint", "contactType": "customer service", "name": "WhatsApp", "telephone": "+" + WA_NUMERO, "url": f"https://wa.me/{WA_NUMERO}", "areaServed": "FR", "availableLanguage": "fr"}],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Prestations de plomberie", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["nom"], **({"url": f"{SITE}/{s['slug']}/"} if SITE else {})}} for s in SERVICES]}}
     if SOCIETE: d |= {"legalName": SOCIETE, "identifier": {"@type": "PropertyValue", "propertyID": "SIRET", "value": SIRET.replace(" ", "")}}
     if SITE: d |= {"url": SITE + "/", "logo": SITE + "/icone-512.png", "image": SITE + "/partage.jpg"}
