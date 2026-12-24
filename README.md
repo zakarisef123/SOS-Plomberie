@@ -4,7 +4,7 @@ Site statique (HTML, CSS, JS, sans dépendance) : 7 prestations, 277 communes, 6
 
 ## Modifier le site
 
-- Textes, prix, téléphone : `tools/contenu.py`
+- Textes, prix, téléphone, numéro WhatsApp : `tools/contenu.py`
 - Gabarits des pages : `tools/build.py`, puis `python3 tools/build.py` pour tout régénérer
 - Style et interactions : `assets/site.css`, `assets/site.js`
 - Carte : `tools/carte.py` (contours officiels geo.api.gouv.fr), à relancer seulement si les secteurs changent
@@ -16,7 +16,8 @@ Ne pas modifier les fichiers `index.html` à la main : ils sont réécrits par `
 
 `netlify.toml` lance `build.py`. Netlify fournit l'adresse du site (`URL`) : les balises canoniques, `sitemap.xml`,
 `robots.txt` et les liens de `llms.txt` prennent alors le vrai domaine. En local : `SITE_URL=https://exemple.fr python3 tools/build.py`.
-Le formulaire `demande` utilise Netlify Forms : activer la notification e-mail dans Netlify > Forms.
+Le formulaire `demande` utilise Netlify Forms. Après la première mise en ligne : Netlify > Forms > activer la détection,
+puis Notifications > Email, et saisir l'adresse qui reçoit les demandes (jusqu'à 3 photos, réduites avant l'envoi).
 
 ## Référencement
 

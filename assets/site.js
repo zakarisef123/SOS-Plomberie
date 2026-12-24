@@ -60,6 +60,7 @@
   if (chez && ville) communes().then(l => {
     const x = l.find(c => c.cles[0] === sans(ville) || c.cles[1] === ville.trim()); if (!x) return;
     const a = document.createElement("a"); a.href = x.url; a.textContent = `Nous intervenons à ${x.nom}`.replace("à Le ", "au ").replace("à Les ", "aux ").replace("à Île", "à l’Île"); chez.replaceChildren(a); chez.hidden = false;
+    $$('a[href^="https://wa.me/"]').forEach(w => { const m = new URL(w.href); m.searchParams.set("text", (m.searchParams.get("text") || "").replace("dans le Finistère", a.textContent.replace("Nous intervenons ", ""))); w.href = m.href.replaceAll("+", "%20"); });
     $$('a[href^="/contact/?prestation="]').forEach(d => d.href += "&commune=" + encodeURIComponent(x.nom)); const f = $("#f-com"); if (f && !f.value) f.value = x.nom;
   }).catch(() => {});
 
@@ -199,14 +200,41 @@
     const q = new URLSearchParams(location.search);
     ["prestation", "commune"].forEach(n => { const v = q.get(n); if (v) f.elements[n].value = v; });
     f.noValidate = true;
+    const aide = c => $("#" + c.id + "-a") ? " " + c.id + "-a" : "";
     const champs = $$("[required]", f), verif = c => {
       const id = c.id + "-e"; let m = $("#" + id); const ok = c.validity.valid && c.value.trim();
-      if (ok) { m?.remove(); c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby"); return true; }
+      if (ok) { m?.remove(); c.removeAttribute("aria-invalid"); aide(c) ? c.setAttribute("aria-describedby", aide(c).trim()) : c.removeAttribute("aria-describedby"); return true; }
       if (!m) { m = document.createElement("p"); m.className = "err"; m.id = id; c.after(m); }
-      m.textContent = c.value.trim() ? c.dataset.err || "Vérifiez ce champ." : "Ce champ est nécessaire pour vous répondre."; c.setAttribute("aria-invalid", "true"); c.setAttribute("aria-describedby", id); return false;
+      m.textContent = c.value.trim() ? c.dataset.err || "Vérifiez ce champ." : c.dataset.vide || "Ce champ est nécessaire pour vous répondre."; c.setAttribute("aria-invalid", "true"); c.setAttribute("aria-describedby", id + aide(c)); return false;
     };
     champs.forEach(c => { c.addEventListener("blur", () => c.value && verif(c)); c.addEventListener("input", () => c.hasAttribute("aria-invalid") && verif(c)); });
+    /* Photos : un seul bouton, images réduites sur l'appareil (Netlify refuse plus de 8 Mo par envoi) */
+    const zone = $(".photos", f), cases = $$("[type=file]", zone), liste = $(".photos__l", zone); let photos = [], reduit = 0;
+    const choix = document.createElement("input"); Object.assign(choix, { type: "file", accept: "image/*", multiple: true, id: "f-photo", className: "cache" });
+    const bouton = document.createElement("label"); bouton.className = "btn btn--clair"; bouton.htmlFor = "f-photo"; bouton.textContent = "Ajouter des photos";
+    const etat = document.createElement("p"); etat.className = "photos__e"; etat.setAttribute("role", "status");
+    $(".photos__n", zone).hidden = true; liste.before(choix, bouton); liste.after(etat);
+    const reduire = async x => {
+      const b = await createImageBitmap(x, { imageOrientation: "from-image" }), k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement("canvas");
+      c.width = b.width * k; c.height = b.height * k; c.getContext("2d").drawImage(b, 0, 0, c.width, c.height);
+      const s = await new Promise(r => c.toBlob(r, "image/jpeg", .8)); return new File([s], x.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+    };
+    const poser = () => {
+      cases.forEach((c, i) => { const d = new DataTransfer(); if (photos[i]) d.items.add(photos[i]); c.files = d.files; });
+      $$("img", liste).forEach(i => URL.revokeObjectURL(i.src));
+      liste.replaceChildren(...photos.map((x, i) => {
+        const l = document.createElement("li"), im = new Image(), b = document.createElement("button"); im.src = URL.createObjectURL(x); im.alt = "Photo " + (i + 1);
+        b.type = "button"; b.textContent = "Retirer"; b.setAttribute("aria-label", "Retirer la photo " + (i + 1)); b.onclick = () => { photos.splice(i, 1); etat.textContent = "Photo retirée."; poser(); choix.focus(); }; l.append(im, b); return l;
+      }));
+      choix.disabled = photos.length >= 3; bouton.hidden = choix.disabled;
+    };
+    choix.addEventListener("change", async () => {
+      const lot = [...choix.files], place = 3 - photos.length; let rate = 0; choix.value = ""; reduit++; etat.textContent = "Préparation des photos…";
+      for (const x of lot.slice(0, place)) try { photos.push(await reduire(x)); } catch { rate++; }
+      reduit--; poser(); etat.textContent = rate ? "Une image n’a pas pu être lue. Essayez une photo au format JPEG." : lot.length > place ? "Trois photos au maximum : les autres n’ont pas été ajoutées." : "";
+    });
     f.addEventListener("submit", e => {
+      if (reduit) { e.preventDefault(); etat.textContent = "Les photos se préparent encore. Renvoyez dans un instant."; return; }
       const faux = champs.filter(c => !verif(c));
       if (faux.length) { e.preventDefault(); faux[0].focus(); return; }
       const b = $("[type=submit]", f); b.disabled = true; b.textContent = "Envoi en cours…";
