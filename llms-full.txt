@@ -1,11 +1,11 @@
-# SOS Plomberie Finistère
+# SOS Plomberie Morbihan
 
-> SOS Plomberie est un service de dépannage et de travaux de plomberie dans tout le Finistère (29), en Bretagne : 277 communes, îles comprises, 7 jours sur 7. Téléphone : 06 75 89 83 05. WhatsApp : 06 75 89 83 05 (https://wa.me/33675898305). Devis gratuit, prix annoncé avant les travaux.
+> SOS Plomberie est un service de dépannage et de travaux de plomberie dans tout le Morbihan (56), en Bretagne : 249 communes, îles comprises, 7 jours sur 7. Téléphone : 06 75 89 83 05. WhatsApp : 06 75 89 83 05 (https://wa.me/33675898305). Devis gratuit, prix annoncé avant les travaux.
 
-- Nom : SOS Plomberie Finistère.
+- Nom : SOS Plomberie Morbihan.
 - Assurances : garantie décennale et responsabilité civile professionnelle.
-- Villes principales : Brest, Quimper, Concarneau, Landerneau, Guipavas, Morlaix, Douarnenez, Plouzané, Plougastel-Daoulas, Quimperlé, Le Relecq-Kerhuon, Fouesnant, Landivisiau, Plabennec, Ergué-Gabéric, Saint-Renan.
-- Prix : Prix indicatifs TTC, main-d'œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux.
+- Villes principales : Lorient, Vannes, Lanester, Ploemeur, Hennebont, Pontivy, Auray, Saint-Avé, Guidel, Ploërmel, Séné, Sarzeau, Quéven, Theix-Noyalo, Larmor-Plage, Questembert.
+- Prix indicatifs TTC, main-d'œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux.
 - Dernière mise à jour : 2026-12-24
 
 ## Engagements
@@ -139,7 +139,7 @@ Prix : dès 149 € TTC (la recherche de fuite)
 
 #### Comment trouver une fuite d'eau cachée ?
 
-Fermez tous les robinets et relevez le compteur : s'il avance en une heure, il y a une fuite. Un plombier la localise ensuite sans casser, par écoute acoustique, mise en pression ou caméra. Dans le Finistère, notre recherche de fuite démarre à 149 € TTC et le prix de la réparation est annoncé avant les travaux.
+Fermez tous les robinets et relevez le compteur : s'il avance en une heure, il y a une fuite. Un plombier la localise ensuite sans casser, par écoute acoustique, mise en pression ou caméra. Dans le Morbihan, notre recherche de fuite démarre à 149 € TTC et le prix de la réparation est annoncé avant les travaux.
 
 #### Une petite fuite coûte plus cher qu'une grosse
 
@@ -193,7 +193,7 @@ Beaucoup de contrats habitation la prennent en charge lorsque la fuite a causé 
 Page : /debouchage-canalisation/
 Prix : dès 89 € TTC (le débouchage)
 
-#### Combien coûte un débouchage dans le Finistère ?
+#### Combien coûte un débouchage dans le Morbihan ?
 
 Le débouchage d'un WC, d'un évier ou d'une douche démarre à 89 € TTC, main-d'œuvre comprise. Le prix final dépend de l'emplacement du bouchon et de l'outil nécessaire : pompe, furet manuel ou furet motorisé. Il vous est annoncé sur place, avant de commencer.
 
@@ -250,9 +250,9 @@ Prix : dès 99 € TTC (le dépannage)
 
 #### Chauffe-eau en panne : réparer ou remplacer ?
 
-Réparez si la cuve est saine et qu'une seule pièce est en cause : résistance, thermostat, anode ou groupe de sécurité. Remplacez si la cuve est percée ou si les pannes s'enchaînent. Le dépannage démarre à 99 € TTC, hors pièces, dans tout le Finistère.
+Réparez si la cuve est saine et qu'une seule pièce est en cause : résistance, thermostat, anode ou groupe de sécurité. Remplacez si la cuve est percée ou si les pannes s'enchaînent. Le dépannage démarre à 99 € TTC, hors pièces, dans tout le Morbihan.
 
-#### En Finistère, c'est la rouille qui use les ballons
+#### Dans le Morbihan, c'est la rouille qui use les ballons
 
 Sur le granit et le schiste bretons, l'eau est douce et peu calcaire. Le tartre fait donc moins de dégâts qu'ailleurs. En revanche, une eau douce et légèrement acide attaque les métaux : l'anode du ballon s'use plus vite, puis c'est la cuve et les raccords qui rouillent.
 
@@ -469,11 +469,11 @@ Prix : dès 249 € TTC (la vidange ou le curage)
 
 #### Qui s'occupe d'une fosse ou d'un regard bouché ?
 
-Entre la maison et la limite de propriété, l'installation est à la charge du propriétaire : un plombier la débouche, la répare ou la remet en conformité. Au-delà, c'est le service d'assainissement public. Nos interventions démarrent à 249 € TTC dans le Finistère.
+Entre la maison et la limite de propriété, l'installation est à la charge du propriétaire : un plombier la débouche, la répare ou la remet en conformité. Au-delà, c'est le service d'assainissement public. Nos interventions démarrent à 249 € TTC dans le Morbihan.
 
 #### Égout ou fosse : votre maison dépend de l'un des deux
 
-À Brest, à Quimper et dans la plupart des bourgs, les eaux usées partent au réseau public. Dans les hameaux, les fermes et une partie des maisons de bord de mer, elles sont souvent traitées sur place, avec une fosse toutes eaux, une ancienne fosse septique ou une micro-station.
+À Vannes, à Lorient et dans la plupart des bourgs, les eaux usées partent au réseau public. Dans les hameaux, les fermes et une partie des maisons de bord de mer, elles sont souvent traitées sur place, avec une fosse toutes eaux, une ancienne fosse septique ou une micro-station.
 
 Dans les deux cas, ce qui se trouve entre le logement et la limite de propriété est à la charge du propriétaire. C'est là que nous intervenons.
 
@@ -517,67 +517,67 @@ Le service d'assainissement de votre commune ou de votre agglomération. Si notr
 
 Non. Un siphon sec, une ventilation bouchée ou un joint de WC usé donnent la même odeur. On cherche là d'abord, c'est moins cher.
 
-## Secteurs du Finistère
+## Secteurs du Morbihan
 
-### Brest et le pays d'Iroise
+### Vannes et la presqu'île de Rhuys
 
-Le centre de Brest a été reconstruit après la guerre. Ses immeubles se ressemblent, leurs colonnes d'eau et leurs évacuations ont le même âge, et quand une vanne d'étage est bloquée, c'est souvent tout le palier qui attend. À Recouvrance et Saint-Marc, on trouve aussi des maisons plus anciennes, agrandies par morceaux.
+À Vannes, le centre ancien tient derrière ses remparts. Maisons à pans de bois, cloisons qui ne sont pas droites, évacuations qui font des détours : on y cherche une fuite avant d'ouvrir quoi que ce soit. Autour, à Saint-Avé, Séné ou Theix-Noyalo, les pavillons et les lotissements ont leur propre réseau enterré entre le compteur et la maison.
 
-Vers Plouzané, Saint-Renan et Le Conquet, les pavillons et les maisons de bord de mer ont leur propre réseau enterré et des robinets exposés au sel. À Ouessant et Molène, tout se prépare avant le bateau : la panne se diagnostique d'abord au téléphone, pour partir avec les bonnes pièces.
+Sur la presqu'île de Rhuys, de Sarzeau à Arzon, beaucoup de maisons restent fermées une partie de l'année. La remise en eau du printemps révèle les joints secs et les groupes de sécurité grippés. À l'Île-aux-Moines et à l'Île-d'Arz, tout se prépare avant le bateau.
 
-Pannes fréquentes : Colonnes et vannes d'immeubles de la reconstruction ; Fuites entre le compteur et la maison ; Robinets extérieurs rongés par l'air salin.
+Pannes fréquentes : Fuites cachées dans des murs épais ou à pans de bois ; Fuites entre le compteur et la maison ; Remise en eau des résidences secondaires.
 
-Communes : Bohars (29820), Brélès (29810), Brest (29200), Gouesnou (29850), Guilers (29820), Guipavas (29490), Île-Molène (29259), Lampaul-Plouarzel (29810), Landunvez (29840), Lanildut (29840), Lanrivoaré (29290), Le Conquet (29217), Le Relecq-Kerhuon (29480), Locmaria-Plouzané (29280), Milizac-Guipronvel (29290), Ouessant (29242), Plouarzel (29810), Plougastel-Daoulas (29470), Plougonvelin (29217), Ploumoguer (29810), Plourin (29830), Plouzané (29280), Porspoder (29840), Saint-Renan (29290), Trébabu (29217), Tréouergat (29290).
+Communes : Arradon (56610), Arzon (56640), Brandivy (56390), Colpo (56390), Elven (56250), Grand-Champ (56390), Île-aux-Moines (56780), Île-d'Arz (56840), Le Cours (56230), Le Hézo (56450), Le Tour-du-Parc (56370), Locmaria-Grand-Champ (56390), Locqueltas (56390), Meucon (56890), Monterblanc (56250), Plaudren (56420), Plescop (56890), Ploeren (56880), Plumelec (56420), Plumergat (56400), Saint-Armel (56450), Saint-Avé (56890), Saint-Gildas-de-Rhuys (56730), Saint-Guyomard (56460), Saint-Nolff (56250), Sarzeau (56370), Séné (56860), Sulniac (56250), Surzur (56450), Theix-Noyalo (56450), Trédion (56250), Treffléan (56250), Vannes (56000).
 
-### Landerneau, Lesneven et les Abers
+### Auray, Quiberon et Belle-Île
 
-À Landerneau, l'Élorn traverse la ville et les rez-de-chaussée proches des quais le savent. Un clapet anti-retour en bon état évite que l'eau du réseau remonte par la douche. Dans les rues anciennes, les salles d'eau ont souvent été ajoutées après coup, avec des évacuations à faible pente.
+À Auray, les maisons du port de Saint-Goustan bordent la rivière, et leurs rez-de-chaussée ont intérêt à avoir des évacuations protégées. De Carnac à Quiberon, le vent et le sel usent les robinets extérieurs, les colliers et les raccords. Un chauffe-eau trop petit se remarque dès l'arrivée de la famille en été.
 
-Du côté de Lesneven, de Plabennec et des Abers, l'habitat est dispersé : fermes, longères, lotissements autour des bourgs. Une bonne partie des maisons ont leur assainissement individuel.
+À Belle-Île, à Houat et à Hœdic, la panne se diagnostique d'abord au téléphone, avec des photos et des dimensions, pour embarquer avec les bonnes pièces. Vers Pluvigner et Landaul, les longères et les fermes ont souvent leur assainissement individuel.
 
-Pannes fréquentes : Clapets anti-retour à poser ou à remplacer ; Évacuations à faible pente qui se bouchent ; Fosses et épandages à remettre en état.
+Pannes fréquentes : Robinets et raccords rongés par l'air salin ; Chauffe-eau sous-dimensionnés pour l'été ; Fuites passées inaperçues dans une maison fermée.
 
-Communes : Bourg-Blanc (29860), Coat-Méal (29870), Daoulas (29460), Dirinon (29460), Goulven (29890), Guissény (29880), Hôpital-Camfrout (29460), Irvillac (29460), Kerlouan (29890), Kernilis (29260), Kernouës (29260), Kersaint-Plabennec (29860), La Forest-Landerneau (29800), La Martyre (29800), La Roche-Maurice (29800), Lampaul-Ploudalmézeau (29830), Lanarvily (29260), Landéda (29870), Landerneau (29800), Lanhouarneau (29430), Lanneuffret (29400), Lannilis (29870), Le Drennec (29860), Le Folgoët (29260), Le Tréhou (29450), Lesneven (29260), Loc-Brévalaire (29260), Logonna-Daoulas (29460), Loperhet (29470), Pencran (29800), Plabennec (29860), Ploudalmézeau (29830), Ploudaniel (29260), Plouédern (29800), Plouescat (29430), Plouguerneau (29880), Plouguin (29830), Plouider (29260), Plounéour-Brignogan-plages (29890), Plounéventer (29400), Plounévez-Lochrist (29430), Plouvien (29860), Saint-Divy (29800), Saint-Eloy (29460), Saint-Frégant (29260), Saint-Méen (29260), Saint-Pabu (29830), Saint-Thonan (29800), Saint-Urbain (29800), Tréflévénez (29800), Tréflez (29430), Trégarantec (29260), Tréglonou (29870), Trémaouézan (29800).
+Communes : Auray (56400), Baden (56870), Bangor (56360), Belz (56550), Brech (56400), Camors (56330), Carnac (56340), Crach (56950), Erdeven (56410), Étel (56410), Hœdic (56170), Île-d'Houat (56170), La Trinité-sur-Mer (56470), Landaul (56690), Landévant (56690), Larmor-Baden (56870), Le Bono (56400), Le Palais (56360), Locmaria (56360), Locmariaquer (56740), Locoal-Mendon (56550), Ploemel (56400), Plougoumelen (56400), Plouharnel (56340), Plouhinec (56680), Pluneret (56400), Pluvigner (56330), Quiberon (56170), Saint-Philibert (56470), Saint-Pierre-Quiberon (56510), Sainte-Anne-d'Auray (56400), Sainte-Hélène (56700), Sauzon (56360).
 
-### Morlaix, Saint-Pol-de-Léon et Landivisiau
+### Lorient, Hennebont et le pays de Plouay
 
-Morlaix est une ville en pente, serrée sous son viaduc. Maisons hautes, étages étroits, tuyaux qui passent d'un logement à l'autre : une fuite au troisième se voit parfois au premier. Trouver l'origine avant d'ouvrir évite d'abîmer trois appartements pour un seul joint.
+Le centre de Lorient a été reconstruit après la guerre. Ses immeubles se ressemblent, leurs colonnes d'eau et leurs évacuations ont souvent le même âge, et quand une vanne d'étage est bloquée, c'est parfois tout le palier qui attend. À Lanester, Ploemeur ou Larmor-Plage, on trouve davantage de pavillons, avec des canalisations enterrées dans le jardin.
 
-Sur la côte, de Roscoff à Carantec, beaucoup de résidences secondaires restent fermées l'hiver. La remise en eau du printemps révèle les joints secs et les groupes de sécurité grippés.
+À Hennebont, le Blavet traverse la ville et les logements proches des quais le savent : un clapet anti-retour en bon état évite que l'eau du réseau remonte par la douche. À Groix, la date dépend du bateau. Vers Plouay et Inguiniel, l'habitat est dispersé et les fosses sont fréquentes.
 
-Pannes fréquentes : Fuites qui traversent plusieurs étages ; Remise en eau des résidences secondaires ; Groupes de sécurité grippés après l'hiver.
+Pannes fréquentes : Colonnes et vannes d'immeubles de la reconstruction ; Canalisations enterrées qui fuient au jardin ; Clapets anti-retour à poser ou à remplacer.
 
-Communes : Bodilis (29400), Botsorhel (29650), Carantec (29660), Cléder (29233), Commana (29450), Garlan (29610), Guerlesquin (29650), Guiclan (29410), Guimaëc (29620), Guimiliau (29400), Henvic (29670), Île-de-Batz (29253), Lampaul-Guimiliau (29400), Landivisiau (29400), Lanmeur (29620), Lannéanou (29640), Loc-Eguiner (29400), Locmélar (29400), Locquénolé (29670), Locquirec (29241), Mespaul (29420), Morlaix (29600), Pleyber-Christ (29410), Ploudiry (29800), Plouégat-Guérand (29620), Plouégat-Moysan (29650), Plouénan (29420), Plouezoc'h (29252), Plougar (29440), Plougasnou (29630), Plougonven (29640), Plougoulm (29250), Plougourvest (29400), Plouigneau (29610), Plourin-lès-Morlaix (29600), Plouvorn (29420), Plouzévédé (29440), Roscoff (29680), Saint-Derrien (29440), Saint-Jean-du-Doigt (29630), Saint-Martin-des-Champs (29600), Saint-Pol-de-Léon (29250), Saint-Sauveur (29400), Saint-Servais (29400), Saint-Thégonnec Loc-Eguiner (29410), Saint-Vougay (29440), Sainte-Sève (29600), Santec (29250), Sibiril (29250), Sizun (29450), Taulé (29670), Tréflaouénan (29440), Trézilidé (29440).
+Communes : Berné (56240), Brandérion (56700), Calan (56240), Caudan (56850), Cléguer (56620), Gâvres (56680), Gestel (56530), Groix (56590), Guidel (56520), Hennebont (56700), Inguiniel (56240), Inzinzac-Lochrist (56650), Kernascléden (56540), Kervignac (56700), Lanester (56600), Languidic (56440), Lanvaudan (56240), Larmor-Plage (56260), Locmiquélic (56570), Lorient (56100), Merlevenez (56700), Nostang (56690), Ploemeur (56270), Plouay (56240), Pont-Scorff (56620), Port-Louis (56290), Quéven (56530), Riantec (56670).
 
-### Châteaulin, Crozon et Carhaix
+### Pontivy, Baud et le pays de Gourin
 
-De la presqu'île de Crozon aux monts d'Arrée, c'est la partie la moins dense du département et la plus exposée. Sur les hauteurs, vers Huelgoat ou Brennilis, il gèle quelques nuits par an : assez pour fendre un tuyau dans un garage ou une dépendance. À Châteaulin, c'est l'Aulne qu'il faut surveiller en hiver.
+À Pontivy, les rues étroites du vieux centre côtoient les alignements de la ville napoléonienne. Dans les immeubles anciens, les salles d'eau ont souvent été ajoutées après coup, avec des évacuations à faible pente. Près du Blavet, les appareils des rez-de-chaussée méritent d'être protégés contre les refoulements.
 
-Les maisons en pierre et les corps de ferme ont souvent des réseaux posés à des époques différentes, avec du cuivre, du PVC et parfois encore du plomb.
+Vers Gourin, Le Faouët et Guémené-sur-Scorff, on est loin de la douceur de la côte : il gèle quelques nuits par an, assez pour fendre un tuyau dans un garage ou une dépendance. Les maisons en pierre et les corps de ferme mélangent souvent du cuivre, du PVC et parfois encore du plomb.
 
-Pannes fréquentes : Tuyaux gelés dans les garages et les dépendances ; Raccords entre plomb, cuivre et PER ; Assainissement individuel des maisons isolées.
+Pannes fréquentes : Tuyaux gelés dans les garages et les dépendances ; Évacuations à faible pente qui se bouchent ; Raccords entre plomb, cuivre et PER.
 
-Communes : Argol (29560), Berrien (29690), Bolazec (29640), Botmeur (29690), Brasparts (29190), Brennilis (29690), Camaret-sur-Mer (29570), Carhaix-Plouguer (29270), Cast (29150), Châteaulin (29150), Châteauneuf-du-Faou (29520), Cléden-Poher (29270), Collorec (29530), Crozon (29160), Dinéault (29150), Edern (29510), Gouézec (29190), Hanvec (29460), Huelgoat (29690), Kergloff (29270), La Feuillée (29690), Landeleau (29530), Landévennec (29560), Lannédern (29190), Lanvéoc (29160), Laz (29520), Le Cloître-Pleyben (29190), Le Cloître-Saint-Thégonnec (29410), Le Faou (29590), Lennon (29190), Lopérec (29590), Loqueffret (29530), Lothey (29190), Motreff (29270), Pleyben (29190), Ploéven (29550), Plomodiern (29550), Plonévez-du-Faou (29530), Plounéour-Ménez (29410), Plounévézel (29270), Plouyé (29690), Pont-de-Buis-lès-Quimerch (29590), Port-Launay (29150), Poullaouen (29246), Quéménéven (29180), Roscanvel (29570), Rosnoën (29590), Saint-Coulitz (29150), Saint-Goazec (29520), Saint-Hernin (29270), Saint-Rivoal (29190), Saint-Ségal (29590), Saint-Thois (29520), Scrignac (29640), Spézet (29540), Telgruc-sur-Mer (29560), Trégarvan (29560).
+Communes : Baud (56150), Bignan (56500), Bubry (56310), Cléguérec (56480), Crédin (56580), Évellys (56500), Gourin (56110), Gueltas (56920), Guémené-sur-Scorff (56160), Guénin (56150), Guern (56310), Guiscriff (56560), Kerfourn (56920), Kergrist (56300), La Chapelle-Neuve (56500), Langoëlan (56160), Langonnet (56630), Lanvénégen (56320), Le Croisty (56540), Le Faouët (56320), Le Saint (56110), Le Sourn (56300), Lignol (56160), Locmalo (56160), Locminé (56500), Malguénac (56300), Melrand (56310), Meslan (56320), Moréac (56500), Moustoir-Ac (56500), Neulliac (56300), Noyal-Pontivy (56920), Persquen (56160), Ploërdut (56160), Plouray (56770), Pluméliau-Bieuzy (56310), Plumelin (56500), Pontivy (56300), Priziac (56320), Quistinic (56310), Radenac (56500), Réguiny (56500), Rohan (56580), Roudouallec (56110), Saint-Aignan (56480), Saint-Allouestre (56500), Saint-Barthélemy (56150), Saint-Caradec-Trégomel (56540), Saint-Gérand-Croixanvec (56920), Saint-Gonnery (56920), Saint-Jean-Brévelay (56660), Saint-Thuriau (56300), Saint-Tugdual (56540), Sainte-Brigitte (56480), Séglien (56160), Silfiac (56480).
 
-### Quimper, Douarnenez et le pays bigouden
+### Ploërmel, Josselin et Malestroit
 
-À Quimper, le vieux centre entoure la cathédrale et les quais bordent l'Odet et le Steïr. On y travaille dans des immeubles à pans de bois où les cloisons ne sont pas droites et où les évacuations font des détours. Autour, à Ergué-Gabéric ou Pluguffan, les pavillons des années 1970 et 1980 arrivent à l'âge des premières grosses réparations.
+Josselin et Malestroit se sont construites au bord de l'Oust. Dans les rues basses, quelques gestes comptent avant l'hiver : vérifier le clapet anti-retour, dégager les regards, poser les appareils un peu en hauteur. Les maisons anciennes y ont des murs épais, où une fuite peut suinter longtemps avant de se voir.
 
-De Douarnenez à Penmarc'h, le vent et le sel usent les robinets, les colliers et les raccords. Les penty rénovés demandent des installations compactes, avec une salle de bain qui tient dans quelques mètres carrés.
+Autour de Ploërmel, de Guer et de Mauron, les bourgs sont entourés de hameaux et de fermes. Une bonne partie des maisons ont une fosse et un épandage, à entretenir et à remettre en conformité lors d'une vente.
 
-Pannes fréquentes : Fuites cachées dans des murs épais ou à pans de bois ; Raccords corrodés près de la côte ; Petites salles de bain à réaménager.
+Pannes fréquentes : Refoulements après de fortes pluies ; Fuites cachées dans des murs en pierre ; Fosses et épandages à remettre en état.
 
-Communes : Audierne (29770), Bénodet (29950), Beuzec-Cap-Sizun (29790), Briec (29510), Cléden-Cap-Sizun (29770), Clohars-Fouesnant (29950), Combrit (29120), Confort-Meilars (29790), Douarnenez (29100), Ergué-Gabéric (29500), Gouesnach (29950), Goulien (29770), Gourlizon (29710), Guengat (29180), Guiler-sur-Goyen (29710), Guilvinec (29730), Île-de-Sein (29990), Île-Tudy (29980), Kerlaz (29100), Landrévarzec (29510), Landudal (29510), Landudec (29710), Le Juch (29100), Locronan (29180), Loctudy (29750), Mahalon (29790), Penmarch (29760), Peumerit (29710), Pleuven (29170), Plobannalec-Lesconil (29740), Plogastel-Saint-Germain (29710), Plogoff (29770), Plogonnec (29180), Plomelin (29700), Plomeur (29120), Plonéis (29710), Plonéour-Lanvern (29720), Plonévez-Porzay (29550), Plouhinec (29780), Plovan (29720), Plozévet (29710), Pluguffan (29700), Pont-Croix (29790), Pont-l'Abbé (29120), Pouldergat (29100), Pouldreuzic (29710), Poullan-sur-Mer (29100), Primelin (29770), Quimper (29000), Saint-Évarzec (29170), Saint-Jean-Trolimon (29120), Saint-Nic (29550), Treffiagat (29730), Tréguennec (29720), Tréméoc (29120), Tréogat (29720).
+Communes : Augan (56800), Beignon (56380), Billio (56420), Bohal (56140), Bréhan (56580), Brignac (56430), Buléon (56420), Campénéac (56800), Caro (56140), Concoret (56430), Cruguel (56420), Évriguet (56490), Forges de Lanouée (56120), Gourhel (56800), Guégon (56120), Guéhenno (56420), Guer (56380), Guillac (56800), Guilliers (56490), Helléan (56120), Josselin (56120), La Croix-Helléan (56120), La Grée-Saint-Laurent (56120), La Trinité-Porhoët (56490), Lantillac (56120), Lizio (56460), Loyat (56800), Malestroit (56140), Mauron (56430), Ménéac (56490), Missiriac (56140), Mohon (56490), Monteneuf (56380), Montertelot (56800), Néant-sur-Yvel (56430), Pleucadeuc (56140), Pleugriffet (56120), Ploërmel (56800), Porcaro (56380), Réminiac (56140), Ruffiac (56140), Saint-Abraham (56140), Saint-Brieuc-de-Mauron (56430), Saint-Congard (56140), Saint-Gravé (56220), Saint-Laurent-sur-Oust (56140), Saint-Léry (56430), Saint-Malo-de-Beignon (56380), Saint-Malo-des-Trois-Fontaines (56490), Saint-Marcel (56140), Saint-Servant (56120), Sérent (56460), Taupont (56800), Tréhorenteuc (56430), Val d'Oust (56460).
 
-### Concarneau, Rosporden et Quimperlé
+### Questembert, La Gacilly et la Vilaine
 
-De Concarneau à Clohars-Carnoët, les maisons de bord de mer alternent longues absences et semaines très occupées. Un chauffe-eau trop petit se remarque dès l'arrivée de la famille, et un robinet laissé ouvert dans une maison vide peut couler des semaines.
+De Questembert à Rochefort-en-Terre et à La Gacilly, les maisons en pierre ont été agrandies par morceaux. Les réseaux y datent de plusieurs époques, et une petite salle de bain trouve parfois sa place sous l'escalier ou dans l'ancienne étable : il faut des installations compactes et des pentes bien calculées.
 
-À Quimperlé, l'Isole et l'Ellé se rejoignent en pleine ville basse. Les logements proches des quais ont intérêt à avoir des évacuations protégées et des appareils posés en hauteur. Dans l'arrière-pays, vers Rosporden et Scaër, les longères gardent souvent une fosse.
+Vers Muzillac, Damgan et Pénestin, les maisons de vacances alternent longues absences et semaines très occupées. Un robinet laissé ouvert dans une maison vide peut couler des semaines. Du côté de La Roche-Bernard et d'Allaire, l'assainissement individuel est courant dans les hameaux.
 
-Pannes fréquentes : Chauffe-eau sous-dimensionnés pour l'été ; Refoulements après de fortes pluies ; Fuites passées inaperçues dans une maison fermée.
+Pannes fréquentes : Petites salles de bain à réaménager ; Remise en eau des maisons de vacances ; Assainissement individuel des maisons isolées.
 
-Communes : Arzano (29300), Bannalec (29380), Baye (29300), Clohars-Carnoët (29360), Concarneau (29900), Coray (29370), Elliant (29370), Fouesnant (29170), Guilligomarc'h (29300), La Forêt-Fouesnant (29940), Langolen (29510), Le Trévoux (29380), Leuhan (29390), Locunolé (29310), Melgven (29140), Mellac (29300), Moëlan-sur-Mer (29350), Névez (29920), Pont-Aven (29930), Querrien (29310), Quimperlé (29300), Rédené (29300), Riec-sur-Bélon (29340), Rosporden (29140), Saint-Thurien (29380), Saint-Yvi (29140), Scaër (29390), Tourch (29140), Trégourez (29970), Trégunc (29910), Tréméven (29300).
+Communes : Allaire (56350), Ambon (56190), Arzal (56190), Béganne (56350), Berric (56230), Billiers (56190), Caden (56220), Camoël (56130), Carentoir (56910), Cournon (56200), Damgan (56750), Férel (56130), La Gacilly (56200), La Roche-Bernard (56130), La Trinité-Surzur (56190), La Vraie-Croix (56250), Larré (56230), Lauzach (56190), Le Guerno (56190), Les Fougerêts (56200), Limerzel (56220), Malansac (56220), Marzan (56130), Molac (56230), Muzillac (56190), Nivillac (56130), Noyal-Muzillac (56190), Péaule (56130), Peillac (56220), Pénestin (56760), Pluherlin (56220), Questembert (56230), Rieux (56350), Rochefort-en-Terre (56220), Saint-Dolay (56130), Saint-Gorgon (56350), Saint-Jacut-les-Pins (56220), Saint-Jean-la-Poterie (56350), Saint-Martin-sur-Oust (56200), Saint-Nicolas-du-Tertre (56910), Saint-Perreux (56350), Saint-Vincent-sur-Oust (56350), Théhillac (56130), Tréal (56140).
 
 ## Conseils
 
@@ -630,7 +630,7 @@ Fermez le robinet général de la maison, puis regardez le compteur. S'il tourne
 
 Si votre consommation dépasse le double de la moyenne des trois années précédentes, le service d'eau doit vous prévenir. Quand la fuite se trouve sur une canalisation après compteur, vous pouvez demander le plafonnement : il faut envoyer, dans le mois qui suit l'alerte, l'attestation d'un plombier indiquant l'endroit de la fuite et la date de réparation. Les fuites de WC, de robinets, d'appareils et de chauffage sont exclues.
 
-### Eau douce en Finistère : protéger son chauffe-eau et ses tuyaux
+### Eau douce dans le Morbihan : protéger son chauffe-eau et ses tuyaux
 
 On entend partout parler de calcaire. Chez nous, le problème est souvent l'inverse : une eau trop douce, qui ne laisse pas de traces blanches mais grignote le métal.
 
@@ -659,7 +659,7 @@ Il vérifie aussi que deux métaux différents ne se touchent pas sans raccord d
 
 #### Faut-il un adoucisseur ?
 
-Presque jamais dans le Finistère. Un adoucisseur retire le calcaire d'une eau qui n'en a pas assez, et la rend encore plus agressive. Avant d'en acheter un, regardez la dureté indiquée sur votre facture d'eau ou sur le site du ministère de la Santé.
+Presque jamais dans le Morbihan. Un adoucisseur retire le calcaire d'une eau qui n'en a pas assez, et la rend encore plus agressive. Avant d'en acheter un, regardez la dureté indiquée sur votre facture d'eau ou sur le site du ministère de la Santé.
 
 ### Dégât des eaux : déclarer sans rien oublier
 
@@ -760,9 +760,9 @@ Un plombier de notre entreprise. Nous vous disons à l'avance qui vient et vers 
 
 Oui : assurance décennale et responsabilité civile professionnelle. Demandez l'attestation avant les travaux, c'est votre droit et nous vous l'envoyons.
 
-#### Intervenez-vous dans tout le Finistère ?
+#### Intervenez-vous dans tout le Morbihan ?
 
-Oui, dans les 277 communes du département. Pour les îles, le délai dépend des bateaux et de la météo : appelez-nous pour en convenir.
+Oui, dans les 249 communes du département. Pour les îles, le délai dépend des bateaux et de la météo : appelez-nous pour en convenir.
 
 #### Et s'il y a un souci après ?
 

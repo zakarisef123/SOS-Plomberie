@@ -105,19 +105,19 @@
     ["Assainissement", "assainissement", "assainissement|fosse|egout|spanc|regard|odeur"], ["Urgence", "urgence-plombier", "urgence|dimanche|week end|nuit"], ["Tarifs", "tarifs", "tarif|prix|cout|combien|devis"],
     ["Couper l'eau", "conseils/couper-l-eau", "couper l eau|robinet arret|vanne"], ["Éviter les arnaques", "conseils/eviter-les-arnaques", "arnaque|abus|siret"], ["Questions fréquentes", "faq", "faq|question"], ["Contact", "contact", "contact|telephone|mail"]
   ].map(([nom, u, m]) => ({ nom, aide: "Page", cles: [sans(nom), ...m.split("|")], url: `/${u}/` }));
-  $$("[data-cherche]").forEach(z => suggerer($("input", z), $("ul", z), () => communes().then(c => [...SUJETS, ...c], () => SUJETS), x => location.assign(x.url), "Rien trouvé. Essayez « fuite » ou « Brest »."));
+  $$("[data-cherche]").forEach(z => suggerer($("input", z), $("ul", z), () => communes().then(c => [...SUJETS, ...c], () => SUJETS), x => location.assign(x.url), "Rien trouvé. Essayez « fuite » ou « Vannes »."));
 
   /* Accueil : problème + commune = bonne page */
   const guide = $("[data-guide]");
   if (guide) {
-    const v = $("#ou", guide); suggerer(v, $("#ou-l", guide), communes, () => $("[type=submit]", guide).focus(), "Aucune commune du Finistère à ce nom");
+    const v = $("#ou", guide); suggerer(v, $("#ou-l", guide), communes, () => $("[type=submit]", guide).focus(), "Aucune commune du Morbihan à ce nom");
     guide.addEventListener("submit", e => { e.preventDefault(); const b = guide.elements.besoin.value, c = v.value.trim(); location.assign(`/${b}/${c ? "?commune=" + encodeURIComponent(c) : ""}`); });
   }
   const chez = $(".chez"), ville = new URLSearchParams(location.search).get("commune");
   if (chez && ville) communes().then(l => {
     const x = l.find(c => c.cles[0] === sans(ville) || c.cles[1] === ville.trim()); if (!x) return;
     const a = document.createElement("a"); a.href = x.url; a.textContent = `Nous intervenons à ${x.nom}`.replace("à Le ", "au ").replace("à Les ", "aux ").replace("à Île", "à l’Île"); chez.replaceChildren(a); chez.hidden = false;
-    $$('a[href^="https://wa.me/"]').forEach(w => { const m = new URL(w.href); m.searchParams.set("text", (m.searchParams.get("text") || "").replace("dans le Finistère", a.textContent.replace("Nous intervenons ", ""))); w.href = m.href.replaceAll("+", "%20"); });
+    $$('a[href^="https://wa.me/"]').forEach(w => { const m = new URL(w.href); m.searchParams.set("text", (m.searchParams.get("text") || "").replace("dans le Morbihan", a.textContent.replace("Nous intervenons ", ""))); w.href = m.href.replaceAll("+", "%20"); });
     $$('a[href^="/contact/?prestation="]').forEach(d => d.href += "&commune=" + encodeURIComponent(x.nom)); const f = $("#f-com"); if (f && !f.value) f.value = x.nom;
   }).catch(() => {});
 
@@ -146,7 +146,7 @@
   });
 
   /* Carte */
-  const VILLES = { brest: 1, quimper: 1, morlaix: 1, concarneau: 1, "carhaix-plouguer": 1, crozon: 1, landerneau: 2, chateaulin: 2, quimperle: 1, "saint-pol-de-leon": 2, douarnenez: 2, lesneven: 2, ouessant: 1, "pont-l-abbe": 2 };
+  const VILLES = { vannes: 1, lorient: 1, auray: 1, pontivy: 1, ploermel: 1, questembert: 1, gourin: 1, quiberon: 1, "le-palais": 1, sarzeau: 2, hennebont: 2, baud: 2, josselin: 2, guer: 2, "la-gacilly": 2, "la-roche-bernard": 2, groix: 2 };
   const el = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; return e; };
 
   function monter(boite, D) {
@@ -154,7 +154,7 @@
     const M = D.w * .045, TOUT = { x: -M, y: -M * D.h / D.w, w: D.w + 2 * M, h: (D.w + 2 * M) * D.h / D.w }; let vue = { ...TOUT }, anim, choisi = null, filtre = null;
     const chemins = D.communes.map((c, i) => { const p = el("path", { d: c[8], class: "c", style: `--c:var(--s${c[3]})` }); p.dataset.i = i; svg.append(p); return p; });
     D.secteurs.forEach(d => svg.append(el("path", { d, class: "sec" })));
-    const marques = D.communes.flatMap((c, i) => VILLES[c[1]] ? [{ i, n: VILLES[c[1]], c: svg.appendChild(el("circle", { cx: c[4], cy: c[5] })), t: svg.appendChild(el("text", { x: c[4] }, c[0].replace("-Plouguer", ""))) }] : []);
+    const marques = D.communes.flatMap((c, i) => VILLES[c[1]] ? [{ i, n: VILLES[c[1]], c: svg.appendChild(el("circle", { cx: c[4], cy: c[5] })), t: svg.appendChild(el("text", { x: c[4] }, c[0])) }] : []);
     const nom = svg.appendChild(el("text", { visibility: "hidden" }));
 
     const poser = v => {
@@ -233,13 +233,13 @@
     /* recherche */
     if (atlas) {
       const prendre = i => choisir(i);
-      suggerer($("#ville", atlas), $("#villes", atlas), communes, x => choisir(x.i), "Aucune commune du Finistère à ce nom");
+      suggerer($("#ville", atlas), $("#villes", atlas), communes, x => choisir(x.i), "Aucune commune du Morbihan à ce nom");
       const ici = $(".ici", atlas), dire = t => { const p = document.createElement("p"); p.className = "fiche__v"; p.textContent = t; fiche.replaceChildren(p); };
       if (!navigator.geolocation) ici.hidden = true;
       ici.addEventListener("click", () => { dire("Recherche de votre position…"); navigator.geolocation.getCurrentPosition(({ coords: g }) => {
         const [x0, y0, r] = D.p, pt = svg.createSVGPoint(); pt.x = (g.longitude * Math.PI / 180 - x0) * r; pt.y = (-Math.log(Math.tan(Math.PI / 4 + g.latitude * Math.PI / 360)) - y0) * r;
         const i = chemins.findIndex(p => p.isPointInFill(pt));
-        i < 0 ? dire("Vous semblez être en dehors du Finistère. Tapez le nom de la commune à dépanner.") : prendre(i);
+        i < 0 ? dire("Vous semblez être en dehors du Morbihan. Tapez le nom de la commune à dépanner.") : prendre(i);
       }, () => dire("Position indisponible. Tapez le nom de votre commune."), { timeout: 9000, maximumAge: 6e5 }); });
     }
     if (boite.dataset.commune) { const i = D.communes.findIndex(c => c[1] === boite.dataset.commune); choisi = i; vue = borner({ x: D.communes[i][4] - D.w / 5, y: D.communes[i][5] - D.h / 5, w: D.w / 2.5 }); choisir(i, false); }

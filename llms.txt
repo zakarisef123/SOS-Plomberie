@@ -1,11 +1,11 @@
-# SOS Plomberie Finistère
+# SOS Plomberie Morbihan
 
-> SOS Plomberie est un service de dépannage et de travaux de plomberie dans tout le Finistère (29), en Bretagne : 277 communes, îles comprises, 7 jours sur 7. Téléphone : 06 75 89 83 05. WhatsApp : 06 75 89 83 05 (https://wa.me/33675898305). Devis gratuit, prix annoncé avant les travaux.
+> SOS Plomberie est un service de dépannage et de travaux de plomberie dans tout le Morbihan (56), en Bretagne : 249 communes, îles comprises, 7 jours sur 7. Téléphone : 06 75 89 83 05. WhatsApp : 06 75 89 83 05 (https://wa.me/33675898305). Devis gratuit, prix annoncé avant les travaux.
 
-- Nom : SOS Plomberie Finistère.
+- Nom : SOS Plomberie Morbihan.
 - Assurances : garantie décennale et responsabilité civile professionnelle.
-- Villes principales : Brest, Quimper, Concarneau, Landerneau, Guipavas, Morlaix, Douarnenez, Plouzané, Plougastel-Daoulas, Quimperlé, Le Relecq-Kerhuon, Fouesnant, Landivisiau, Plabennec, Ergué-Gabéric, Saint-Renan.
-- Prix : Prix indicatifs TTC, main-d'œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux.
+- Villes principales : Lorient, Vannes, Lanester, Ploemeur, Hennebont, Pontivy, Auray, Saint-Avé, Guidel, Ploërmel, Séné, Sarzeau, Quéven, Theix-Noyalo, Larmor-Plage, Questembert.
+- Prix indicatifs TTC, main-d'œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux.
 - Dernière mise à jour : 2026-12-24
 
 ## Prestations
@@ -29,22 +29,22 @@
 
 ## Secteurs d'intervention
 
-- [Brest et le pays d'Iroise](/zones-intervention/brest-pays-iroise/): 26 communes, dont Brest, Guipavas, Plouzané, Plougastel-Daoulas
-- [Landerneau, Lesneven et les Abers](/zones-intervention/landerneau-lesneven-abers/): 54 communes, dont Landerneau, Plabennec, Lesneven, Plouguerneau
-- [Morlaix, Saint-Pol-de-Léon et Landivisiau](/zones-intervention/morlaix-leon/): 53 communes, dont Morlaix, Landivisiau, Saint-Pol-de-Léon, Plouigneau
-- [Châteaulin, Crozon et Carhaix](/zones-intervention/chateaulin-crozon-carhaix/): 57 communes, dont Crozon, Carhaix-Plouguer, Châteaulin, Pleyben
-- [Quimper, Douarnenez et le pays bigouden](/zones-intervention/quimper-pays-bigouden/): 56 communes, dont Quimper, Douarnenez, Ergué-Gabéric, Pont-l'Abbé
-- [Concarneau, Rosporden et Quimperlé](/zones-intervention/concarneau-quimperle/): 31 communes, dont Concarneau, Quimperlé, Fouesnant, Rosporden
+- [Vannes et la presqu'île de Rhuys](/zones-intervention/vannes-presqu-ile-de-rhuys/): 33 communes, dont Vannes, Saint-Avé, Séné, Sarzeau
+- [Auray, Quiberon et Belle-Île](/zones-intervention/auray-quiberon-belle-ile/): 33 communes, dont Auray, Pluvigner, Brech, Pluneret
+- [Lorient, Hennebont et le pays de Plouay](/zones-intervention/lorient-hennebont-plouay/): 28 communes, dont Lorient, Lanester, Ploemeur, Hennebont
+- [Pontivy, Baud et le pays de Gourin](/zones-intervention/pontivy-baud-gourin/): 56 communes, dont Pontivy, Baud, Locminé, Pluméliau-Bieuzy
+- [Ploërmel, Josselin et Malestroit](/zones-intervention/ploermel-josselin-malestroit/): 55 communes, dont Ploërmel, Guer, Sérent, Mauron
+- [Questembert, La Gacilly et la Vilaine](/zones-intervention/questembert-la-gacilly-vilaine/): 44 communes, dont Questembert, Muzillac, Nivillac, La Gacilly
 
 ## Conseils
 
 - [Trouver et fermer son robinet d'arrêt général](/conseils/couper-l-eau/): Où chercher le robinet d'arrêt général en maison et en appartement, comment le fermer et que faire s'il est bloqué.
 - [Facture d'eau trop élevée : trouver la cause en une heure](/conseils/facture-d-eau-trop-elevee/): Le test du compteur, les WC, le groupe de sécurité, et la règle qui plafonne la facture en cas de fuite après compteur.
-- [Eau douce en Finistère : protéger son chauffe-eau et ses tuyaux](/conseils/eau-douce-et-corrosion/): Pourquoi l'eau peu calcaire du Finistère use les métaux, comment contrôler l'anode et repérer une corrosion à temps.
+- [Eau douce dans le Morbihan : protéger son chauffe-eau et ses tuyaux](/conseils/eau-douce-et-corrosion/): Pourquoi l'eau peu calcaire du Morbihan use les métaux, comment contrôler l'anode et repérer une corrosion à temps.
 - [Dégât des eaux : déclarer sans rien oublier](/conseils/constat-degat-des-eaux/): Délai de déclaration, constat amiable, photos, facture du plombier : la marche à suivre après un dégât des eaux.
 - [Dépannage à domicile : cinq réflexes contre les arnaques](/conseils/eviter-les-arnaques/): Devis écrit, SIRET, attestation d'assurance, paiement : ce qu'il faut vérifier avant de laisser un dépanneur commencer.
 
 ## Optional
 
 - [Version complète](/llms-full.txt): tous les textes du site en Markdown
-- [Carte et liste des 277 communes](/zones-intervention/): une page par commune
+- [Carte et liste des 249 communes](/zones-intervention/): une page par commune

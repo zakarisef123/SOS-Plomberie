@@ -146,7 +146,7 @@ form.guide{position:relative;z-index:3;margin-top:-68px;border:1px solid var(--t
 .fiche .btn{align-self:flex-start;margin-top:auto}
 .puces{display:flex;flex-wrap:wrap;gap:8px}.puces button{display:flex;gap:8px;align-items:center;min-height:44px;padding:8px 14px;border-radius:var(--rb);border:1px solid #4F6272;background:none;color:#fff;font-size:.95rem}
 .puces i{width:11px;height:11px;border-radius:50%;background:var(--c)}.puces button:hover{border-color:#fff}.puces [aria-pressed=true]{background:#fff;color:var(--encre);border-color:#fff}
-.carte{position:relative;min-width:0;align-self:start}.carte__s{position:relative;width:100%;aspect-ratio:2000/1801}
+.carte{position:relative;min-width:0;align-self:start}.carte__s{position:relative;width:100%;aspect-ratio:2000/1632}
 .carte svg[role=img]{width:100%;height:100%;overflow:hidden;border-radius:var(--r);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .carte.zoome svg[role=img]{cursor:grab;touch-action:none}.carte.tire svg[role=img]{cursor:grabbing}
 .carte .c{fill:var(--c);stroke:var(--mer);stroke-width:.8;vector-effect:non-scaling-stroke;transition:fill-opacity .2s;cursor:pointer}
@@ -195,7 +195,7 @@ form .note{margin:0}
 .bref{padding-block:clamp(40px,5vw,64px)}.bref+.bloc{padding-top:clamp(20px,3vw,40px)!important}
 .bref__g{display:grid;grid-template-columns:7fr 5fr;gap:28px 64px;align-items:start}.bref h2{font-size:clamp(1.5rem,2.3vw,1.95rem);margin-bottom:12px}.bref p{font-size:1.12rem;max-width:64ch}
 .bref dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;border-left:3px solid var(--rouge);padding-left:28px}.bref dt{color:var(--gris);font-size:.95rem}.bref dd{font-weight:600}
-.phare{background:var(--brume)}.phare__i img{width:100%;height:clamp(260px,38vw,560px);object-fit:cover;object-position:50% 62%}.phare .texte2{padding-block:var(--esp)}
+.paysage{background:var(--brume)}.paysage__i img{width:100%;height:clamp(260px,38vw,560px);object-fit:cover;object-position:50% 16%}.paysage .texte2{padding-block:var(--esp)}
 
 /* pages intérieures */
 .entete{background:var(--brume)}.entete__g{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;padding-block:clamp(36px,5vw,72px)}.entete__g--seul{grid-template-columns:minmax(0,860px)}

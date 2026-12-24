@@ -2,17 +2,17 @@
 """Fabrique data/communes.json et assets/carte.json (la carte interactive).
 
 À relancer seulement si les communes ou les secteurs changent :
-    curl --compressed -o /tmp/29.geojson 'https://geo.api.gouv.fr/departements/29/communes?fields=nom,code,codesPostaux,population&format=geojson&geometry=contour'
-    python3 tools/carte.py /tmp/29.geojson        (demande npx pour mapshaper)
+    curl --compressed -o /tmp/56.geojson 'https://geo.api.gouv.fr/departements/56/communes?fields=nom,code,codesPostaux,population&format=geojson&geometry=contour'
+    python3 tools/carte.py /tmp/56.geojson        (demande npx pour mapshaper)
 """
 import json, math, re, subprocess, sys, tempfile, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 W = 2000  # largeur de la carte, en unités SVG
-SECTEURS = [("brest", ["brest", "saint-renan", "le-conquet", "ouessant"]), ("landerneau", ["landerneau", "lesneven", "lannilis"]),
-            ("morlaix", ["morlaix", "saint-pol-de-leon", "landivisiau"]), ("chateaulin", ["chateaulin", "crozon", "carhaix-plouguer", "huelgoat"]),
-            ("quimper", ["quimper", "pont-l-abbe", "douarnenez", "audierne"]), ("concarneau", ["concarneau", "quimperle", "rosporden"])]
+SECTEURS = [("vannes", ["vannes", "sarzeau", "elven", "grand-champ"]), ("auray", ["auray", "carnac", "quiberon", "belz", "pluvigner", "le-palais"]),
+            ("lorient", ["lorient", "hennebont", "guidel", "plouay", "port-louis", "groix"]), ("pontivy", ["pontivy", "gourin", "le-faouet", "baud", "locmine", "guemene-sur-scorff"]),
+            ("ploermel", ["ploermel", "josselin", "mauron", "guer", "malestroit"]), ("questembert", ["questembert", "la-roche-bernard", "muzillac", "la-gacilly", "allaire"])]
 
 def slug(n):
     n = unicodedata.normalize("NFD", n.replace("œ", "oe")).encode("ascii", "ignore").decode().lower()
@@ -45,8 +45,6 @@ def main(src):
     for f in g["features"]:
         p = f["properties"]
         dist, p["s"], p["pole"] = min((km(p["c"], by[h]["c"]), i, h) for i, (_, hs) in enumerate(SECTEURS) for h in hs)
-        if p["slug"] == "telgruc-sur-mer":   # presqu'île de Crozon, pas Douarnenez (de l'autre côté de la baie)
-            dist, p["s"], p["pole"] = km(p["c"], by["crozon"]["c"]), 3, "crozon"
         p["km"] = round(dist)
     with tempfile.TemporaryDirectory() as d:
         json.dump(g, open(f"{d}/a.json", "w"))
