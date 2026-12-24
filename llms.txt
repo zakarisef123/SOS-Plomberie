@@ -1,0 +1,50 @@
+# SOS Plomberie Finistère
+
+> SOS Plomberie est un service de dépannage et de travaux de plomberie dans tout le Finistère (29), en Bretagne : 277 communes, îles comprises, 7 jours sur 7. Téléphone : 07 54 86 49 39. Devis gratuit, prix annoncé avant les travaux.
+
+- Entreprise : SOS RENOV, SASU, SIRET 102 042 009 00013, siège 22 rue Canteduc, 30000 Nîmes. SOS Plomberie est son nom commercial dans le Finistère.
+- Assurances : garantie décennale et responsabilité civile professionnelle.
+- Villes principales : Brest, Quimper, Concarneau, Landerneau, Guipavas, Morlaix, Douarnenez, Plouzané, Plougastel-Daoulas, Quimperlé, Le Relecq-Kerhuon, Fouesnant, Landivisiau, Plabennec, Ergué-Gabéric, Saint-Renan.
+- Prix : Prix indicatifs TTC, main-d'œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux.
+- Dernière mise à jour : 2026-12-24
+
+## Prestations
+
+- [Recherche et réparation de fuite](/recherche-de-fuite/): Compteur qui tourne, tache au mur, facture en hausse : on trouve la fuite avant d'ouvrir. Prix : dès 149 € TTC (la recherche de fuite).
+- [Débouchage de WC et canalisations](/debouchage-canalisation/): Évier, douche, WC ou regard : au furet ou à la pompe, sans produit chimique. Prix : dès 89 € TTC (le débouchage).
+- [Chauffe-eau et ballon](/chauffe-eau/): Panne, fuite, disjoncteur qui saute : réparer si ça vaut le coup, remplacer sinon. Prix : dès 99 € TTC (le dépannage).
+- [Robinetterie et sanitaires](/installation-sanitaire/): WC, lavabo, douche, mitigeur : pose, raccordement et contrôle d'étanchéité. Prix : dès 149 € TTC (la pose d'un WC ou d'un lavabo).
+- [Dégât des eaux](/degat-des-eaux/): Arrêter l'eau, trouver la cause, réparer et documenter pour l'assurance. Prix : dès 119 € TTC (la mise en sécurité).
+- [Rénovation de salle de bain](/renovation-salle-de-bain/): Douche à la place de la baignoire, WC suspendu, pièce refaite : un seul interlocuteur. Prix : sur devis gratuit.
+- [Assainissement](/assainissement/): Fosse, regard, poste de relevage, raccordement à l'égout, mise en conformité SPANC. Prix : dès 249 € TTC (la vidange ou le curage).
+
+## Pages utiles
+
+- [Urgence plomberie](/urgence-plombier/): les premiers gestes pour huit pannes courantes
+- [Tarifs](/tarifs/): prix de départ et contenu obligatoire d'un devis
+- [L'entreprise](/notre-entreprise/): identité, assurances et engagements écrits
+- [Réalisations](/realisations/): photos avant et après
+- [Questions fréquentes](/faq/): prix, délais, assurance, matériel
+- [Contact](/contact/): téléphone et demande de devis
+
+## Secteurs d'intervention
+
+- [Brest et le pays d'Iroise](/zones-intervention/brest-pays-iroise/): 26 communes, dont Brest, Guipavas, Plouzané, Plougastel-Daoulas
+- [Landerneau, Lesneven et les Abers](/zones-intervention/landerneau-lesneven-abers/): 54 communes, dont Landerneau, Plabennec, Lesneven, Plouguerneau
+- [Morlaix, Saint-Pol-de-Léon et Landivisiau](/zones-intervention/morlaix-leon/): 53 communes, dont Morlaix, Landivisiau, Saint-Pol-de-Léon, Plouigneau
+- [Châteaulin, Crozon et Carhaix](/zones-intervention/chateaulin-crozon-carhaix/): 57 communes, dont Crozon, Carhaix-Plouguer, Châteaulin, Pleyben
+- [Quimper, Douarnenez et le pays bigouden](/zones-intervention/quimper-pays-bigouden/): 56 communes, dont Quimper, Douarnenez, Ergué-Gabéric, Pont-l'Abbé
+- [Concarneau, Rosporden et Quimperlé](/zones-intervention/concarneau-quimperle/): 31 communes, dont Concarneau, Quimperlé, Fouesnant, Rosporden
+
+## Conseils
+
+- [Trouver et fermer son robinet d'arrêt général](/conseils/couper-l-eau/): Où chercher le robinet d'arrêt général en maison et en appartement, comment le fermer et que faire s'il est bloqué.
+- [Facture d'eau trop élevée : trouver la cause en une heure](/conseils/facture-d-eau-trop-elevee/): Le test du compteur, les WC, le groupe de sécurité, et la règle qui plafonne la facture en cas de fuite après compteur.
+- [Eau douce en Finistère : protéger son chauffe-eau et ses tuyaux](/conseils/eau-douce-et-corrosion/): Pourquoi l'eau peu calcaire du Finistère use les métaux, comment contrôler l'anode et repérer une corrosion à temps.
+- [Dégât des eaux : déclarer sans rien oublier](/conseils/constat-degat-des-eaux/): Délai de déclaration, constat amiable, photos, facture du plombier : la marche à suivre après un dégât des eaux.
+- [Dépannage à domicile : cinq réflexes contre les arnaques](/conseils/eviter-les-arnaques/): Devis écrit, SIRET, attestation d'assurance, paiement : ce qu'il faut vérifier avant de laisser un dépanneur commencer.
+
+## Optional
+
+- [Version complète](/llms-full.txt): tous les textes du site en Markdown
+- [Carte et liste des 277 communes](/zones-intervention/): une page par commune

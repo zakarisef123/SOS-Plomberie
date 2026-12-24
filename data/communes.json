@@ -1,0 +1,3605 @@
+[
+{
+"nom": "Argol",
+"slug": "argol",
+"cp": [
+"29560"
+],
+"population": 1065,
+"lon": -4.2937,
+"lat": 48.2471,
+"km": 15,
+"pole": "crozon",
+"secteur": "chateaulin"
+},
+{
+"nom": "Arzano",
+"slug": "arzano",
+"cp": [
+"29300"
+],
+"population": 1441,
+"lon": -3.4428,
+"lat": 47.8932,
+"km": 9,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Audierne",
+"slug": "audierne",
+"cp": [
+"29770"
+],
+"population": 3727,
+"lon": -4.5614,
+"lat": 48.0277,
+"km": 0,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Bannalec",
+"slug": "bannalec",
+"cp": [
+"29380"
+],
+"population": 5725,
+"lon": -3.6952,
+"lat": 47.9352,
+"km": 8,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Baye",
+"slug": "baye",
+"cp": [
+"29300"
+],
+"population": 1369,
+"lon": -3.6132,
+"lat": 47.8559,
+"km": 4,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Bénodet",
+"slug": "benodet",
+"cp": [
+"29950"
+],
+"population": 3849,
+"lon": -4.076,
+"lat": 47.8784,
+"km": 11,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Berrien",
+"slug": "berrien",
+"cp": [
+"29690"
+],
+"population": 943,
+"lon": -3.7657,
+"lat": 48.403,
+"km": 5,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Beuzec-Cap-Sizun",
+"slug": "beuzec-cap-sizun",
+"cp": [
+"29790"
+],
+"population": 1008,
+"lon": -4.5074,
+"lat": 48.0716,
+"km": 6,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Bodilis",
+"slug": "bodilis",
+"cp": [
+"29400"
+],
+"population": 1723,
+"lon": -4.1201,
+"lat": 48.5153,
+"km": 4,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Bohars",
+"slug": "bohars",
+"cp": [
+"29820"
+],
+"population": 3727,
+"lon": -4.5219,
+"lat": 48.4314,
+"km": 4,
+"pole": "brest",
+"secteur": "brest"
+},
+{
+"nom": "Bolazec",
+"slug": "bolazec",
+"cp": [
+"29640"
+],
+"population": 168,
+"lon": -3.5945,
+"lat": 48.4428,
+"km": 15,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Botmeur",
+"slug": "botmeur",
+"cp": [
+"29690"
+],
+"population": 224,
+"lon": -3.9227,
+"lat": 48.3769,
+"km": 12,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Botsorhel",
+"slug": "botsorhel",
+"cp": [
+"29650"
+],
+"population": 425,
+"lon": -3.6288,
+"lat": 48.5062,
+"km": 18,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Bourg-Blanc",
+"slug": "bourg-blanc",
+"cp": [
+"29860"
+],
+"population": 3573,
+"lon": -4.5,
+"lat": 48.4958,
+"km": 8,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Brasparts",
+"slug": "brasparts",
+"cp": [
+"29190"
+],
+"population": 1067,
+"lon": -3.9503,
+"lat": 48.3195,
+"km": 15,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Brélès",
+"slug": "breles",
+"cp": [
+"29810"
+],
+"population": 868,
+"lon": -4.6871,
+"lat": 48.4712,
+"km": 7,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Brennilis",
+"slug": "brennilis",
+"cp": [
+"29690"
+],
+"population": 454,
+"lon": -3.8509,
+"lat": 48.3599,
+"km": 7,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Brest",
+"slug": "brest",
+"cp": [
+"29200"
+],
+"population": 142346,
+"lon": -4.5023,
+"lat": 48.4003,
+"km": 0,
+"pole": "brest",
+"secteur": "brest"
+},
+{
+"nom": "Briec",
+"slug": "briec",
+"cp": [
+"29510"
+],
+"population": 5816,
+"lon": -4.0204,
+"lat": 48.0938,
+"km": 12,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Camaret-sur-Mer",
+"slug": "camaret-sur-mer",
+"cp": [
+"29570"
+],
+"population": 2494,
+"lon": -4.5867,
+"lat": 48.2682,
+"km": 7,
+"pole": "crozon",
+"secteur": "chateaulin"
+},
+{
+"nom": "Carantec",
+"slug": "carantec",
+"cp": [
+"29660"
+],
+"population": 3272,
+"lon": -3.914,
+"lat": 48.655,
+"km": 6,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Carhaix-Plouguer",
+"slug": "carhaix-plouguer",
+"cp": [
+"29270"
+],
+"population": 7412,
+"lon": -3.566,
+"lat": 48.2687,
+"km": 0,
+"pole": "carhaix-plouguer",
+"secteur": "chateaulin"
+},
+{
+"nom": "Cast",
+"slug": "cast",
+"cp": [
+"29150"
+],
+"population": 1570,
+"lon": -4.1189,
+"lat": 48.1489,
+"km": 7,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Châteaulin",
+"slug": "chateaulin",
+"cp": [
+"29150"
+],
+"population": 5085,
+"lon": -4.0738,
+"lat": 48.203,
+"km": 0,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Châteauneuf-du-Faou",
+"slug": "chateauneuf-du-faou",
+"cp": [
+"29520"
+],
+"population": 3651,
+"lon": -3.8209,
+"lat": 48.1888,
+"km": 19,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Cléden-Cap-Sizun",
+"slug": "cleden-cap-sizun",
+"cp": [
+"29770"
+],
+"population": 916,
+"lon": -4.6561,
+"lat": 48.054,
+"km": 8,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Cléden-Poher",
+"slug": "cleden-poher",
+"cp": [
+"29270"
+],
+"population": 1130,
+"lon": -3.6642,
+"lat": 48.2431,
+"km": 8,
+"pole": "carhaix-plouguer",
+"secteur": "chateaulin"
+},
+{
+"nom": "Cléder",
+"slug": "cleder",
+"cp": [
+"29233"
+],
+"population": 3584,
+"lon": -4.1243,
+"lat": 48.6604,
+"km": 10,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Clohars-Carnoët",
+"slug": "clohars-carnoet",
+"cp": [
+"29360"
+],
+"population": 4708,
+"lon": -3.5667,
+"lat": 47.7945,
+"km": 7,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Clohars-Fouesnant",
+"slug": "clohars-fouesnant",
+"cp": [
+"29950"
+],
+"population": 2264,
+"lon": -4.0828,
+"lat": 47.8982,
+"km": 11,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Coat-Méal",
+"slug": "coat-meal",
+"cp": [
+"29870"
+],
+"population": 1133,
+"lon": -4.5398,
+"lat": 48.506,
+"km": 7,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Collorec",
+"slug": "collorec",
+"cp": [
+"29530"
+],
+"population": 588,
+"lon": -3.7713,
+"lat": 48.2915,
+"km": 8,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Combrit",
+"slug": "combrit",
+"cp": [
+"29120"
+],
+"population": 4265,
+"lon": -4.1642,
+"lat": 47.8872,
+"km": 5,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Commana",
+"slug": "commana",
+"cp": [
+"29450"
+],
+"population": 983,
+"lon": -3.9697,
+"lat": 48.4104,
+"km": 14,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Concarneau",
+"slug": "concarneau",
+"cp": [
+"29900"
+],
+"population": 20845,
+"lon": -3.9071,
+"lat": 47.8965,
+"km": 0,
+"pole": "concarneau",
+"secteur": "concarneau"
+},
+{
+"nom": "Confort-Meilars",
+"slug": "confort-meilars",
+"cp": [
+"29790"
+],
+"population": 861,
+"lon": -4.4347,
+"lat": 48.056,
+"km": 8,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Coray",
+"slug": "coray",
+"cp": [
+"29370"
+],
+"population": 1856,
+"lon": -3.8551,
+"lat": 48.0659,
+"km": 13,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Crozon",
+"slug": "crozon",
+"cp": [
+"29160"
+],
+"population": 7499,
+"lon": -4.4921,
+"lat": 48.2449,
+"km": 0,
+"pole": "crozon",
+"secteur": "chateaulin"
+},
+{
+"nom": "Daoulas",
+"slug": "daoulas",
+"cp": [
+"29460"
+],
+"population": 1864,
+"lon": -4.2638,
+"lat": 48.3558,
+"km": 11,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Dinéault",
+"slug": "dineault",
+"cp": [
+"29150"
+],
+"population": 1853,
+"lon": -4.1667,
+"lat": 48.2178,
+"km": 7,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Dirinon",
+"slug": "dirinon",
+"cp": [
+"29460"
+],
+"population": 2188,
+"lon": -4.2692,
+"lat": 48.4009,
+"km": 6,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Douarnenez",
+"slug": "douarnenez",
+"cp": [
+"29100"
+],
+"population": 14068,
+"lon": -4.328,
+"lat": 48.0801,
+"km": 0,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Edern",
+"slug": "edern",
+"cp": [
+"29510"
+],
+"population": 2186,
+"lon": -3.9607,
+"lat": 48.1194,
+"km": 13,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Elliant",
+"slug": "elliant",
+"cp": [
+"29370"
+],
+"population": 3427,
+"lon": -3.9025,
+"lat": 48.0079,
+"km": 9,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Ergué-Gabéric",
+"slug": "ergue-gaberic",
+"cp": [
+"29500"
+],
+"population": 8606,
+"lon": -4.0079,
+"lat": 48.0122,
+"km": 6,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Fouesnant",
+"slug": "fouesnant",
+"cp": [
+"29170"
+],
+"population": 10436,
+"lon": -4.0177,
+"lat": 47.8789,
+"km": 8,
+"pole": "concarneau",
+"secteur": "concarneau"
+},
+{
+"nom": "Garlan",
+"slug": "garlan",
+"cp": [
+"29610"
+],
+"population": 1043,
+"lon": -3.7666,
+"lat": 48.6038,
+"km": 4,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Gouesnach",
+"slug": "gouesnach",
+"cp": [
+"29950"
+],
+"population": 2836,
+"lon": -4.1109,
+"lat": 47.9172,
+"km": 9,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Gouesnou",
+"slug": "gouesnou",
+"cp": [
+"29850"
+],
+"population": 6501,
+"lon": -4.4632,
+"lat": 48.4467,
+"km": 6,
+"pole": "brest",
+"secteur": "brest"
+},
+{
+"nom": "Gouézec",
+"slug": "gouezec",
+"cp": [
+"29190"
+],
+"population": 1111,
+"lon": -3.9722,
+"lat": 48.1701,
+"km": 8,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Goulien",
+"slug": "goulien",
+"cp": [
+"29770"
+],
+"population": 446,
+"lon": -4.5925,
+"lat": 48.0584,
+"km": 4,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Goulven",
+"slug": "goulven",
+"cp": [
+"29890"
+],
+"population": 432,
+"lon": -4.2957,
+"lat": 48.6238,
+"km": 5,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Gourlizon",
+"slug": "gourlizon",
+"cp": [
+"29710"
+],
+"population": 949,
+"lon": -4.2696,
+"lat": 48.0254,
+"km": 7,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Guengat",
+"slug": "guengat",
+"cp": [
+"29180"
+],
+"population": 1846,
+"lon": -4.196,
+"lat": 48.0412,
+"km": 9,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Guerlesquin",
+"slug": "guerlesquin",
+"cp": [
+"29650"
+],
+"population": 1285,
+"lon": -3.5877,
+"lat": 48.5319,
+"km": 19,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Guiclan",
+"slug": "guiclan",
+"cp": [
+"29410"
+],
+"population": 2585,
+"lon": -3.9798,
+"lat": 48.5431,
+"km": 7,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Guiler-sur-Goyen",
+"slug": "guiler-sur-goyen",
+"cp": [
+"29710"
+],
+"population": 520,
+"lon": -4.3612,
+"lat": 48.0168,
+"km": 7,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Guilers",
+"slug": "guilers",
+"cp": [
+"29820"
+],
+"population": 8268,
+"lon": -4.5623,
+"lat": 48.4191,
+"km": 5,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Guilligomarc'h",
+"slug": "guilligomarc-h",
+"cp": [
+"29300"
+],
+"population": 803,
+"lon": -3.4261,
+"lat": 47.9434,
+"km": 14,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Guilvinec",
+"slug": "guilvinec",
+"cp": [
+"29730"
+],
+"population": 2669,
+"lon": -4.2859,
+"lat": 47.8004,
+"km": 9,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Guimaëc",
+"slug": "guimaec",
+"cp": [
+"29620"
+],
+"population": 982,
+"lon": -3.7061,
+"lat": 48.6792,
+"km": 12,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Guimiliau",
+"slug": "guimiliau",
+"cp": [
+"29400"
+],
+"population": 994,
+"lon": -3.9971,
+"lat": 48.4817,
+"km": 6,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Guipavas",
+"slug": "guipavas",
+"cp": [
+"29490"
+],
+"population": 15538,
+"lon": -4.3964,
+"lat": 48.4307,
+"km": 9,
+"pole": "brest",
+"secteur": "brest"
+},
+{
+"nom": "Guissény",
+"slug": "guisseny",
+"cp": [
+"29880"
+],
+"population": 1979,
+"lon": -4.4115,
+"lat": 48.617,
+"km": 8,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Hanvec",
+"slug": "hanvec",
+"cp": [
+"29460"
+],
+"population": 2025,
+"lon": -4.1397,
+"lat": 48.3299,
+"km": 15,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Henvic",
+"slug": "henvic",
+"cp": [
+"29670"
+],
+"population": 1181,
+"lon": -3.9314,
+"lat": 48.6326,
+"km": 6,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Hôpital-Camfrout",
+"slug": "hopital-camfrout",
+"cp": [
+"29460"
+],
+"population": 2215,
+"lon": -4.2387,
+"lat": 48.3243,
+"km": 14,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Huelgoat",
+"slug": "huelgoat",
+"cp": [
+"29690"
+],
+"population": 1440,
+"lon": -3.7585,
+"lat": 48.3617,
+"km": 0,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Île-de-Batz",
+"slug": "ile-de-batz",
+"cp": [
+"29253"
+],
+"population": 458,
+"lon": -4.0152,
+"lat": 48.7457,
+"km": 8,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Île-de-Sein",
+"slug": "ile-de-sein",
+"cp": [
+"29990"
+],
+"population": 263,
+"lon": -4.8585,
+"lat": 48.0387,
+"km": 22,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Île-Molène",
+"slug": "ile-molene",
+"cp": [
+"29259"
+],
+"population": 176,
+"lon": -4.9602,
+"lat": 48.3958,
+"km": 12,
+"pole": "ouessant",
+"secteur": "brest"
+},
+{
+"nom": "Île-Tudy",
+"slug": "ile-tudy",
+"cp": [
+"29980"
+],
+"population": 742,
+"lon": -4.1607,
+"lat": 47.8536,
+"km": 4,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Irvillac",
+"slug": "irvillac",
+"cp": [
+"29460"
+],
+"population": 1411,
+"lon": -4.2014,
+"lat": 48.3669,
+"km": 10,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Kergloff",
+"slug": "kergloff",
+"cp": [
+"29270"
+],
+"population": 897,
+"lon": -3.6459,
+"lat": 48.2802,
+"km": 6,
+"pole": "carhaix-plouguer",
+"secteur": "chateaulin"
+},
+{
+"nom": "Kerlaz",
+"slug": "kerlaz",
+"cp": [
+"29100"
+],
+"population": 805,
+"lon": -4.2635,
+"lat": 48.0914,
+"km": 5,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Kerlouan",
+"slug": "kerlouan",
+"cp": [
+"29890"
+],
+"population": 1999,
+"lon": -4.3785,
+"lat": 48.6478,
+"km": 9,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Kernilis",
+"slug": "kernilis",
+"cp": [
+"29260"
+],
+"population": 1407,
+"lon": -4.4111,
+"lat": 48.5754,
+"km": 7,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Kernouës",
+"slug": "kernoues",
+"cp": [
+"29260"
+],
+"population": 665,
+"lon": -4.3446,
+"lat": 48.594,
+"km": 3,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Kersaint-Plabennec",
+"slug": "kersaint-plabennec",
+"cp": [
+"29860"
+],
+"population": 1571,
+"lon": -4.3626,
+"lat": 48.4788,
+"km": 8,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "La Feuillée",
+"slug": "la-feuillee",
+"cp": [
+"29690"
+],
+"population": 677,
+"lon": -3.8521,
+"lat": 48.3912,
+"km": 8,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "La Forest-Landerneau",
+"slug": "la-forest-landerneau",
+"cp": [
+"29800"
+],
+"population": 2018,
+"lon": -4.3149,
+"lat": 48.4342,
+"km": 4,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "La Forêt-Fouesnant",
+"slug": "la-foret-fouesnant",
+"cp": [
+"29940"
+],
+"population": 3508,
+"lon": -3.968,
+"lat": 47.9207,
+"km": 5,
+"pole": "concarneau",
+"secteur": "concarneau"
+},
+{
+"nom": "La Martyre",
+"slug": "la-martyre",
+"cp": [
+"29800"
+],
+"population": 751,
+"lon": -4.17,
+"lat": 48.437,
+"km": 7,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "La Roche-Maurice",
+"slug": "la-roche-maurice",
+"cp": [
+"29800"
+],
+"population": 1893,
+"lon": -4.1946,
+"lat": 48.4734,
+"km": 6,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Lampaul-Guimiliau",
+"slug": "lampaul-guimiliau",
+"cp": [
+"29400"
+],
+"population": 2032,
+"lon": -4.0405,
+"lat": 48.4837,
+"km": 4,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Lampaul-Plouarzel",
+"slug": "lampaul-plouarzel",
+"cp": [
+"29810"
+],
+"population": 2221,
+"lon": -4.7642,
+"lat": 48.4499,
+"km": 10,
+"pole": "le-conquet",
+"secteur": "brest"
+},
+{
+"nom": "Lampaul-Ploudalmézeau",
+"slug": "lampaul-ploudalmezeau",
+"cp": [
+"29830"
+],
+"population": 816,
+"lon": -4.6478,
+"lat": 48.5536,
+"km": 9,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Lanarvily",
+"slug": "lanarvily",
+"cp": [
+"29260"
+],
+"population": 401,
+"lon": -4.3827,
+"lat": 48.561,
+"km": 6,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Landéda",
+"slug": "landeda",
+"cp": [
+"29870"
+],
+"population": 3702,
+"lon": -4.5761,
+"lat": 48.589,
+"km": 4,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Landeleau",
+"slug": "landeleau",
+"cp": [
+"29530"
+],
+"population": 993,
+"lon": -3.7328,
+"lat": 48.253,
+"km": 12,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Landerneau",
+"slug": "landerneau",
+"cp": [
+"29800"
+],
+"population": 16363,
+"lon": -4.2641,
+"lat": 48.4511,
+"km": 0,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Landévennec",
+"slug": "landevennec",
+"cp": [
+"29560"
+],
+"population": 330,
+"lon": -4.3127,
+"lat": 48.2812,
+"km": 14,
+"pole": "crozon",
+"secteur": "chateaulin"
+},
+{
+"nom": "Landivisiau",
+"slug": "landivisiau",
+"cp": [
+"29400"
+],
+"population": 9426,
+"lon": -4.0608,
+"lat": 48.5164,
+"km": 0,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Landrévarzec",
+"slug": "landrevarzec",
+"cp": [
+"29510"
+],
+"population": 1882,
+"lon": -4.075,
+"lat": 48.0896,
+"km": 10,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Landudal",
+"slug": "landudal",
+"cp": [
+"29510"
+],
+"population": 930,
+"lon": -3.9778,
+"lat": 48.0567,
+"km": 11,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Landudec",
+"slug": "landudec",
+"cp": [
+"29710"
+],
+"population": 1459,
+"lon": -4.328,
+"lat": 47.9953,
+"km": 9,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Landunvez",
+"slug": "landunvez",
+"cp": [
+"29840"
+],
+"population": 1579,
+"lon": -4.7297,
+"lat": 48.5345,
+"km": 14,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Langolen",
+"slug": "langolen",
+"cp": [
+"29510"
+],
+"population": 836,
+"lon": -3.9165,
+"lat": 48.0742,
+"km": 16,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Lanhouarneau",
+"slug": "lanhouarneau",
+"cp": [
+"29430"
+],
+"population": 1282,
+"lon": -4.2044,
+"lat": 48.5753,
+"km": 8,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Lanildut",
+"slug": "lanildut",
+"cp": [
+"29840"
+],
+"population": 1013,
+"lon": -4.733,
+"lat": 48.482,
+"km": 10,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Lanmeur",
+"slug": "lanmeur",
+"cp": [
+"29620"
+],
+"population": 2387,
+"lon": -3.7215,
+"lat": 48.6425,
+"km": 9,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Lannéanou",
+"slug": "lanneanou",
+"cp": [
+"29640"
+],
+"population": 342,
+"lon": -3.6653,
+"lat": 48.4982,
+"km": 16,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Lannédern",
+"slug": "lannedern",
+"cp": [
+"29190"
+],
+"population": 321,
+"lon": -3.9028,
+"lat": 48.2894,
+"km": 13,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Lanneuffret",
+"slug": "lanneuffret",
+"cp": [
+"29400"
+],
+"population": 158,
+"lon": -4.2015,
+"lat": 48.4959,
+"km": 7,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Lannilis",
+"slug": "lannilis",
+"cp": [
+"29870"
+],
+"population": 5709,
+"lon": -4.5249,
+"lat": 48.57,
+"km": 0,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Lanrivoaré",
+"slug": "lanrivoare",
+"cp": [
+"29290"
+],
+"population": 1551,
+"lon": -4.6345,
+"lat": 48.4664,
+"km": 5,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Lanvéoc",
+"slug": "lanveoc",
+"cp": [
+"29160"
+],
+"population": 2044,
+"lon": -4.4445,
+"lat": 48.2756,
+"km": 5,
+"pole": "crozon",
+"secteur": "chateaulin"
+},
+{
+"nom": "Laz",
+"slug": "laz",
+"cp": [
+"29520"
+],
+"population": 685,
+"lon": -3.8399,
+"lat": 48.1357,
+"km": 19,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Le Cloître-Pleyben",
+"slug": "le-cloitre-pleyben",
+"cp": [
+"29190"
+],
+"population": 502,
+"lon": -3.8967,
+"lat": 48.2587,
+"km": 15,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Le Cloître-Saint-Thégonnec",
+"slug": "le-cloitre-saint-thegonnec",
+"cp": [
+"29410"
+],
+"population": 641,
+"lon": -3.7925,
+"lat": 48.4598,
+"km": 11,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Le Conquet",
+"slug": "le-conquet",
+"cp": [
+"29217"
+],
+"population": 2835,
+"lon": -4.7616,
+"lat": 48.3555,
+"km": 0,
+"pole": "le-conquet",
+"secteur": "brest"
+},
+{
+"nom": "Le Drennec",
+"slug": "le-drennec",
+"cp": [
+"29860"
+],
+"population": 1896,
+"lon": -4.3819,
+"lat": 48.533,
+"km": 7,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Le Faou",
+"slug": "le-faou",
+"cp": [
+"29590"
+],
+"population": 1911,
+"lon": -4.1423,
+"lat": 48.3059,
+"km": 13,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Le Folgoët",
+"slug": "le-folgoet",
+"cp": [
+"29260"
+],
+"population": 3315,
+"lon": -4.3523,
+"lat": 48.5663,
+"km": 3,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Le Juch",
+"slug": "le-juch",
+"cp": [
+"29100"
+],
+"population": 765,
+"lon": -4.2651,
+"lat": 48.0555,
+"km": 5,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Le Relecq-Kerhuon",
+"slug": "le-relecq-kerhuon",
+"cp": [
+"29480"
+],
+"population": 11897,
+"lon": -4.4012,
+"lat": 48.4032,
+"km": 7,
+"pole": "brest",
+"secteur": "brest"
+},
+{
+"nom": "Le Tréhou",
+"slug": "le-trehou",
+"cp": [
+"29450"
+],
+"population": 633,
+"lon": -4.1295,
+"lat": 48.3939,
+"km": 12,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Le Trévoux",
+"slug": "le-trevoux",
+"cp": [
+"29380"
+],
+"population": 1652,
+"lon": -3.657,
+"lat": 47.8886,
+"km": 8,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Lennon",
+"slug": "lennon",
+"cp": [
+"29190"
+],
+"population": 812,
+"lon": -3.903,
+"lat": 48.2055,
+"km": 13,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Lesneven",
+"slug": "lesneven",
+"cp": [
+"29260"
+],
+"population": 7566,
+"lon": -4.3129,
+"lat": 48.5799,
+"km": 0,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Leuhan",
+"slug": "leuhan",
+"cp": [
+"29390"
+],
+"population": 846,
+"lon": -3.7785,
+"lat": 48.1006,
+"km": 16,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Loc-Brévalaire",
+"slug": "loc-brevalaire",
+"cp": [
+"29260"
+],
+"population": 210,
+"lon": -4.4071,
+"lat": 48.5541,
+"km": 8,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Loc-Eguiner",
+"slug": "loc-eguiner",
+"cp": [
+"29400"
+],
+"population": 376,
+"lon": -4.0924,
+"lat": 48.4757,
+"km": 5,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Locmaria-Plouzané",
+"slug": "locmaria-plouzane",
+"cp": [
+"29280"
+],
+"population": 5130,
+"lon": -4.6501,
+"lat": 48.3715,
+"km": 6,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Locmélar",
+"slug": "locmelar",
+"cp": [
+"29400"
+],
+"population": 487,
+"lon": -4.0579,
+"lat": 48.4502,
+"km": 7,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Locquénolé",
+"slug": "locquenole",
+"cp": [
+"29670"
+],
+"population": 790,
+"lon": -3.8635,
+"lat": 48.6238,
+"km": 4,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Locquirec",
+"slug": "locquirec",
+"cp": [
+"29241"
+],
+"population": 1555,
+"lon": -3.6676,
+"lat": 48.683,
+"km": 15,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Locronan",
+"slug": "locronan",
+"cp": [
+"29180"
+],
+"population": 829,
+"lon": -4.2132,
+"lat": 48.0981,
+"km": 9,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Loctudy",
+"slug": "loctudy",
+"cp": [
+"29750"
+],
+"population": 4075,
+"lon": -4.1879,
+"lat": 47.8247,
+"km": 5,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Locunolé",
+"slug": "locunole",
+"cp": [
+"29310"
+],
+"population": 1177,
+"lon": -3.4856,
+"lat": 47.924,
+"km": 9,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Logonna-Daoulas",
+"slug": "logonna-daoulas",
+"cp": [
+"29460"
+],
+"population": 2130,
+"lon": -4.2884,
+"lat": 48.3286,
+"km": 14,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Lopérec",
+"slug": "loperec",
+"cp": [
+"29590"
+],
+"population": 828,
+"lon": -4.0347,
+"lat": 48.3017,
+"km": 11,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Loperhet",
+"slug": "loperhet",
+"cp": [
+"29470"
+],
+"population": 3959,
+"lon": -4.3137,
+"lat": 48.3842,
+"km": 8,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Loqueffret",
+"slug": "loqueffret",
+"cp": [
+"29530"
+],
+"population": 336,
+"lon": -3.8589,
+"lat": 48.3299,
+"km": 8,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Lothey",
+"slug": "lothey",
+"cp": [
+"29190"
+],
+"population": 424,
+"lon": -4.0257,
+"lat": 48.1838,
+"km": 4,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Mahalon",
+"slug": "mahalon",
+"cp": [
+"29790"
+],
+"population": 1021,
+"lon": -4.4195,
+"lat": 48.0271,
+"km": 9,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Melgven",
+"slug": "melgven",
+"cp": [
+"29140"
+],
+"population": 3371,
+"lon": -3.8419,
+"lat": 47.913,
+"km": 5,
+"pole": "concarneau",
+"secteur": "concarneau"
+},
+{
+"nom": "Mellac",
+"slug": "mellac",
+"cp": [
+"29300"
+],
+"population": 3404,
+"lon": -3.5879,
+"lat": 47.8986,
+"km": 5,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Mespaul",
+"slug": "mespaul",
+"cp": [
+"29420"
+],
+"population": 946,
+"lon": -4.0327,
+"lat": 48.6148,
+"km": 7,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Milizac-Guipronvel",
+"slug": "milizac-guipronvel",
+"cp": [
+"29290"
+],
+"population": 4816,
+"lon": -4.5679,
+"lat": 48.465,
+"km": 6,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Moëlan-sur-Mer",
+"slug": "moelan-sur-mer",
+"cp": [
+"29350"
+],
+"population": 6749,
+"lon": -3.6456,
+"lat": 47.8063,
+"km": 9,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Morlaix",
+"slug": "morlaix",
+"cp": [
+"29600"
+],
+"population": 15194,
+"lon": -3.8202,
+"lat": 48.6002,
+"km": 0,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Motreff",
+"slug": "motreff",
+"cp": [
+"29270"
+],
+"population": 654,
+"lon": -3.5627,
+"lat": 48.2198,
+"km": 5,
+"pole": "carhaix-plouguer",
+"secteur": "chateaulin"
+},
+{
+"nom": "Névez",
+"slug": "nevez",
+"cp": [
+"29920"
+],
+"population": 2795,
+"lon": -3.7759,
+"lat": 47.8156,
+"km": 13,
+"pole": "concarneau",
+"secteur": "concarneau"
+},
+{
+"nom": "Ouessant",
+"slug": "ouessant",
+"cp": [
+"29242"
+],
+"population": 860,
+"lon": -5.0858,
+"lat": 48.4603,
+"km": 0,
+"pole": "ouessant",
+"secteur": "brest"
+},
+{
+"nom": "Pencran",
+"slug": "pencran",
+"cp": [
+"29800"
+],
+"population": 2234,
+"lon": -4.2212,
+"lat": 48.4437,
+"km": 3,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Penmarch",
+"slug": "penmarch",
+"cp": [
+"29760"
+],
+"population": 5508,
+"lon": -4.3414,
+"lat": 47.8123,
+"km": 11,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Peumerit",
+"slug": "peumerit",
+"cp": [
+"29710"
+],
+"population": 917,
+"lon": -4.2958,
+"lat": 47.9468,
+"km": 11,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Plabennec",
+"slug": "plabennec",
+"cp": [
+"29860"
+],
+"population": 8686,
+"lon": -4.4195,
+"lat": 48.4937,
+"km": 11,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Pleuven",
+"slug": "pleuven",
+"cp": [
+"29170"
+],
+"population": 3311,
+"lon": -4.046,
+"lat": 47.9148,
+"km": 10,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Pleyben",
+"slug": "pleyben",
+"cp": [
+"29190"
+],
+"population": 3692,
+"lon": -3.9756,
+"lat": 48.2381,
+"km": 8,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Pleyber-Christ",
+"slug": "pleyber-christ",
+"cp": [
+"29410"
+],
+"population": 3166,
+"lon": -3.8717,
+"lat": 48.5107,
+"km": 11,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Plobannalec-Lesconil",
+"slug": "plobannalec-lesconil",
+"cp": [
+"29740"
+],
+"population": 3718,
+"lon": -4.228,
+"lat": 47.821,
+"km": 5,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Ploéven",
+"slug": "ploeven",
+"cp": [
+"29550"
+],
+"population": 550,
+"lon": -4.2129,
+"lat": 48.1582,
+"km": 11,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Plogastel-Saint-Germain",
+"slug": "plogastel-saint-germain",
+"cp": [
+"29710"
+],
+"population": 2024,
+"lon": -4.2638,
+"lat": 47.9774,
+"km": 12,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Plogoff",
+"slug": "plogoff",
+"cp": [
+"29770"
+],
+"population": 1131,
+"lon": -4.6794,
+"lat": 48.0351,
+"km": 9,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Plogonnec",
+"slug": "plogonnec",
+"cp": [
+"29180"
+],
+"population": 3236,
+"lon": -4.1587,
+"lat": 48.0728,
+"km": 10,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Plomelin",
+"slug": "plomelin",
+"cp": [
+"29700"
+],
+"population": 4239,
+"lon": -4.1501,
+"lat": 47.9358,
+"km": 8,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Plomeur",
+"slug": "plomeur",
+"cp": [
+"29120"
+],
+"population": 3904,
+"lon": -4.2943,
+"lat": 47.8381,
+"km": 7,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Plomodiern",
+"slug": "plomodiern",
+"cp": [
+"29550"
+],
+"population": 2282,
+"lon": -4.2173,
+"lat": 48.181,
+"km": 11,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Plonéis",
+"slug": "ploneis",
+"cp": [
+"29710"
+],
+"population": 2409,
+"lon": -4.2093,
+"lat": 48.0111,
+"km": 9,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Plonéour-Lanvern",
+"slug": "ploneour-lanvern",
+"cp": [
+"29720"
+],
+"population": 6452,
+"lon": -4.2651,
+"lat": 47.9086,
+"km": 6,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Plonévez-du-Faou",
+"slug": "plonevez-du-faou",
+"cp": [
+"29530"
+],
+"population": 2160,
+"lon": -3.8236,
+"lat": 48.2561,
+"km": 13,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Plonévez-Porzay",
+"slug": "plonevez-porzay",
+"cp": [
+"29550"
+],
+"population": 1781,
+"lon": -4.2393,
+"lat": 48.1275,
+"km": 8,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Plouarzel",
+"slug": "plouarzel",
+"cp": [
+"29810"
+],
+"population": 4029,
+"lon": -4.721,
+"lat": 48.4389,
+"km": 7,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Ploudalmézeau",
+"slug": "ploudalmezeau",
+"cp": [
+"29830"
+],
+"population": 6522,
+"lon": -4.6697,
+"lat": 48.5375,
+"km": 11,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Ploudaniel",
+"slug": "ploudaniel",
+"cp": [
+"29260"
+],
+"population": 3732,
+"lon": -4.3138,
+"lat": 48.5231,
+"km": 6,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Ploudiry",
+"slug": "ploudiry",
+"cp": [
+"29800"
+],
+"population": 872,
+"lon": -4.1293,
+"lat": 48.4574,
+"km": 8,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Plouédern",
+"slug": "plouedern",
+"cp": [
+"29800"
+],
+"population": 3103,
+"lon": -4.2527,
+"lat": 48.4829,
+"km": 4,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Plouégat-Guérand",
+"slug": "plouegat-guerand",
+"cp": [
+"29620"
+],
+"population": 1050,
+"lon": -3.6703,
+"lat": 48.6217,
+"km": 11,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Plouégat-Moysan",
+"slug": "plouegat-moysan",
+"cp": [
+"29650"
+],
+"population": 717,
+"lon": -3.6166,
+"lat": 48.5701,
+"km": 15,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Plouénan",
+"slug": "plouenan",
+"cp": [
+"29420"
+],
+"population": 2610,
+"lon": -3.9804,
+"lat": 48.621,
+"km": 6,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Plouescat",
+"slug": "plouescat",
+"cp": [
+"29430"
+],
+"population": 3554,
+"lon": -4.1801,
+"lat": 48.6655,
+"km": 14,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Plouezoc'h",
+"slug": "plouezoc-h",
+"cp": [
+"29252"
+],
+"population": 1646,
+"lon": -3.8155,
+"lat": 48.6371,
+"km": 4,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Plougar",
+"slug": "plougar",
+"cp": [
+"29440"
+],
+"population": 789,
+"lon": -4.1285,
+"lat": 48.5565,
+"km": 7,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Plougasnou",
+"slug": "plougasnou",
+"cp": [
+"29630"
+],
+"population": 3192,
+"lon": -3.8117,
+"lat": 48.6774,
+"km": 9,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Plougastel-Daoulas",
+"slug": "plougastel-daoulas",
+"cp": [
+"29470"
+],
+"population": 13434,
+"lon": -4.3827,
+"lat": 48.3603,
+"km": 10,
+"pole": "brest",
+"secteur": "brest"
+},
+{
+"nom": "Plougonvelin",
+"slug": "plougonvelin",
+"cp": [
+"29217"
+],
+"population": 4521,
+"lon": -4.718,
+"lat": 48.3511,
+"km": 3,
+"pole": "le-conquet",
+"secteur": "brest"
+},
+{
+"nom": "Plougonven",
+"slug": "plougonven",
+"cp": [
+"29640"
+],
+"population": 3382,
+"lon": -3.7275,
+"lat": 48.5056,
+"km": 13,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Plougoulm",
+"slug": "plougoulm",
+"cp": [
+"29250"
+],
+"population": 1755,
+"lon": -4.0419,
+"lat": 48.6563,
+"km": 4,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Plougourvest",
+"slug": "plougourvest",
+"cp": [
+"29400"
+],
+"population": 1522,
+"lon": -4.0733,
+"lat": 48.5537,
+"km": 4,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Plouguerneau",
+"slug": "plouguerneau",
+"cp": [
+"29880"
+],
+"population": 6755,
+"lon": -4.49,
+"lat": 48.6032,
+"km": 4,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Plouguin",
+"slug": "plouguin",
+"cp": [
+"29830"
+],
+"population": 2268,
+"lon": -4.5925,
+"lat": 48.5289,
+"km": 7,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Plouhinec",
+"slug": "plouhinec",
+"cp": [
+"29780"
+],
+"population": 3919,
+"lon": -4.4856,
+"lat": 48.0142,
+"km": 6,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Plouider",
+"slug": "plouider",
+"cp": [
+"29260"
+],
+"population": 1809,
+"lon": -4.2927,
+"lat": 48.6017,
+"km": 3,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Plouigneau",
+"slug": "plouigneau",
+"cp": [
+"29610",
+"29650"
+],
+"population": 5014,
+"lon": -3.7022,
+"lat": 48.5733,
+"km": 9,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Ploumoguer",
+"slug": "ploumoguer",
+"cp": [
+"29810"
+],
+"population": 2074,
+"lon": -4.7157,
+"lat": 48.3997,
+"km": 6,
+"pole": "le-conquet",
+"secteur": "brest"
+},
+{
+"nom": "Plounéour-Brignogan-plages",
+"slug": "plouneour-brignogan-plages",
+"cp": [
+"29890"
+],
+"population": 1972,
+"lon": -4.3301,
+"lat": 48.6526,
+"km": 8,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Plounéour-Ménez",
+"slug": "plouneour-menez",
+"cp": [
+"29410"
+],
+"population": 1297,
+"lon": -3.8808,
+"lat": 48.4457,
+"km": 13,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Plounéventer",
+"slug": "plouneventer",
+"cp": [
+"29400"
+],
+"population": 2251,
+"lon": -4.2089,
+"lat": 48.5209,
+"km": 9,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Plounévez-Lochrist",
+"slug": "plounevez-lochrist",
+"cp": [
+"29430"
+],
+"population": 2281,
+"lon": -4.1986,
+"lat": 48.6196,
+"km": 9,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Plounévézel",
+"slug": "plounevezel",
+"cp": [
+"29270"
+],
+"population": 1157,
+"lon": -3.5746,
+"lat": 48.3121,
+"km": 5,
+"pole": "carhaix-plouguer",
+"secteur": "chateaulin"
+},
+{
+"nom": "Plourin",
+"slug": "plourin",
+"cp": [
+"29830"
+],
+"population": 1268,
+"lon": -4.6846,
+"lat": 48.503,
+"km": 10,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Plourin-lès-Morlaix",
+"slug": "plourin-les-morlaix",
+"cp": [
+"29600"
+],
+"population": 4548,
+"lon": -3.8004,
+"lat": 48.5218,
+"km": 9,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Plouvien",
+"slug": "plouvien",
+"cp": [
+"29860"
+],
+"population": 3968,
+"lon": -4.4654,
+"lat": 48.5395,
+"km": 6,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Plouvorn",
+"slug": "plouvorn",
+"cp": [
+"29420"
+],
+"population": 2916,
+"lon": -4.0222,
+"lat": 48.5769,
+"km": 7,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Plouyé",
+"slug": "plouye",
+"cp": [
+"29690"
+],
+"population": 687,
+"lon": -3.7344,
+"lat": 48.3207,
+"km": 5,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Plouzané",
+"slug": "plouzane",
+"cp": [
+"29280"
+],
+"population": 13567,
+"lon": -4.599,
+"lat": 48.3776,
+"km": 6,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Plouzévédé",
+"slug": "plouzevede",
+"cp": [
+"29440"
+],
+"population": 1897,
+"lon": -4.0957,
+"lat": 48.5924,
+"km": 9,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Plovan",
+"slug": "plovan",
+"cp": [
+"29720"
+],
+"population": 677,
+"lon": -4.3599,
+"lat": 47.933,
+"km": 13,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Plozévet",
+"slug": "plozevet",
+"cp": [
+"29710"
+],
+"population": 2984,
+"lon": -4.4095,
+"lat": 47.9829,
+"km": 12,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Pluguffan",
+"slug": "pluguffan",
+"cp": [
+"29700"
+],
+"population": 4223,
+"lon": -4.1875,
+"lat": 47.9722,
+"km": 8,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Pont-Aven",
+"slug": "pont-aven",
+"cp": [
+"29930"
+],
+"population": 2777,
+"lon": -3.7657,
+"lat": 47.8722,
+"km": 10,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Pont-Croix",
+"slug": "pont-croix",
+"cp": [
+"29790"
+],
+"population": 1669,
+"lon": -4.4976,
+"lat": 48.0464,
+"km": 5,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Pont-de-Buis-lès-Quimerch",
+"slug": "pont-de-buis-les-quimerch",
+"cp": [
+"29590"
+],
+"population": 3663,
+"lon": -4.1076,
+"lat": 48.2745,
+"km": 8,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Pont-l'Abbé",
+"slug": "pont-l-abbe",
+"cp": [
+"29120"
+],
+"population": 8484,
+"lon": -4.2168,
+"lat": 47.8652,
+"km": 0,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Porspoder",
+"slug": "porspoder",
+"cp": [
+"29840"
+],
+"population": 1753,
+"lon": -4.754,
+"lat": 48.4985,
+"km": 13,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Port-Launay",
+"slug": "port-launay",
+"cp": [
+"29150"
+],
+"population": 404,
+"lon": -4.0819,
+"lat": 48.2178,
+"km": 2,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Pouldergat",
+"slug": "pouldergat",
+"cp": [
+"29100"
+],
+"population": 1213,
+"lon": -4.3265,
+"lat": 48.0402,
+"km": 4,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Pouldreuzic",
+"slug": "pouldreuzic",
+"cp": [
+"29710"
+],
+"population": 2119,
+"lon": -4.3639,
+"lat": 47.9612,
+"km": 13,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Poullan-sur-Mer",
+"slug": "poullan-sur-mer",
+"cp": [
+"29100"
+],
+"population": 1453,
+"lon": -4.3976,
+"lat": 48.0771,
+"km": 5,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Poullaouen",
+"slug": "poullaouen",
+"cp": [
+"29246",
+"29690"
+],
+"population": 1470,
+"lon": -3.6436,
+"lat": 48.3479,
+"km": 9,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Primelin",
+"slug": "primelin",
+"cp": [
+"29770"
+],
+"population": 650,
+"lon": -4.6052,
+"lat": 48.029,
+"km": 3,
+"pole": "audierne",
+"secteur": "quimper"
+},
+{
+"nom": "Quéménéven",
+"slug": "quemeneven",
+"cp": [
+"29180"
+],
+"population": 1119,
+"lon": -4.1439,
+"lat": 48.1181,
+"km": 11,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Querrien",
+"slug": "querrien",
+"cp": [
+"29310"
+],
+"population": 1645,
+"lon": -3.5475,
+"lat": 47.9554,
+"km": 11,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Quimper",
+"slug": "quimper",
+"cp": [
+"29000"
+],
+"population": 64385,
+"lon": -4.0911,
+"lat": 47.9972,
+"km": 0,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Quimperlé",
+"slug": "quimperle",
+"cp": [
+"29300"
+],
+"population": 12469,
+"lon": -3.555,
+"lat": 47.8562,
+"km": 0,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Rédené",
+"slug": "redene",
+"cp": [
+"29300"
+],
+"population": 3043,
+"lon": -3.4871,
+"lat": 47.8554,
+"km": 5,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Riec-sur-Bélon",
+"slug": "riec-sur-belon",
+"cp": [
+"29340"
+],
+"population": 4376,
+"lon": -3.6905,
+"lat": 47.8491,
+"km": 10,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Roscanvel",
+"slug": "roscanvel",
+"cp": [
+"29570"
+],
+"population": 855,
+"lon": -4.5583,
+"lat": 48.319,
+"km": 10,
+"pole": "crozon",
+"secteur": "chateaulin"
+},
+{
+"nom": "Roscoff",
+"slug": "roscoff",
+"cp": [
+"29680"
+],
+"population": 3334,
+"lon": -3.9888,
+"lat": 48.712,
+"km": 4,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Rosnoën",
+"slug": "rosnoen",
+"cp": [
+"29590"
+],
+"population": 1012,
+"lon": -4.1982,
+"lat": 48.2713,
+"km": 12,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Rosporden",
+"slug": "rosporden",
+"cp": [
+"29140"
+],
+"population": 7550,
+"lon": -3.8007,
+"lat": 47.9582,
+"km": 0,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Saint-Coulitz",
+"slug": "saint-coulitz",
+"cp": [
+"29150"
+],
+"population": 475,
+"lon": -4.0669,
+"lat": 48.1822,
+"km": 2,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Saint-Derrien",
+"slug": "saint-derrien",
+"cp": [
+"29440"
+],
+"population": 861,
+"lon": -4.1866,
+"lat": 48.5446,
+"km": 10,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Saint-Divy",
+"slug": "saint-divy",
+"cp": [
+"29800"
+],
+"population": 1605,
+"lon": -4.3302,
+"lat": 48.4543,
+"km": 5,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Saint-Eloy",
+"slug": "saint-eloy",
+"cp": [
+"29460"
+],
+"population": 220,
+"lon": -4.1154,
+"lat": 48.3635,
+"km": 15,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Saint-Évarzec",
+"slug": "saint-evarzec",
+"cp": [
+"29170"
+],
+"population": 3574,
+"lon": -4.0098,
+"lat": 47.9538,
+"km": 8,
+"pole": "quimper",
+"secteur": "quimper"
+},
+{
+"nom": "Saint-Frégant",
+"slug": "saint-fregant",
+"cp": [
+"29260"
+],
+"population": 874,
+"lon": -4.3733,
+"lat": 48.5998,
+"km": 5,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Saint-Goazec",
+"slug": "saint-goazec",
+"cp": [
+"29520"
+],
+"population": 739,
+"lon": -3.7659,
+"lat": 48.1517,
+"km": 20,
+"pole": "carhaix-plouguer",
+"secteur": "chateaulin"
+},
+{
+"nom": "Saint-Hernin",
+"slug": "saint-hernin",
+"cp": [
+"29270"
+],
+"population": 753,
+"lon": -3.611,
+"lat": 48.2081,
+"km": 8,
+"pole": "carhaix-plouguer",
+"secteur": "chateaulin"
+},
+{
+"nom": "Saint-Jean-du-Doigt",
+"slug": "saint-jean-du-doigt",
+"cp": [
+"29630"
+],
+"population": 692,
+"lon": -3.7629,
+"lat": 48.67,
+"km": 9,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Saint-Jean-Trolimon",
+"slug": "saint-jean-trolimon",
+"cp": [
+"29120"
+],
+"population": 997,
+"lon": -4.3072,
+"lat": 47.8628,
+"km": 7,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Saint-Martin-des-Champs",
+"slug": "saint-martin-des-champs",
+"cp": [
+"29600"
+],
+"population": 4773,
+"lon": -3.856,
+"lat": 48.576,
+"km": 4,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Saint-Méen",
+"slug": "saint-meen",
+"cp": [
+"29260"
+],
+"population": 942,
+"lon": -4.2588,
+"lat": 48.5548,
+"km": 5,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Saint-Nic",
+"slug": "saint-nic",
+"cp": [
+"29550"
+],
+"population": 753,
+"lon": -4.2804,
+"lat": 48.211,
+"km": 15,
+"pole": "douarnenez",
+"secteur": "quimper"
+},
+{
+"nom": "Saint-Pabu",
+"slug": "saint-pabu",
+"cp": [
+"29830"
+],
+"population": 2087,
+"lon": -4.6198,
+"lat": 48.5624,
+"km": 7,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Saint-Pol-de-Léon",
+"slug": "saint-pol-de-leon",
+"cp": [
+"29250"
+],
+"population": 6941,
+"lon": -3.989,
+"lat": 48.6726,
+"km": 0,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Saint-Renan",
+"slug": "saint-renan",
+"cp": [
+"29290"
+],
+"population": 8577,
+"lon": -4.624,
+"lat": 48.426,
+"km": 0,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Saint-Rivoal",
+"slug": "saint-rivoal",
+"cp": [
+"29190"
+],
+"population": 223,
+"lon": -3.9878,
+"lat": 48.3492,
+"km": 17,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Saint-Sauveur",
+"slug": "saint-sauveur",
+"cp": [
+"29400"
+],
+"population": 849,
+"lon": -4.0003,
+"lat": 48.4483,
+"km": 9,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Saint-Ségal",
+"slug": "saint-segal",
+"cp": [
+"29590"
+],
+"population": 1182,
+"lon": -4.0776,
+"lat": 48.2358,
+"km": 4,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Saint-Servais",
+"slug": "saint-servais",
+"cp": [
+"29400"
+],
+"population": 784,
+"lon": -4.1582,
+"lat": 48.5154,
+"km": 7,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Saint-Thégonnec Loc-Eguiner",
+"slug": "saint-thegonnec-loc-eguiner",
+"cp": [
+"29410"
+],
+"population": 3148,
+"lon": -3.9405,
+"lat": 48.5023,
+"km": 9,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Saint-Thois",
+"slug": "saint-thois",
+"cp": [
+"29520"
+],
+"population": 703,
+"lon": -3.9061,
+"lat": 48.1534,
+"km": 14,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Saint-Thonan",
+"slug": "saint-thonan",
+"cp": [
+"29800"
+],
+"population": 1956,
+"lon": -4.3227,
+"lat": 48.4771,
+"km": 5,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Saint-Thurien",
+"slug": "saint-thurien",
+"cp": [
+"29380"
+],
+"population": 1000,
+"lon": -3.62,
+"lat": 47.9567,
+"km": 12,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Saint-Urbain",
+"slug": "saint-urbain",
+"cp": [
+"29800"
+],
+"population": 1670,
+"lon": -4.2221,
+"lat": 48.3971,
+"km": 7,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Saint-Vougay",
+"slug": "saint-vougay",
+"cp": [
+"29440"
+],
+"population": 873,
+"lon": -4.1463,
+"lat": 48.5888,
+"km": 10,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Saint-Yvi",
+"slug": "saint-yvi",
+"cp": [
+"29140"
+],
+"population": 3431,
+"lon": -3.9388,
+"lat": 47.96,
+"km": 7,
+"pole": "concarneau",
+"secteur": "concarneau"
+},
+{
+"nom": "Sainte-Sève",
+"slug": "sainte-seve",
+"cp": [
+"29600"
+],
+"population": 1077,
+"lon": -3.8891,
+"lat": 48.5603,
+"km": 7,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Santec",
+"slug": "santec",
+"cp": [
+"29250"
+],
+"population": 2454,
+"lon": -4.0309,
+"lat": 48.6995,
+"km": 4,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Scaër",
+"slug": "scaer",
+"cp": [
+"29390"
+],
+"population": 5178,
+"lon": -3.7302,
+"lat": 48.0278,
+"km": 9,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Scrignac",
+"slug": "scrignac",
+"cp": [
+"29640"
+],
+"population": 816,
+"lon": -3.6683,
+"lat": 48.4266,
+"km": 10,
+"pole": "huelgoat",
+"secteur": "chateaulin"
+},
+{
+"nom": "Sibiril",
+"slug": "sibiril",
+"cp": [
+"29250"
+],
+"population": 1143,
+"lon": -4.0718,
+"lat": 48.6643,
+"km": 6,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Sizun",
+"slug": "sizun",
+"cp": [
+"29450"
+],
+"population": 2325,
+"lon": -4.0451,
+"lat": 48.3949,
+"km": 14,
+"pole": "landivisiau",
+"secteur": "morlaix"
+},
+{
+"nom": "Spézet",
+"slug": "spezet",
+"cp": [
+"29540"
+],
+"population": 1774,
+"lon": -3.692,
+"lat": 48.1861,
+"km": 13,
+"pole": "carhaix-plouguer",
+"secteur": "chateaulin"
+},
+{
+"nom": "Taulé",
+"slug": "taule",
+"cp": [
+"29670"
+],
+"population": 2914,
+"lon": -3.8991,
+"lat": 48.6045,
+"km": 6,
+"pole": "morlaix",
+"secteur": "morlaix"
+},
+{
+"nom": "Telgruc-sur-Mer",
+"slug": "telgruc-sur-mer",
+"cp": [
+"29560"
+],
+"population": 2167,
+"lon": -4.3573,
+"lat": 48.2335,
+"km": 10,
+"pole": "crozon",
+"secteur": "chateaulin"
+},
+{
+"nom": "Tourch",
+"slug": "tourch",
+"cp": [
+"29140"
+],
+"population": 1002,
+"lon": -3.8234,
+"lat": 48.0271,
+"km": 8,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Trébabu",
+"slug": "trebabu",
+"cp": [
+"29217"
+],
+"population": 368,
+"lon": -4.7323,
+"lat": 48.3706,
+"km": 3,
+"pole": "le-conquet",
+"secteur": "brest"
+},
+{
+"nom": "Treffiagat",
+"slug": "treffiagat",
+"cp": [
+"29730"
+],
+"population": 2429,
+"lon": -4.2601,
+"lat": 47.805,
+"km": 7,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Tréflaouénan",
+"slug": "treflaouenan",
+"cp": [
+"29440"
+],
+"population": 518,
+"lon": -4.0988,
+"lat": 48.627,
+"km": 10,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+},
+{
+"nom": "Tréflévénez",
+"slug": "treflevenez",
+"cp": [
+"29800"
+],
+"population": 260,
+"lon": -4.1758,
+"lat": 48.4156,
+"km": 8,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Tréflez",
+"slug": "treflez",
+"cp": [
+"29430"
+],
+"population": 991,
+"lon": -4.2573,
+"lat": 48.6265,
+"km": 7,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Trégarantec",
+"slug": "tregarantec",
+"cp": [
+"29260"
+],
+"population": 634,
+"lon": -4.2895,
+"lat": 48.5494,
+"km": 4,
+"pole": "lesneven",
+"secteur": "landerneau"
+},
+{
+"nom": "Trégarvan",
+"slug": "tregarvan",
+"cp": [
+"29560"
+],
+"population": 134,
+"lon": -4.2311,
+"lat": 48.2376,
+"km": 12,
+"pole": "chateaulin",
+"secteur": "chateaulin"
+},
+{
+"nom": "Tréglonou",
+"slug": "treglonou",
+"cp": [
+"29870"
+],
+"population": 689,
+"lon": -4.5476,
+"lat": 48.5475,
+"km": 3,
+"pole": "lannilis",
+"secteur": "landerneau"
+},
+{
+"nom": "Trégourez",
+"slug": "tregourez",
+"cp": [
+"29970"
+],
+"population": 947,
+"lon": -3.8716,
+"lat": 48.1058,
+"km": 17,
+"pole": "rosporden",
+"secteur": "concarneau"
+},
+{
+"nom": "Tréguennec",
+"slug": "treguennec",
+"cp": [
+"29720"
+],
+"population": 311,
+"lon": -4.3391,
+"lat": 47.8849,
+"km": 9,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Trégunc",
+"slug": "tregunc",
+"cp": [
+"29910"
+],
+"population": 7148,
+"lon": -3.841,
+"lat": 47.8382,
+"km": 8,
+"pole": "concarneau",
+"secteur": "concarneau"
+},
+{
+"nom": "Trémaouézan",
+"slug": "tremaouezan",
+"cp": [
+"29800"
+],
+"population": 483,
+"lon": -4.2558,
+"lat": 48.5087,
+"km": 6,
+"pole": "landerneau",
+"secteur": "landerneau"
+},
+{
+"nom": "Tréméoc",
+"slug": "tremeoc",
+"cp": [
+"29120"
+],
+"population": 1503,
+"lon": -4.22,
+"lat": 47.9073,
+"km": 5,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Tréméven",
+"slug": "tremeven",
+"cp": [
+"29300"
+],
+"population": 2402,
+"lon": -3.525,
+"lat": 47.9022,
+"km": 6,
+"pole": "quimperle",
+"secteur": "concarneau"
+},
+{
+"nom": "Tréogat",
+"slug": "treogat",
+"cp": [
+"29720"
+],
+"population": 573,
+"lon": -4.341,
+"lat": 47.9096,
+"km": 11,
+"pole": "pont-l-abbe",
+"secteur": "quimper"
+},
+{
+"nom": "Tréouergat",
+"slug": "treouergat",
+"cp": [
+"29290"
+],
+"population": 323,
+"lon": -4.6019,
+"lat": 48.495,
+"km": 8,
+"pole": "saint-renan",
+"secteur": "brest"
+},
+{
+"nom": "Trézilidé",
+"slug": "trezilide",
+"cp": [
+"29440"
+],
+"population": 405,
+"lon": -4.0845,
+"lat": 48.6101,
+"km": 10,
+"pole": "saint-pol-de-leon",
+"secteur": "morlaix"
+}
+]

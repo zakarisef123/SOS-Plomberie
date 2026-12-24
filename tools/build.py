@@ -1,0 +1,490 @@
+#!/usr/bin/env python3
+"""Génère le site SOS Plomberie (HTML statique, aucune dépendance) :  python3 tools/build.py
+
+Textes : tools/contenu.py. Communes : data/communes.json. Carte : assets/carte.json (tools/carte.py).
+L'adresse du site (balises canoniques, sitemap) vient de SITE_URL, ou de URL que Netlify fournit.
+"""
+import hashlib, html, json, math, os, re, shutil
+from pathlib import Path
+from urllib.parse import quote
+from contenu import *
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = (os.environ.get("SITE_URL") or os.environ.get("URL") or "").rstrip("/")
+ANNEE = 2026
+DATE = "2026-12-24"   # date de dernière révision des textes (guides, sitemap, llms.txt)
+SEUIL_INDEX = 1000   # les communes plus petites ont leur page, mais elle n'est pas proposée à Google
+E = html.escape
+DIM = json.load(open(ROOT / "data/images.json"))
+COMMUNES = json.load(open(ROOT / "data/communes.json"))
+BY = {c["slug"]: c for c in COMMUNES}
+SVC = {s["slug"]: s for s in SERVICES}
+SEC = {s["id"]: s for s in SECTEURS}
+ILES = {"ouessant", "ile-molene", "ile-de-sein", "ile-de-batz"}
+PAGES = []   # (chemin, indexable)
+V = lambda f: f"/{f}?v=" + hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8]
+
+# ------------------------------------------------------------------ outils
+def typo(doc):
+    """Typographie française sur le texte seulement (ni balises, ni scripts)."""
+    out, skip = [], False
+    for part in re.split(r"(<[^>]+>)", doc):
+        if part.startswith("<"):
+            if re.match(r"<(script|style)\b", part): skip = True
+            elif re.match(r"</(script|style)", part): skip = False
+        elif not skip and part.strip():
+            part = part.replace("&#x27;", "’").replace("'", "’")
+            part = re.sub(r" ([:;?!»€%])", "\u00a0\\1", part).replace("« ", "«\u00a0")
+            part = re.sub(r"(\d) (°C|m²|ans|jours|h\b)", "\\1\u00a0\\2", part).replace(TEL_AFFICHE, TEL_AFFICHE.replace(" ", "\u00a0"))
+        out.append(part)
+    return "".join(out)
+
+def a_(n):
+    """« à Brest », « au Conquet », « aux ... », « à l'Île-Tudy », « à La Forêt »."""
+    if n.startswith("Le "): return "au " + n[3:]
+    if n.startswith("Les "): return "aux " + n[4:]
+    if n.startswith("Île"): return "à l'" + n
+    return "à " + n
+def de_(n):
+    if n.startswith("Le "): return "du " + n[3:]
+    if n.startswith("Les "): return "des " + n[4:]
+    if n.startswith("Île"): return "de l'" + n
+    return ("d'" if n[0] in "AEIOUÉÈÊÎÔ" else "de ") + n
+def km(a, b):
+    p, q = math.radians(a["lat"]), math.radians(b["lat"])
+    h = math.sin((q - p) / 2) ** 2 + math.cos(p) * math.cos(q) * math.sin(math.radians(b["lon"] - a["lon"]) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+def nb(n): return f"{n:,}".replace(",", "\u202f")
+
+def ico(n, c="ico"): return f'<svg class="{c}" aria-hidden="true"><use href="/assets/icones.svg#{n}"/></svg>'
+def img(k, alt="", sizes="100vw", eager=False, cls=""):
+    w, h = DIM[k]
+    small = f"/assets/img/{k}-700.webp 700w, " if w > 700 else ""
+    return (f'<img src="/assets/img/{k}.webp" srcset="{small}/assets/img/{k}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{E(typo(alt))}"'
+            + (' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"') + (f' class="{cls}"' if cls else "") + ">")
+def prix(s, long=False):
+    p = PRIX[s][0]
+    return f"dès {p} €" + (" TTC" if long else "") if p else "sur devis"
+def appel(txt=None, cls="btn btn--sos"):
+    return f'<a class="{cls}" href="{TEL_LIEN}">{ico("phone")}<span>{txt or TEL_AFFICHE}</span></a>'
+def devis(txt="Demander un devis gratuit", service="", commune="", cls="btn btn--clair"):
+    q = "&".join(f"{k}={quote(v)}" for k, v in (("prestation", service), ("commune", commune)) if v)
+    return f'<a class="{cls}" href="/contact/{"?" + q if q else ""}#demande">{txt}</a>'
+def lien(href, txt): return f'<a class="lien" href="{href}">{txt}{ico("arrow-right")}</a>'
+def faq_html(items, first=False):
+    return '<div class="faq">' + "".join(f'<details name="faq"{" open" if first and i == 0 else ""}><summary>{E(q)}{ico("plus")}</summary><div><p>{E(r)}</p></div></details>' for i, (q, r) in enumerate(items)) + "</div>"
+def ul(items, cls="coches", i="check"): return f'<ul class="{cls}">' + "".join(f"<li>{ico(i)}<span>{E(x)}</span></li>" for x in items) + "</ul>"
+
+# ------------------------------------------------------------------ gabarit
+NAV = [("/zones-intervention/", "Ma commune", "map-pin"), ("/tarifs/", "Tarifs", "euro"), ("/realisations/", "Réalisations", "image"),
+       ("/notre-entreprise/", "L'entreprise", "building-2"), ("/conseils/", "Conseils", "book-open"), ("/contact/", "Contact et devis", "mail")]
+SVC_ICO = {"recherche-de-fuite": "droplets", "debouchage-canalisation": "toilet", "chauffe-eau": "heater", "installation-sanitaire": "shower-head",
+           "degat-des-eaux": "umbrella", "renovation-salle-de-bain": "bath", "assainissement": "waves"}
+def marque(clair=False):
+    return (f'<a class="marque" href="/" aria-label="{MARQUE} Finistère, accueil"><img src="/assets/logo{"-clair" if clair else ""}.svg" width="130" height="130" alt="">'
+            f'<span class="marque__t"><b>SOS</b><span>Plomberie</span><i>Finistère</i></span></a>')
+
+def page(path, titre, desc, corps, *, ld=(), index=True, fil=(), nav=""):
+    PAGES.append((path, index))
+    can = f'<link rel="canonical" href="{SITE}{path}">\n<meta property="og:url" content="{SITE}{path}">\n<meta property="og:image" content="{SITE}/partage.jpg">' if SITE else ""
+    data = list(ld)
+    if fil:
+        data.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": typo(n), **({"item": SITE + u} if SITE else {})} for i, (n, u) in enumerate([("Accueil", "/"), *fil])]})
+    lds = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": data}, ensure_ascii=False)}</script>' if data else ""
+    cur = lambda u: ' aria-current="page"' if u == (nav or path) else ""
+    act = (nav or path).strip("/") in SVC or path == "/prestations/"
+    sous = "".join(f'<a href="/{s["slug"]}/"{cur("/" + s["slug"] + "/")}>{s["court"]}</a>' for s in SERVICES)
+    menu = (f'<a href="/urgence-plombier/"{cur("/urgence-plombier/")}>{ico("siren")}Urgence</a><details{" open" if act else ""}><summary>{ico("wrench")}Prestations{ico("chevron-down", "ico fl")}</summary><div>{sous}<a href="/prestations/"{cur("/prestations/")}>Tout voir</a></div></details>'
+            + "".join(f'<a href="{u}"{cur(u)}>{ico(i)}{n}</a>' for u, n, i in NAV))
+    cherche = lambda k: f'<search class="cherche" data-cherche><label class="cache" for="{k}">Rechercher un problème ou une commune</label>{ico("search")}<input id="{k}" type="text" placeholder="Fuite, WC, Quimper…" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="{k}-l" aria-autocomplete="list"><ul id="{k}-l" role="listbox" aria-label="Résultats" hidden></ul></search>'
+    doc = f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(typo(titre))}</title>
+<meta name="description" content="{E(typo(desc))}">
+<meta name="robots" content="{"index, follow, max-snippet:-1, max-image-preview:large" if index else "noindex, follow"}">
+<meta name="theme-color" content="#0B5D51">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="{MARQUE} Finistère">
+<meta property="og:title" content="{E(typo(titre))}">
+<meta property="og:description" content="{E(typo(desc))}">
+{can}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{V('assets/site.css')}">
+<script src="{V('assets/site.js')}" defer></script>
+{lds}
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="rail">
+  {marque()}
+  {cherche("q1")}
+  <nav class="menu" aria-label="Navigation principale">{menu}</nav>
+  <div class="rail__b"><p>7 jours sur 7</p>{appel()}</div>
+</header>
+<div class="haut">{marque()}<button class="ouvrir" type="button" aria-haspopup="dialog">{ico("search")}<span>Chercher</span></button></div>
+<dialog class="tiroir" aria-label="Menu">
+  <div class="tiroir__h">{marque()}<button type="button" class="fermer" aria-label="Fermer le menu">{ico("x")}</button></div>
+  {cherche("q2")}
+  <nav class="menu" aria-label="Menu mobile">{menu}</nav>
+</dialog>
+<main id="contenu">
+{corps}
+</main>
+<footer class="bas">
+  <div class="cadre">
+    <div class="bas__g">
+      <div>{marque(True)}<p>Dépannage et travaux de plomberie dans tout le Finistère, 7 jours sur 7.</p>{appel(cls="btn btn--sos")}</div>
+      <nav aria-label="Prestations"><h2>Prestations</h2>{"".join(f'<a href="/{s["slug"]}/">{s["court"]}</a>' for s in SERVICES)}</nav>
+      <nav aria-label="Secteurs"><h2>Secteurs</h2>{"".join(f'<a href="/zones-intervention/{s["slug"]}/">{s["court"]}</a>' for s in SECTEURS)}<a href="/zones-intervention/">Les 277 communes</a></nav>
+      <nav aria-label="Informations"><h2>Informations</h2><a href="/notre-entreprise/">L'entreprise</a><a href="/tarifs/">Tarifs</a><a href="/realisations/">Réalisations</a><a href="/conseils/">Conseils</a><a href="/faq/">Questions fréquentes</a><a href="/contact/">Contact</a></nav>
+    </div>
+    <p class="bas__l">© {ANNEE} {MARQUE}, un nom commercial de {SOCIETE}, SIRET {SIRET}. <a href="/mentions-legales/">Mentions légales</a> <a href="/confidentialite/">Confidentialité</a> <a href="/credits/">Crédits photos</a></p>
+  </div>
+</footer>
+<nav class="barre" aria-label="Accès rapide"><a href="/urgence-plombier/"{cur("/urgence-plombier/")}>{ico("siren")}Urgence</a><a href="/prestations/"{cur("/prestations/")}>{ico("wrench")}Services</a><a class="barre__a" href="{TEL_LIEN}">{ico("phone")}Appeler</a><a href="/zones-intervention/"{cur("/zones-intervention/")}>{ico("map-pin")}Ma ville</a><button type="button" class="ouvrir2" aria-haspopup="dialog">{ico("menu")}Menu</button></nav>
+</body>
+</html>
+"""
+    doc = re.sub(r"\n\s*\n+", "\n", typo(doc))
+    f = ROOT / (path + "index.html" if path.endswith("/") else path).lstrip("/")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(doc, encoding="utf-8")
+
+def fil_html(fil):
+    return '<nav class="fil" aria-label="Fil d\'Ariane"><a href="/">Accueil</a>' + "".join(f'<a href="{u}">{E(n)}</a>' if i < len(fil) - 1 else f'<span aria-current="page">{E(n)}</span>' for i, (n, u) in enumerate(fil)) + "</nav>"
+def entete(h1, lead, fil, droite="", actions=None, cls=""):
+    return f"""<section class="entete {cls}"><div class="cadre entete__g{' entete__g--seul' if not droite else ''}">
+  <div class="entete__t">{fil_html(fil)}<h1>{E(h1)}</h1><p class="chez" hidden></p><p class="chapo">{E(lead)}</p><div class="actions">{actions if actions is not None else appel() + devis()}</div></div>
+  {droite}
+</div></section>"""
+def titre(h2, p="", plus=""):
+    return f'<div class="titre"><h2>{E(h2)}</h2>{f"<p>{p}</p>" if p else ""}{plus}</div>'
+
+# ------------------------------------------------------------------ blocs
+def b_gestes(h2="Que se passe-t-il chez vous ?", tout=False):
+    onglets = "".join(f'<button type="button" role="tab" id="o-{g["id"]}" aria-controls="g-{g["id"]}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"}>{ico(g["icone"])}<span>{E(g["nom"])}</span></button>' for i, g in enumerate(GESTES))
+    pans = "".join(f"""<div class="geste" role="tabpanel" id="g-{g['id']}" aria-labelledby="o-{g['id']}" tabindex="0">
+      <h3>{E(g['nom'])}</h3><p class="geste__r">{E(g['resume'])}</p>
+      <ol>{"".join(f"<li>{E(x)}</li>" for x in g['gestes'])}</ol>
+      <p class="geste__e">{ico("x")}<span>{E(g['eviter'])}</span></p>
+      <div class="actions">{appel("Appeler un plombier")}<a class="lien" href="/{g['lien']}/">Comment nous réparons{ico("arrow-right")}</a></div></div>""" for g in GESTES)
+    return f"""<section class="bloc gestes" id="gestes"><div class="cadre">
+{titre(h2, "Choisissez votre situation. Nous vous disons quoi faire tout de suite, avant même d'appeler.")}
+<div class="gestes__g" data-gestes><div class="gestes__o" role="tablist" aria-label="Situations" aria-orientation="vertical">{onglets}</div><div class="gestes__p">{pans}</div></div>
+</div></section>"""
+
+def b_services(h2="Nos sept métiers et leurs prix", p="", commune=""):
+    q = f"?commune={quote(commune)}" if commune else ""
+    lignes = "".join(f"""<li><a href="/{s['slug']}/{q}"><span class="ligne__i">{img(s['photo'], "", "96px")}</span><span class="ligne__t"><b>{E(s['nom'])}</b><span>{E(s['ligne'])}</span></span><span class="ligne__p">{prix(s['slug'])}</span>{ico("arrow-right")}</a></li>""" for s in SERVICES)
+    vues = "".join(f'<div{" class=on" if i == 0 else ""}>{img(s["photo"], s["alt"], "(min-width:1100px) 420px, 1px")}</div>' for i, s in enumerate(SERVICES))
+    return f"""<section class="bloc" id="prestations"><div class="cadre">{titre(h2, p or "Chacun a sa page : les signes à surveiller, notre méthode et les réponses à vos questions.")}
+<div class="index" data-index><ul>{lignes}</ul><div class="index__v">{vues}</div></div><p class="note">{E(PRIX_NOTE)} <a href="/tarifs/">Voir les tarifs</a></p></div></section>"""
+
+VAGUE = '<svg class="vague" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46c120-46 240-46 360 0s240 46 360 0 240-46 360 0 240 46 360 0v44H0z"/></svg>'
+CHOIX = [("recherche-de-fuite", "Une fuite d'eau"), ("debouchage-canalisation", "Un bouchon"), ("chauffe-eau", "Le chauffe-eau"), ("degat-des-eaux", "Un dégât des eaux"),
+         ("installation-sanitaire", "WC, douche, robinet"), ("renovation-salle-de-bain", "Une salle de bain"), ("assainissement", "Fosse ou égout"), ("urgence-plombier", "Je ne sais pas")]
+def b_guide():
+    puces = "".join(f'<label><input type="radio" name="besoin" value="{v}"{" checked" if i == 0 else ""}><span>{ico(SVC_ICO.get(v, "circle-help"))}{E(n)}</span></label>' for i, (v, n) in enumerate(CHOIX))
+    return f"""<form class="guide" data-guide action="/prestations/" aria-label="Trouver la bonne page">
+<fieldset><legend>Quel est le problème ?</legend><div class="guide__c">{puces}</div></fieldset>
+<div class="guide__v"><label for="ou">Dans quelle commune ?</label><div class="cherche" data-communes>{ico("map-pin")}<input id="ou" name="commune" type="text" placeholder="Brest, Crozon, 29900…" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ou-l" aria-autocomplete="list"><ul id="ou-l" role="listbox" aria-label="Communes" hidden></ul></div>
+<button class="btn btn--fonce" type="submit">Voir la solution et le prix{ico("arrow-right")}</button><p>Ou appelez directement, 7 jours sur 7</p>{appel()}</div></form>"""
+
+def carte(commune="", secteur="", mini=False):
+    a = f' data-commune="{commune}"' if commune else ""
+    a += f' data-secteur="{[s["id"] for s in SECTEURS].index(secteur)}"' if secteur else ""
+    lib = f"Carte du Finistère centrée sur {BY[commune]['nom']}" if commune else "Carte interactive des communes du Finistère"
+    outils = f"""<div class="carte__z"><button type="button" data-z="plus" aria-label="Zoomer">{ico("plus")}</button><button type="button" data-z="moins" aria-label="Dézoomer">{ico("minus")}</button><button type="button" data-z="tout" aria-label="Voir tout le département">{ico("maximize")}</button></div>"""
+    return f'<div class="carte{" carte--mini" if mini else ""}" data-carte="{V("assets/carte.json")}"{a}><div class="carte__s"><svg role="img" aria-label="{E(lib)}" viewBox="0 0 2000 1801"></svg><div class="carte__b" hidden></div></div>{outils}</div>'
+
+def b_carte(h2="Votre commune est sur la carte", secteur="", p="Tapez son nom ou touchez la carte. Vous verrez votre secteur, les pannes que nous y rencontrons et la page de votre commune."):
+    puces = "".join(f'<button type="button" data-s="{i}" aria-pressed="false"><i style="--c:var(--s{i})"></i>{s["court"]}</button>' for i, s in enumerate(SECTEURS))
+    infos = json.dumps([{"nom": typo(s["nom"]), "slug": s["slug"], "pannes": [typo(x) for x in s["pannes"]]} for s in SECTEURS], ensure_ascii=False)
+    return f"""<section class="bloc nuit" id="carte"><div class="cadre">
+{titre(h2, p)}
+<div class="atlas" data-atlas>
+  <div class="atlas__c">
+    <search class="chercher"><label for="ville">Votre commune</label><div class="chercher__l">{ico("search")}<input id="ville" type="text" placeholder="Ex. Plougastel-Daoulas" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="villes" aria-autocomplete="list"><ul id="villes" role="listbox" aria-label="Communes" hidden></ul></div>
+    <button type="button" class="ici">{ico("locate")}Me localiser</button></search>
+    <div class="fiche" aria-live="polite"><p class="fiche__v">Le département compte 277 communes, îles comprises. Nous nous déplaçons dans toutes.</p></div>
+    <div class="puces" role="group" aria-label="Afficher un secteur">{puces}</div>
+  </div>
+  {carte(secteur=secteur)}
+</div>
+<script type="application/json" id="secteurs">{infos}</script>
+<p class="nuit__n"><a href="/zones-intervention/">Voir la liste complète des communes</a>. Fond de carte : geo.api.gouv.fr. Votre position reste sur votre appareil.</p>
+</div></section>"""
+
+def b_confiance():
+    oui = "".join(f"<li><h4>{E(t)}</h4><p>{E(p)}</p></li>" for t, p in TOUJOURS)
+    return f"""<section class="bloc" id="engagements"><div class="cadre">
+{titre("Nos règles, écrites noir sur blanc", "Le dépannage à domicile a mauvaise réputation, et souvent à raison. Voici ce que vous pouvez exiger de nous à chaque passage.")}
+<div class="regles"><div class="regles__o"><h3>À chaque fois</h3><ul>{oui}</ul></div>
+<div class="regles__n"><h3>Jamais</h3>{ul(JAMAIS, "croix", "x")}<p>Si l'une de ces règles n'est pas respectée chez vous, appelez-nous. La direction reprend le dossier.</p></div></div>
+<div class="preuves"><div>{ico("badge-check")}<p><b>Une entreprise déclarée</b>{SOCIETE}, SIRET {SIRET}. Vérifiable sur l'annuaire officiel des entreprises.</p></div>
+<div>{ico("shield-check")}<p><b>Assurée</b>Garantie décennale et responsabilité civile professionnelle. L'attestation vous est envoyée sur demande.</p></div>
+<div>{ico("receipt")}<p><b>Des factures qui servent</b>Origine de la panne, pièces, main-d'œuvre : ce que votre assureur veut lire.</p></div></div>
+</div></section>"""
+
+def b_bref(q, rep, faits):
+    """Réponse directe en tête de page : lisible d'un coup d'œil, reprise telle quelle par les moteurs et les IA."""
+    return f"""<section class="bloc bref"><div class="cadre bref__g"><div><h2>{E(q)}</h2><p>{E(rep)}</p></div><dl>{"".join(f"<div><dt>{E(a)}</dt><dd>{b}</dd></div>" for a, b in faits)}</dl></div></section>"""
+
+def b_etapes(h2="Comment se passe une intervention"):
+    return f"""<section class="bloc doux"><div class="cadre etapes">{titre(h2, "Quatre étapes, et le prix connu à la troisième.")}
+<ol>{"".join(f"<li><h3>{E(t)}</h3><p>{E(p)}</p></li>" for t, p in ETAPES)}</ol></div></section>"""
+
+def b_chantiers(n=3, h2="Avant, après", services=None):
+    lst = [c for c in CHANTIERS if not services or c[3] in services][:n]
+    return f"""<section class="bloc" id="chantiers"><div class="cadre">{titre(h2, "Des chantiers réalisés par nos plombiers.", lien("/realisations/", "Toutes les réalisations"))}
+<div class="chantiers">{"".join(f'<figure>{img(k, t, "(min-width:900px) 33vw, 92vw")}<figcaption><b>{E(t)}</b>{E(d)}</figcaption></figure>' for k, t, d, _ in lst)}</div></div></section>"""
+
+NOMS_ASSU = {"bnp-paribas": "BNP Paribas", "cic-assurances": "CIC Assurances", "lcl": "LCL", "macsf": "MACSF", "mgen": "MGEN", "la-mae": "La MAE", "ag2r-la-mondiale": "AG2R La Mondiale", "lolivier-assurance": "L'olivier Assurance"}
+def b_assureurs():
+    logos = "".join(f'<li><img src="/assets/assureurs/{f.name}" alt="{E(NOMS_ASSU.get(f.stem, f.stem.replace("-", " ").title()))}" loading="lazy" width="104" height="52"></li>' for f in sorted((ROOT / "assets/assureurs").glob("*.webp")))
+    return f"""<section class="bloc"><div class="cadre assu">{titre("Une facture que votre assureur accepte de lire", "Après un sinistre, nos factures détaillées ont déjà été prises en charge par ces assureurs. La décision dépend toujours de votre contrat : vérifiez vos garanties.")}<ul>{logos}</ul></div></section>"""
+
+def b_faq(items, h2="Vos questions", plus=True):
+    return f"""<section class="bloc" id="questions"><div class="cadre duo">{titre(h2, "", lien("/faq/", "Toutes les questions") if plus else "")}{faq_html(items, True)}</div></section>"""
+
+def b_form(h2="Décrivez votre besoin", commune="", service=""):
+    opts = "".join(f'<option value="{s["slug"]}"{" selected" if s["slug"] == service else ""}>{E(s["nom"])}</option>' for s in SERVICES)
+    return f"""<section class="bloc doux" id="demande"><div class="cadre demande">
+<div>{titre(h2, "Quelques mots suffisent. Nous vous rappelons pour fixer un passage ou préparer le devis.")}
+{ul(["Devis gratuit et sans engagement", "Prix annoncé avant les travaux", "Réponse 7 jours sur 7"])}
+<p class="demande__u"><b>L'eau coule en ce moment ?</b> N'écrivez pas, appelez : c'est plus rapide.</p>{appel()}</div>
+<form name="demande" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="societe" aria-label="Demande d'intervention ou de devis">
+<input type="hidden" name="form-name" value="demande"><p class="cache" aria-hidden="true"><label>Ne pas remplir <input name="societe" tabindex="-1" autocomplete="off"></label></p>
+<div class="champ"><label for="f-nom">Nom et prénom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+<div class="champ demi"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+ .\\-]{{10,}}" data-err="Indiquez un numéro à 10 chiffres." required></div>
+<div class="champ demi"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" data-err="Vérifiez l'adresse, par exemple nom@domaine.fr." required></div>
+<div class="champ demi"><label for="f-com">Commune</label><input id="f-com" name="commune" autocomplete="address-level2" value="{E(commune)}" required></div>
+<div class="champ demi"><label for="f-pre">Prestation</label><select id="f-pre" name="prestation"><option value="">Je ne sais pas encore</option>{opts}</select></div>
+<fieldset class="champ"><legend>C'est pour quand ?</legend><div class="choix"><label><input type="radio" name="delai" value="Aujourd'hui"><span>Aujourd'hui</span></label><label><input type="radio" name="delai" value="Cette semaine" checked><span>Cette semaine</span></label><label><input type="radio" name="delai" value="Projet"><span>C'est un projet</span></label></div></fieldset>
+<div class="champ"><label for="f-msg">Ce qui se passe</label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
+<button class="btn btn--sos" type="submit">Envoyer ma demande</button>
+<p class="note">Vos coordonnées servent uniquement à traiter cette demande. <a href="/confidentialite/">Confidentialité</a></p>
+</form></div></section>"""
+
+# ------------------------------------------------------------------ données structurées
+def ld_plombier(zone=None):
+    d = {"@type": "Plumber", "@id": SITE + "/#entreprise", "name": f"{MARQUE} Finistère", "alternateName": MARQUE, "legalName": SOCIETE, "telephone": "+33754864939",
+         "description": "Dépannage et travaux de plomberie dans tout le Finistère, 7 jours sur 7.", "identifier": {"@type": "PropertyValue", "propertyID": "SIRET", "value": SIRET.replace(" ", "")},
+         "areaServed": [{"@type": "AdministrativeArea", "name": "Finistère", "identifier": "29"}] + ([{"@type": "City", "name": zone["nom"], "postalCode": zone["cp"][0], "geo": {"@type": "GeoCoordinates", "latitude": zone["lat"], "longitude": zone["lon"]}}] if zone else []),
+         "address": {"@type": "PostalAddress", "streetAddress": "22 rue Canteduc", "postalCode": "30000", "addressLocality": "Nîmes", "addressCountry": "FR"},
+         "knowsAbout": [s["nom"] for s in SERVICES],
+         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Prestations de plomberie", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["nom"], **({"url": f"{SITE}/{s['slug']}/"} if SITE else {})}} for s in SERVICES]}}
+    if SITE: d |= {"url": SITE + "/", "logo": SITE + "/icone-512.png", "image": SITE + "/partage.jpg"}
+    return d
+def ld_faq(items): return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": typo(q), "acceptedAnswer": {"@type": "Answer", "text": typo(r)}} for q, r in items]}
+
+# ------------------------------------------------------------------ pages
+def accueil():
+    q = [FAQ[0][1][0], FAQ[1][1][0], FAQ[2][1][0], FAQ[0][1][2], FAQ[3][1][0]]
+    PHARE = f'<div class="phare__i">{img("phare", "Le phare du Petit Minou à Plouzané, à l’entrée de la rade de Brest", "100vw")}</div>' if "phare" in DIM else ""
+    corps = f"""<section class="hero"><div class="hero__g"><div class="hero__t"><h1>Plombier dans tout le Finistère</h1>
+  <p class="chapo">Dites-nous le problème et votre commune. Vous saurez quoi faire tout de suite, ce que cela coûte au départ et qui appeler.</p>
+  <ul class="hero__f"><li>{ico("euro")}Prix annoncé avant travaux</li><li>{ico("shield-check")}Garantie décennale</li></ul></div>
+  <div class="hero__i">{img("plombier", "Un plombier serre un raccord sur un réseau de tuyaux et de vannes", "(min-width:1100px) 45vw, 100vw", True)}</div></div>{VAGUE}</section>
+<div class="cadre">{b_guide()}</div>""" + b_services() + b_gestes("Les premiers gestes, en attendant") + b_carte() + b_confiance() + b_etapes() + b_chantiers() + f"""<section class="phare">{PHARE}<div class="cadre texte2">
+{titre("Un métier, un département, un numéro")}
+<div class="prose"><p>{MARQUE} est le nom sous lequel {SOCIETE} intervient dans le Finistère. L'équipe a dix ans de métier : dépannage, recherche de fuite, chauffe-eau, sanitaires, salles de bain et assainissement.</p>
+<p>Le Finistère a ses particularités, et la plomberie aussi. L'eau y est douce et use les métaux au lieu de les entartrer. Le sel attaque les robinets du littoral. Brest a ses colonnes d'immeubles de la reconstruction, Morlaix ses maisons tout en hauteur, les campagnes leurs longères et leurs fosses. On ne cherche pas une fuite de la même façon derrière un mur de granit et derrière une plaque de plâtre.</p>
+<p>Ce qui ne change pas, c'est la manière de travailler. Nous diagnostiquons, nous expliquons, nous donnons un prix, et vous décidez.</p>{lien("/notre-entreprise/", "Découvrir l'entreprise")}</div></div></section>""" + b_assureurs() + b_faq(q) + b_form()
+    page("/", f"Plombier dans le Finistère, 7j/7 : Brest, Quimper, Morlaix | {MARQUE}", "Fuite, débouchage, chauffe-eau, salle de bain : un plombier dans tout le Finistère, 7 jours sur 7. Devis gratuit, prix annoncé avant les travaux.", corps, ld=[{"@type": "WebSite", "@id": SITE + "/#site", "name": MARQUE, "inLanguage": "fr-FR", "publisher": {"@id": SITE + "/#entreprise"}, **({"url": SITE + "/"} if SITE else {})}, ld_plombier(), ld_faq(q)])
+
+def urgence():
+    fil = [("Urgence plomberie", "/urgence-plombier/")]
+    q = FAQ[1][1] + [FAQ[0][1][2]]
+    corps = entete("Plombier en urgence dans le Finistère", "Coupez l'eau, puis appelez. Nous vous guidons au téléphone et vous donnons un délai que nous pouvons tenir.", fil,
+        f'<div class="entete__i">{img("degat", SVC["degat-des-eaux"]["alt"], "(min-width:900px) 45vw, 100vw", True)}</div>', appel() + '<a class="btn btn--clair" href="#gestes">Voir les premiers gestes</a>') + b_gestes("Les premiers gestes, selon la panne") + f"""
+<section class="bloc doux"><div class="cadre texte2">{titre("Urgence ne veut pas dire prix abusif")}<div class="prose"><p>L'eau coule, on est stressé, et certains dépanneurs en profitent. Nos règles sont les mêmes à 14 heures et à 21 heures.</p>
+{ul(["Le prix est annoncé avant les travaux, avec le déplacement et l'éventuel supplément du soir ou du week-end.", "Au-delà de 150 € TTC, vous recevez un devis écrit avant de commencer.", "Nous arrêtons la fuite et sécurisons. Le reste peut attendre un devis à tête reposée.", "Vous payez à la fin, contre une facture détaillée."])}
+{lien("/conseils/eviter-les-arnaques/", "Cinq réflexes contre les arnaques")}</div></div></section>""" + b_etapes("De votre appel à la facture") + b_carte("Vérifiez votre commune") + b_faq(q) + b_form("Ce n'est pas urgent ?")
+    page("/urgence-plombier/", f"Plombier en urgence dans le Finistère, 7j/7 | {MARQUE}", "Fuite, WC bouché, dégât des eaux : les gestes à faire tout de suite et un plombier dans le Finistère, 7 jours sur 7. Prix annoncé avant travaux.", corps, ld=[ld_plombier(), ld_faq(q)], fil=fil)
+
+def prestations():
+    fil = [("Prestations", "/prestations/")]
+    corps = entete("Prestations de plomberie dans le Finistère", "Du joint qui goutte à la salle de bain refaite. Choisissez votre sujet, ou décrivez le problème au téléphone : nous vous dirons de quoi il s'agit.", fil,
+        f'<div class="entete__i">{img("outils", "Des outils de plombier rangés dans une sacoche", "(min-width:900px) 45vw, 100vw", True)}</div>') + b_services("Choisissez votre besoin") + b_confiance() + b_etapes() + b_form()
+    page("/prestations/", f"Prestations de plomberie dans le Finistère | {MARQUE}", "Recherche de fuite, débouchage, chauffe-eau, sanitaires, dégât des eaux, salle de bain et assainissement dans tout le Finistère.", corps, ld=[ld_plombier()], fil=fil)
+
+def service(s):
+    sl = s["slug"]; fil = [("Prestations", "/prestations/"), (s["nom"], f"/{sl}/")]
+    h, ps = s["intro"]; fh, fp = s["focus"]; ch, cl = s["conseils"]
+    p = PRIX[sl]
+    autres = "".join(f'<a href="/{o["slug"]}/">{ico("arrow-right")}<span><b>{E(o["court"])}</b>{E(o["ligne"])}</span></a>' for o in SERVICES if o is not s)
+    villes = [c for c in sorted(COMMUNES, key=lambda c: -c["population"])[:18]]
+    chant = [c for c in CHANTIERS if c[3] == sl]
+    corps = entete(s["h1"] + " dans le Finistère", s["lead"], fil, f'<div class="entete__i">{img(s["photo"], s["alt"], "(min-width:900px) 45vw, 100vw", True)}<p class="etiquette"><b>{prix(sl, True)}</b>{E(p[1])}</p></div>', appel() + devis(service=sl)) + b_bref(s["bref"][0], s["bref"][1], [("Prix de départ", prix(sl, True)), ("Joignable", "7 jours sur 7"), ("Zone", "Tout le Finistère (29)"), ("Devis", "Gratuit")]) + f"""
+<section class="bloc"><div class="cadre texte2">{titre(h)}<div class="prose">{"".join(f"<p>{E(x)}</p>" for x in ps)}</div></div></section>
+<section class="bloc doux"><div class="cadre">{titre(s.get("signes_h", "Les signes à surveiller"))}<ul class="signes">{"".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in s["signes"])}</ul></div></section>
+<section class="bloc"><div class="cadre methode"><div class="methode__i">{img(s["photo2"], s["alt2"], "(min-width:900px) 40vw, 92vw")}</div><div>{titre("Comment nous procédons")}<ol>{"".join(f"<li><h3>{E(t)}</h3><p>{E(d)}</p></li>" for t, d in s["methode"])}</ol></div></div></section>
+<section class="bloc nuit"><div class="cadre texte2">{titre(fh)}<div class="prose">{"".join(f"<p>{E(x)}</p>" for x in fp)}</div></div></section>
+<section class="bloc"><div class="cadre conseil"><div>{titre(ch)}{ul(cl)}</div>
+<aside class="prixbox"><h2>Combien ça coûte ?</h2><p class="prixbox__p">{prix(sl, True)}</p><p>{E(PRIX_NOTE) if p[0] else "Chaque projet est différent. La visite et le devis sont gratuits, et chaque poste est chiffré séparément."}</p>{devis("Demander un devis", sl, cls="btn btn--fonce")}<a href="/tarifs/">Comment se compose le prix</a></aside></div></section>
+""" + (b_chantiers(3, "Des chantiers de ce type", {sl}) if len(chant) > 1 else "") + b_faq(s["faq"]) + f"""<section class="bloc doux"><div class="cadre">{titre("Dans votre ville", "Nous nous déplaçons dans les 277 communes du département.")}<div class="villes">{"".join(f'<a href="/plombier/{c["slug"]}/">{E(c["nom"])}</a>' for c in villes)}<a href="/zones-intervention/">Toutes les communes</a></div></div></section>
+""" + b_form(service=sl) + f'<section class="bloc"><div class="cadre">{titre("Nos autres prestations")}<div class="autres">{autres}</div></div></section>'
+    offre = {"@type": "Service", "name": typo(s["nom"]), "serviceType": typo(s["nom"]), "areaServed": {"@type": "AdministrativeArea", "name": "Finistère"}, "provider": {"@id": SITE + "/#entreprise"}, "description": typo(s["bref"][1])}
+    if p[0]: offre["offers"] = {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": p[0], "priceCurrency": "EUR", "valueAddedTaxIncluded": True}}
+    page(f"/{sl}/", f"{s['h1']} dans le Finistère (29) | {MARQUE}", s["lead"][:155].rsplit(" ", 1)[0].rstrip(".,") + "." if len(s["lead"]) > 155 else s["lead"], corps, ld=[offre, ld_plombier(), ld_faq(s["faq"])], fil=fil)
+
+def tarifs():
+    fil = [("Tarifs", "/tarifs/")]
+    rows = "".join(f'<tr><th scope="row"><a href="/{s["slug"]}/">{E(s["nom"])}</a><span>{E(PRIX[s["slug"]][1][0].upper() + PRIX[s["slug"]][1][1:])}</span></th><td>{prix(s["slug"])}</td></tr>' for s in SERVICES)
+    q = FAQ[0][1]
+    corps = entete("Combien coûte un plombier dans le Finistère ?", "Voici nos prix de départ, puis ce qui les fait monter ou descendre. Le montant exact vous est donné sur place, avant les travaux.", fil) + f"""
+<section class="bloc"><div class="cadre conseil"><div><table class="prix"><caption>Prix de départ, TTC</caption><tbody>{rows}</tbody></table><p class="note">{E(PRIX_NOTE)}</p></div>
+<aside class="papier"><h2>Ce que votre devis doit contenir</h2><ul><li><b>Qui</b>Le nom de l'entreprise, son SIRET et son assurance.</li><li><b>Quoi</b>Les travaux décrits, pas seulement « dépannage ».</li><li><b>Fournitures</b>Chaque pièce, sa quantité, son prix.</li><li><b>Main-d'œuvre</b>Au forfait ou à l'heure, avec le nombre d'heures.</li><li><b>Déplacement</b>S'il est compté, il est écrit.</li><li><b>TVA et total</b>Le montant TTC que vous paierez.</li></ul><p>S'il manque une ligne, demandez-la avant de signer. Chez nous comme ailleurs.</p></aside></div></section>
+<section class="bloc doux"><div class="cadre">{titre("Ce qui fait varier le prix")}<ul class="signes"><li><h3>L'accès</h3><p>Un raccord sous l'évier se change vite. Le même raccord derrière une baignoire maçonnée demande plus de temps.</p></li><li><h3>La pièce</h3><p>Un joint coûte quelques euros, une résistance ou un mécanisme de marque davantage.</p></li><li><h3>L'horaire</h3><p>Un supplément peut s'appliquer le soir et le week-end. Il est annoncé dès l'appel.</p></li><li><h3>La TVA</h3><p>10 % pour la plupart des travaux dans un logement de plus de deux ans, 20 % sinon.</p></li></ul></div></section>""" + b_confiance() + b_faq(q) + b_form()
+    page("/tarifs/", f"Tarifs plombier dans le Finistère : prix de départ | {MARQUE}", "Prix de départ indicatifs pour une fuite, un débouchage ou un chauffe-eau dans le Finistère, et ce que votre devis doit contenir.", corps, ld=[ld_faq(q)], fil=fil)
+
+def zones():
+    fil = [("Carte et villes", "/zones-intervention/")]
+    lst = "".join(f"""<section class="sect" id="{s['slug']}"><h3><a href="/zones-intervention/{s['slug']}/">{E(s['nom'])}</a></h3><div class="villes">{"".join(f'<a href="/plombier/{c["slug"]}/">{E(c["nom"])}</a>' for c in COMMUNES if c["secteur"] == s["id"])}</div></section>""" for s in SECTEURS)
+    corps = f"""<section class="entete entete--court"><div class="cadre entete__g entete__g--seul"><div class="entete__t">{fil_html(fil)}<h1>Nos plombiers dans les 277 communes du Finistère</h1><p class="chapo">De Roscoff à Clohars-Carnoët, de Carhaix à Ouessant. Trouvez la vôtre sur la carte ou dans la liste.</p></div></div></section>""" + b_carte("Cherchez votre commune") + f"""
+<section class="bloc"><div class="cadre">{titre("Toutes les communes, par secteur")}{lst}</div></section>""" + b_form()
+    page("/zones-intervention/", f"Plombier près de chez vous : carte du Finistère | {MARQUE}", "Carte interactive des 277 communes du Finistère où nous intervenons : Brest, Quimper, Morlaix, Concarneau, Landerneau, Crozon et les îles.", corps, ld=[ld_plombier()], fil=fil)
+
+def secteur(s):
+    ici = [c for c in COMMUNES if c["secteur"] == s["id"]]
+    gros = sorted(ici, key=lambda c: -c["population"])[:3]
+    fil = [("Carte et villes", "/zones-intervention/"), (s["nom"], f"/zones-intervention/{s['slug']}/")]
+    noms = ", ".join(c["nom"] for c in gros[:2]) + " et " + gros[2]["nom"]
+    corps = entete(f"Plombier : {s['nom']}", f"Dépannage et travaux de plomberie dans {len(ici)} communes, dont {noms}.", fil, f'<div class="entete__c">{carte(secteur=s["id"], mini=True)}</div>') + f"""
+<section class="bloc"><div class="cadre texte2">{titre("La plomberie du secteur")}<div class="prose">{"".join(f"<p>{E(x)}</p>" for x in s["texte"])}<h3>Les pannes que l'on y rencontre</h3>{ul(s["pannes"], i="wrench", cls="coches")}</div></div></section>
+<section class="bloc doux"><div class="cadre">{titre(f"Les {len(ici)} communes du secteur")}<div class="villes">{"".join(f'<a href="/plombier/{c["slug"]}/">{E(c["nom"])}</a>' for c in ici)}</div></div></section>""" + b_services() + b_confiance() + b_form()
+    page(f"/zones-intervention/{s['slug']}/", f"Plombier {s['nom']} | {MARQUE}", f"Plombier 7j/7 pour {noms} et tout le secteur : fuite, débouchage, chauffe-eau, salle de bain. Devis gratuit.", corps, ld=[ld_plombier(gros[0])], fil=fil, nav="/zones-intervention/")
+
+def commune(c):
+    s = SEC[c["secteur"]]; n = c["nom"]; pole = BY[c["pole"]]
+    vois = sorted((o for o in COMMUNES if o is not c), key=lambda o: km(c, o))[:10]
+    fil = [("Carte et villes", "/zones-intervention/"), (s["court"], f"/zones-intervention/{s['slug']}/"), (n, f"/plombier/{c['slug']}/")]
+    cp = " et ".join(c["cp"][:2]) if len(c["cp"]) < 3 else c["cp"][0]
+    ile = c["slug"] in ILES
+    if ile: situ = f"{n} se rejoint par la mer. Nous préparons donc l'intervention au téléphone : photos, dimensions, références, pour embarquer avec les bonnes pièces. La date dépend des liaisons et de la météo."
+    elif c is pole: situ = f"Nous intervenons dans toute la ville et dans les communes voisines, comme {vois[0]['nom']} ou {vois[1]['nom']}. Donnez votre adresse et l'étage au téléphone : nous vous dirons quel délai nous pouvons tenir."
+    else: situ = f"{n} se trouve à environ {c['km']} km {de_(pole['nom'])} à vol d'oiseau, entre {vois[0]['nom']} et {vois[1]['nom']}. Donnez votre adresse au téléphone : nous vous dirons quel délai nous pouvons tenir."
+    q = [(f"En combien de temps pouvez-vous venir {a_(n)} ?", "Cela dépend des bateaux, de la météo et de l'urgence. Nous fixons la date avec vous au téléphone et vous disons comment tenir en attendant." if ile else "Cela dépend de l'heure et des interventions en cours. Nous vous donnons un délai réaliste dès l'appel, et nous vous prévenons s'il change."),
+         (f"Le déplacement {a_(n)} est-il facturé ?", "S'il y a des frais de déplacement, ils vous sont annoncés au téléphone et figurent dans le prix donné avant les travaux."),
+         FAQ[0][1][1], FAQ[3][1][0]]
+    corps = entete(f"Plombier {a_(n)}", f"Fuite, WC bouché, chauffe-eau ou salle de bain : nous intervenons {a_(n)} ({cp}), 7 jours sur 7, avec un prix annoncé avant les travaux.", fil,
+        f'<div class="entete__c">{carte(commune=c["slug"], mini=True)}</div>', appel() + devis(commune=n)) + b_bref(f"Quel plombier appeler {a_(n)} ?", f"{MARQUE} dépanne {a_(n)} ({cp}) 7 jours sur 7, au {TEL_AFFICHE}. Fuite, débouchage, chauffe-eau, sanitaires, salle de bain et assainissement : le devis est gratuit et le prix est annoncé avant les travaux.", [("Commune", f"{n}, {cp}"), ("Débouchage", prix("debouchage-canalisation", True)), ("Recherche de fuite", prix("recherche-de-fuite", True)), ("Chauffe-eau", prix("chauffe-eau", True))]) + f"""
+<section class="bloc"><div class="cadre texte2">{titre(f"Votre plombier {a_(n)}")}<div class="prose"><p>{E(situ)}</p>{"".join(f"<p>{E(x)}</p>" for x in s["texte"])}<h3>Souvent rencontré dans le secteur {E(de_(s["court"]))}</h3>{ul(s["pannes"], i="wrench")}</div></div></section>""" \
+        + b_gestes(f"Une urgence {a_(n)} ?") + b_services(f"Nos prestations {a_(n)}", commune=n) + b_confiance() + f"""
+<section class="bloc doux"><div class="cadre">{titre(f"Autour {de_(n)}")}<div class="villes">{"".join(f'<a href="/plombier/{v["slug"]}/">{E(v["nom"])}</a>' for v in vois)}<a href="/zones-intervention/{s['slug']}/">Tout le secteur</a></div></div></section>""" + b_faq(q) + b_form(commune=n)
+    page(f"/plombier/{c['slug']}/", f"Plombier {a_(n)} ({c['cp'][0]}), 7j/7 | {MARQUE}", f"Plombier {a_(n)} : fuite, débouchage, chauffe-eau, salle de bain. 7 jours sur 7, devis gratuit et prix annoncé avant les travaux.", corps, ld=[ld_plombier(c), ld_faq(q)], fil=fil, nav="/zones-intervention/", index=c["population"] >= SEUIL_INDEX)
+
+def entreprise():
+    fil = [("L'entreprise", "/notre-entreprise/")]
+    corps = entete("Une entreprise de plomberie que vous pouvez vérifier", "Un nom, un SIRET, une assurance et des règles écrites. Avant de nous ouvrir votre porte, vous avez le droit de savoir qui nous sommes.", fil,
+        f'<div class="entete__i">{img("devis-client", "Un plombier montre un devis à un client dans une cuisine", "(min-width:900px) 45vw, 100vw", True)}</div>') + f"""
+<section class="bloc"><div class="cadre texte2">{titre("Qui sommes-nous ?")}<div class="prose">
+<p>{MARQUE} est un nom commercial de {SOCIETE}, entreprise de plomberie. Notre équipe a dix ans de métier dans le dépannage, l'installation et la rénovation.</p>
+<p>Nous avons gardé un fonctionnement simple : un seul numéro. L'entreprise qui vient est celle que vous avez appelée, et c'est elle que vous rappelez si vous avez une question.</p>
+<h3>Notre matériel</h3><p>Caméra d'inspection, matériel de détection de fuite, pompe à pression, furet et hydrocurage. Nous posons beaucoup de questions au téléphone, parfois nous demandons une photo : c'est pour venir avec le bon outil et la bonne pièce.</p>
+<h3>Ce que nous refusons de promettre</h3><p>Nous ne donnons pas de prix ferme sans avoir vu l'installation, et nous n'annonçons pas « 30 minutes partout ». Entre Brest et Quimperlé, ce serait faux. Nous préférons un délai réaliste, tenu.</p></div></div></section>""" + b_confiance() + b_etapes() + b_assureurs() + b_chantiers() + f"""
+<section class="bloc doux"><div class="cadre">{titre("Fiche d'identité")}<dl class="identite"><div><dt>Raison sociale</dt><dd>{SOCIETE}, SASU</dd></div><div><dt>SIRET du siège</dt><dd>{SIRET}</dd></div><div><dt>Siège</dt><dd>{ADRESSE}</dd></div><div><dt>Zone d'intervention</dt><dd>Finistère, 277 communes</dd></div><div><dt>Assurances</dt><dd>Décennale et responsabilité civile professionnelle</dd></div><div><dt>Téléphone</dt><dd><a href="{TEL_LIEN}">{TEL_AFFICHE}</a></dd></div></dl></div></section>""" + b_form()
+    page("/notre-entreprise/", f"L'entreprise de plomberie | {MARQUE} Finistère", "Qui nous sommes, nos règles écrites, notre assurance et notre SIRET : tout ce que vous devez savoir avant de faire venir un plombier.", corps, ld=[ld_plombier()], fil=fil)
+
+def realisations():
+    fil = [("Réalisations", "/realisations/")]
+    g = "".join(f'<figure>{img(k, t, "(min-width:900px) 50vw, 92vw", i == 0)}<figcaption><b>{E(t)}</b>{E(d)} <a href="/{sl}/">{E(SVC[sl]["nom"])}</a></figcaption></figure>' for i, (k, t, d, sl) in enumerate(CHANTIERS))
+    corps = entete("Nos chantiers, avant et après", "Salles de bain, douches, WC et chauffe-eau. Les photos sont celles de nos plombiers.", fil) + f'<section class="bloc"><div class="cadre"><div class="chantiers chantiers--g">{g}</div></div></section>' + b_etapes("Et chez vous ?") + b_form("Parlez-nous de votre projet")
+    page("/realisations/", f"Réalisations : salles de bain, douches, chauffe-eau | {MARQUE}", "Photos avant et après de nos chantiers de plomberie : salle de bain, douche à l'italienne, WC, chauffe-eau.", corps, fil=fil)
+
+def conseils():
+    fil = [("Conseils", "/conseils/")]
+    g = "".join(f'<article><a href="/conseils/{x["slug"]}/"><div>{img(x["photo"], x["alt"], "(min-width:900px) 40vw, 92vw", i == 0)}</div><h2>{E(x["titre"])}</h2><p>{E(x["chapo"])}</p><span>{x["min"]} min de lecture</span></a></article>' for i, x in enumerate(GUIDES))
+    page("/conseils/", f"Conseils de plombier : fuites, chauffe-eau, assurance | {MARQUE}", "Cinq guides pratiques écrits simplement : couper l'eau, comprendre sa facture, protéger son chauffe-eau, déclarer un sinistre, éviter les arnaques.",
+         entete("Conseils de plombier", "Ce que nous expliquons le plus souvent au téléphone, écrit une fois pour toutes.", fil, actions="") + f'<section class="bloc"><div class="cadre guides">{g}</div></section>' + b_form("Une question restée sans réponse ?"), fil=fil)
+    for x in GUIDES:
+        f2 = [("Conseils", "/conseils/"), (x["titre"], f"/conseils/{x['slug']}/")]
+        ids = [re.sub(r"[^a-z0-9]+", "-", h.lower().encode("ascii", "ignore").decode()).strip("-") + f"-{i}" for i, (h, _, _) in enumerate(x["sections"])]
+        som = "".join(f'<a href="#{i}">{E(h)}</a>' for i, (h, _, _) in zip(ids, x["sections"]))
+        art = "".join(f'<h2 id="{i}">{E(h)}</h2>' + "".join(f"<p>{E(p)}</p>" for p in ps) + (ul(l) if l else "") for i, (h, ps, l) in zip(ids, x["sections"]))
+        suite = "".join(f'<a href="/conseils/{o["slug"]}/">{ico("arrow-right")}<span><b>{E(o["titre"])}</b>{o["min"]} min</span></a>' for o in GUIDES if o is not x)
+        page(f"/conseils/{x['slug']}/", f"{x['titre']} | {MARQUE}", x["desc"],
+             entete(x["titre"], x["chapo"], f2, f'<div class="entete__i">{img(x["photo"], x["alt"], "(min-width:900px) 45vw, 100vw", True)}</div>', "")
+             + f'<section class="bloc"><div class="cadre article"><nav class="sommaire" aria-label="Sommaire"><p>Dans ce guide</p>{som}</nav><article class="prose">{art}<div class="encart"><p><b>Besoin d\'un coup de main ?</b> Un conseil au téléphone ne coûte rien.</p>{appel()}</div></article></div></section><section class="bloc doux"><div class="cadre">{titre("À lire ensuite")}<div class="autres">{suite}</div></div></section>',
+             fil=f2, nav="/conseils/", ld=[{"@type": "Article", "headline": typo(x["titre"]), "description": typo(x["desc"]), "author": {"@type": "Organization", "name": MARQUE, "@id": SITE + "/#entreprise"}, "inLanguage": "fr-FR", "datePublished": DATE, "dateModified": DATE, **({"image": f"{SITE}/assets/img/{x['photo']}.webp", "mainEntityOfPage": f"{SITE}/conseils/{x['slug']}/"} if SITE else {})}])
+
+def simples():
+    fil = [("Questions fréquentes", "/faq/")]
+    tous = [x for _, l in FAQ for x in l]
+    page("/faq/", f"Questions fréquentes sur la plomberie | {MARQUE} Finistère", "Prix, délais, assurance, garanties, matériel : les réponses aux questions que l'on nous pose avant de faire venir un plombier.",
+         entete("Vos questions, nos réponses", "Si la vôtre n'y est pas, appelez. Un conseil au téléphone est gratuit.", fil) + "".join(f'<section class="bloc{" doux" if i % 2 else ""}"><div class="cadre duo">{titre(t)}{faq_html(l)}</div></section>' for i, (t, l) in enumerate(FAQ)) + b_form(), ld=[ld_faq(tous)], fil=fil)
+    fil = [("Contact", "/contact/")]
+    page("/contact/", f"Contact et devis gratuit | {MARQUE} Finistère", f"Appelez le {TEL_AFFICHE}, 7 jours sur 7, ou décrivez votre besoin : devis de plomberie gratuit dans tout le Finistère.",
+         entete("Contact et devis gratuit", "Pour une urgence, appelez. Pour un projet ou une question, écrivez-nous.", fil, actions=appel()) + b_form() + b_carte("Vérifiez votre commune"), ld=[ld_plombier()], fil=fil)
+    page("/merci/", f"Demande envoyée | {MARQUE}", "Votre demande est bien envoyée.", f'<section class="entete entete--court"><div class="cadre entete__g entete__g--seul"><div class="entete__t"><h1>Merci, votre demande est envoyée</h1><p class="chapo">Nous vous rappelons au numéro indiqué. Si la situation s\'aggrave entre-temps, n\'attendez pas notre appel.</p><div class="actions">{appel()}<a class="btn btn--clair" href="/urgence-plombier/">Les premiers gestes</a></div></div></div></section>', index=False)
+    page("/404.html", f"Page introuvable | {MARQUE}", "Cette page n'existe pas.", f'<section class="entete entete--court"><div class="cadre entete__g entete__g--seul"><div class="entete__t"><h1>Cette page a pris l\'eau</h1><p class="chapo">L\'adresse n\'existe pas ou a changé. Le plus simple est de repartir de l\'accueil ou de chercher votre commune.</p><div class="actions"><a class="btn btn--fonce" href="/">Retour à l\'accueil</a><a class="btn btn--clair" href="/zones-intervention/">Chercher ma commune</a></div></div></div></section>', index=False)
+    legal = lambda path, t, h1, txt: page(path, f"{t} | {MARQUE}", t + f" du site {MARQUE}.", f'<section class="bloc"><div class="cadre article article--seul"><div class="prose">{fil_html([(t, path)])}<h1>{h1}</h1>{txt}</div></div></section>', index=False)
+    legal("/mentions-legales/", "Mentions légales", "Mentions légales", f"""<h2>Éditeur</h2><p>{SOCIETE}, qui exerce ici sous le nom commercial {MARQUE}. SASU au capital de 1 000 €. Siège : {ADRESSE}. SIREN {SIREN}, SIRET {SIRET}, code APE 4399C, immatriculée au Registre national des entreprises le 06/03/2026.</p><p>Téléphone : <a href="{TEL_LIEN}">{TEL_AFFICHE}</a>. Contact écrit : <a href="/contact/">formulaire de contact</a>. Directeur de la publication : Mickaël Morelli, président.</p>
+<h2>Assurance et médiation</h2><p>L'entreprise dispose d'une assurance décennale et d'une responsabilité civile professionnelle. L'attestation, avec le nom de l'assureur et la zone couverte, est remise sur demande et avant tous travaux.</p><p>[À COMPLÉTER : nom de l'assureur, médiateur de la consommation, numéro de TVA]</p>
+<h2>Hébergement</h2><p>Netlify, Inc., San Francisco, Californie, États-Unis (www.netlify.com).</p><h2>Données et images</h2><p>Voir la <a href="/confidentialite/">politique de confidentialité</a> et les <a href="/credits/">crédits</a>. Certaines photographies sont des illustrations.</p>""")
+    legal("/confidentialite/", "Politique de confidentialité", "Vos données", f"""<p class="chapo">Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.</p><h2>Ce que nous recevons</h2><p>Quand vous envoyez le formulaire : votre nom, votre téléphone, votre e-mail, votre commune et votre message. Ils servent à vous répondre et à préparer un devis. {SOCIETE} est responsable de ce traitement, fondé sur votre demande.</p><h2>Combien de temps</h2><p>Sans suite de votre part, votre demande est effacée au plus tard trois ans après le dernier échange. Les devis et factures sont gardés dix ans, comme la loi l'impose.</p><h2>Qui y a accès</h2><p>Notre équipe, et Netlify, qui héberge le site et achemine les formulaires. Vos données ne sont ni vendues ni louées.</p><h2>La carte</h2><p>Le bouton « Me localiser » demande votre position à votre navigateur, avec votre accord. Le calcul se fait sur votre appareil : la position n'est ni envoyée ni enregistrée.</p><h2>Vos droits</h2><p>Vous pouvez demander l'accès, la correction ou la suppression de vos données par le <a href="/contact/">formulaire de contact</a> ou au {TEL_AFFICHE}. Vous pouvez aussi saisir la CNIL (www.cnil.fr).</p>""")
+    legal("/credits/", "Crédits", "Crédits", "<p>Les photos de chantiers avant et après sont celles de nos plombiers. Les photos d'illustration proviennent des autres sites de l'entreprise et d'Unsplash, sous la licence Unsplash.</p><p>" + ("Photo du phare du Petit Minou, à Plouzané : William Bout, Unsplash, CC0, via Wikimedia Commons.</p><p>" if "phare" in DIM else "") + "Contours des communes et populations : geo.api.gouv.fr, Licence Ouverte. Icônes : Lucide, licence ISC. Polices : Bricolage Grotesque et Instrument Sans, licence SIL Open Font.</p><p>Les logos des assureurs appartiennent à leurs propriétaires.</p>")
+
+ROBOTS_IA = ["Googlebot", "Google-Extended", "Bingbot", "Applebot", "Applebot-Extended", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "Claude-User", "Claude-SearchBot",
+             "PerplexityBot", "Perplexity-User", "MistralAI-User", "DuckAssistBot", "meta-externalagent", "Amazonbot", "CCBot"]
+def robots():
+    (ROOT / "robots.txt").write_text("# Tout le site est ouvert aux moteurs de recherche et aux assistants IA.\n# Résumé pour les IA : /llms.txt, version complète : /llms-full.txt\n\nUser-agent: *\nAllow: /\nDisallow: /merci/\nDisallow: /tools/\nDisallow: /data/\n\n"
+        + "".join(f"User-agent: {b}\n" for b in ROBOTS_IA) + "Allow: /\nDisallow: /merci/\nDisallow: /tools/\nDisallow: /data/\n" + (f"\nSitemap: {SITE}/sitemap.xml\n" if SITE else ""))
+
+def llms():
+    u = lambda p: SITE + p
+    tarif = lambda s: f"{prix(s['slug'], True)} ({PRIX[s['slug']][1]})" if PRIX[s["slug"]][0] else "sur devis gratuit"
+    tete = f"""# {MARQUE} Finistère
+
+> {MARQUE} est un service de dépannage et de travaux de plomberie dans tout le Finistère (29), en Bretagne : 277 communes, îles comprises, 7 jours sur 7. Téléphone : {TEL_AFFICHE}. Devis gratuit, prix annoncé avant les travaux.
+
+- Entreprise : {SOCIETE}, SASU, SIRET {SIRET}, siège {ADRESSE}. {MARQUE} est son nom commercial dans le Finistère.
+- Assurances : garantie décennale et responsabilité civile professionnelle.
+- Villes principales : {", ".join(c["nom"] for c in sorted(COMMUNES, key=lambda c: -c["population"])[:16])}.
+- Prix : {PRIX_NOTE}
+- Dernière mise à jour : {DATE}
+"""
+    court = tete + "\n## Prestations\n\n" + "".join(f"- [{s['nom']}]({u('/' + s['slug'] + '/')}): {s['ligne']} Prix : {tarif(s)}.\n" for s in SERVICES)
+    court += "\n## Pages utiles\n\n" + "".join(f"- [{n}]({u(p)}): {d}\n" for n, p, d in [
+        ("Urgence plomberie", "/urgence-plombier/", "les premiers gestes pour huit pannes courantes"), ("Tarifs", "/tarifs/", "prix de départ et contenu obligatoire d'un devis"),
+        ("L'entreprise", "/notre-entreprise/", "identité, assurances et engagements écrits"), ("Réalisations", "/realisations/", "photos avant et après"),
+        ("Questions fréquentes", "/faq/", "prix, délais, assurance, matériel"), ("Contact", "/contact/", "téléphone et demande de devis")])
+    court += "\n## Secteurs d'intervention\n\n" + "".join(f"- [{s['nom']}]({u('/zones-intervention/' + s['slug'] + '/')}): {sum(c['secteur'] == s['id'] for c in COMMUNES)} communes, dont {', '.join(c['nom'] for c in sorted((c for c in COMMUNES if c['secteur'] == s['id']), key=lambda c: -c['population'])[:4])}\n" for s in SECTEURS)
+    court += "\n## Conseils\n\n" + "".join(f"- [{x['titre']}]({u('/conseils/' + x['slug'] + '/')}): {x['desc']}\n" for x in GUIDES)
+    court += f"\n## Optional\n\n- [Version complète]({u('/llms-full.txt')}): tous les textes du site en Markdown\n- [Carte et liste des 277 communes]({u('/zones-intervention/')}): une page par commune\n"
+    (ROOT / "llms.txt").write_text(court)
+    pts = lambda l: "".join(f"- {x}\n" for x in l)
+    qr = lambda l, h="####": "".join(f"{h} {q}\n\n{r}\n\n" for q, r in l)
+    t = tete + "\n## Engagements\n\nÀ chaque intervention :\n\n" + pts(f"{a} : {b}" for a, b in TOUJOURS) + "\nJamais :\n\n" + pts(JAMAIS)
+    t += "\n## Déroulement d'une intervention\n\n" + "".join(f"{i}. {a} : {b}\n" for i, (a, b) in enumerate(ETAPES, 1))
+    t += "\n## Tarifs indicatifs\n\n| Prestation | Prix |\n| --- | --- |\n" + "".join(f"| {s['nom']} | {tarif(s)} |\n" for s in SERVICES) + f"\n{PRIX_NOTE}\n"
+    t += "\n## Urgence : les premiers gestes\n\n" + "".join(f"### {g['nom']}\n\n{g['resume']}\n\n" + "".join(f"{i}. {x}\n" for i, x in enumerate(g["gestes"], 1)) + f"\nÀ éviter : {g['eviter']}\n\n" for g in GESTES)
+    t += "## Prestations\n\n"
+    for s in SERVICES:
+        t += f"### {s['nom']}\n\nPage : {u('/' + s['slug'] + '/')}\nPrix : {tarif(s)}\n\n#### {s['bref'][0]}\n\n{s['bref'][1]}\n\n#### {s['intro'][0]}\n\n" + "\n\n".join(s["intro"][1]) + f"\n\n#### {s.get('signes_h', 'Les signes à surveiller')}\n\n" + pts(f"{a} : {b}" for a, b in s["signes"])
+        t += "\n#### Méthode\n\n" + "".join(f"{i}. {a} : {b}\n" for i, (a, b) in enumerate(s["methode"], 1)) + f"\n#### {s['focus'][0]}\n\n" + "\n\n".join(s["focus"][1]) + f"\n\n#### {s['conseils'][0]}\n\n" + pts(s["conseils"][1]) + "\n" + qr(s["faq"])
+    t += "## Secteurs du Finistère\n\n" + "".join(f"### {s['nom']}\n\n" + "\n\n".join(s["texte"]) + "\n\nPannes fréquentes : " + " ; ".join(s["pannes"]) + ".\n\nCommunes : " + ", ".join(f"{c['nom']} ({c['cp'][0]})" for c in COMMUNES if c["secteur"] == s["id"]) + ".\n\n" for s in SECTEURS)
+    t += "## Conseils\n\n" + "".join(f"### {x['titre']}\n\n{x['chapo']}\n\n" + "".join(f"#### {h}\n\n" + "".join(p + "\n\n" for p in ps) + (pts(l) + "\n" if l else "") for h, ps, l in x["sections"]) for x in GUIDES)
+    t += "## Questions fréquentes\n\n" + "".join(f"### {a}\n\n" + qr(l) for a, l in FAQ)
+    (ROOT / "llms-full.txt").write_text(t.rstrip() + "\n")
+
+def main():
+    for d in ("plombier", "zones-intervention"): shutil.rmtree(ROOT / d, ignore_errors=True)
+    accueil(); urgence(); prestations(); tarifs(); zones(); entreprise(); realisations(); conseils(); simples()
+    for s in SERVICES: service(s)
+    for s in SECTEURS: secteur(s)
+    for c in COMMUNES: commune(c)
+    if SITE:
+        (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{DATE}</lastmod></url>\n" for p, i in PAGES if i) + "</urlset>\n")
+    robots(); llms()
+    print(len(PAGES), "pages,", sum(i for _, i in PAGES), "indexables")
+
+if __name__ == "__main__": main()

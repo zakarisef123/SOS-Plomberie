@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" role="img" aria-label="SOS Plomberie Finistère">
+  <path d="M34 25 4 12v12l30 5zM34 32 4 33v12l30-9z" fill="#F2B632"/>
+  <path d="M58 53h20c17 0 26 9 26 25v4H88v-3c0-7-3-10-10-10H58z" fill="#F3F8F8"/>
+  <rect x="83" y="80" width="26" height="8" rx="2.5" fill="#F3F8F8"/>
+  <path d="M96 90c4 5.500 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C89.500 98 92 95.500 96 90z" fill="#5FD3BD"/>
+  <path d="M34 46h26l6 64H28z" fill="#0B2E29"/>
+  <path d="M34 46h26l1.300 14H32.700zM31.400 74h31.200l1.300 14H30.100zM28.800 102h36.400l.8 8H28z" fill="#EE5333"/>
+  <path d="M34 46h26l6 64H28z" fill="none" stroke="#F3F8F8" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="28" y="38" width="38" height="8" rx="2.500" fill="#F3F8F8"/>
+  <path d="M37 21h20v17H37z" fill="#F2B632" stroke="#F3F8F8" stroke-width="4"/>
+  <path d="M47 21v17" stroke="#F3F8F8" stroke-width="3"/>
+  <path d="M33 21c1-8 7-12 14-12s13 4 14 12z" fill="#EE5333" stroke="#F3F8F8" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M47 9V3" stroke="#F3F8F8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M6 113c9.700-8 19.300-8 29 0s19.300 8 29 0 19.300-8 29 0 19.300 8 29 0" fill="none" stroke="#F3F8F8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M20 124c7.300-5 14.700-5 22 0s14.700 5 22 0 14.700-5 22 0 14.700 5 22 0" fill="none" stroke="#5FD3BD" stroke-width="5" stroke-linecap="round"/>
+</svg>
