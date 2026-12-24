@@ -69,9 +69,10 @@ def prix(s, long=False):
 def appel(txt=None, cls="btn btn--sos"):
     return f'<a class="{cls}" href="{TEL_LIEN}">{ico("phone")}<span>{txt or TEL_AFFICHE}</span></a>'
 WA_LOGO = '<img class="wa" src="/assets/whatsapp.svg" alt="" width="256" height="258">'
-def whatsapp(txt="WhatsApp", cls="btn btn--clair"):
-    """Le message prérempli dépend de la page : page() remplace @WA@."""
-    return f'<a class="{cls}" href="https://wa.me/{WA_NUMERO}?text=@WA@" target="_blank" rel="noopener">{WA_LOGO}<span>{txt}</span></a>'
+def whatsapp(txt="WhatsApp", cls="btn btn--clair", service=""):
+    """Le message prérempli dépend de la page (page() remplace @WA@), ou de la prestation si elle est donnée."""
+    msg = quote(f"Bonjour, j'ai besoin d'un plombier dans le Finistère. Prestation : {service}.") if service else "@WA@"
+    return f'<a class="{cls}" href="https://wa.me/{WA_NUMERO}?text={msg}" target="_blank" rel="noopener">{WA_LOGO}<span>{txt}</span></a>'
 def devis(txt="Demander un devis gratuit", service="", commune="", cls="btn btn--clair"):
     q = "&".join(f"{k}={quote(v)}" for k, v in (("prestation", service), ("commune", commune)) if v)
     return f'<a class="{cls}" href="/contact/{"?" + q if q else ""}#demande">{txt}</a>'
@@ -202,7 +203,7 @@ def b_services_detail():
     """Accueil : une photo et une présentation complète par métier."""
     blocs = "".join(f"""<article class="metier" id="m-{s['slug']}"><a class="metier__i" href="/{s['slug']}/" tabindex="-1" aria-hidden="true">{img(s['photo'], "", "(min-width:1000px) 600px, 94vw")}</a>
 <div class="metier__t"><p class="metier__p"><b>{prix(s['slug'], True)}</b><span>{E(PRIX[s['slug']][1])}</span></p><h3><a href="/{s['slug']}/">{E(s['nom'])}</a></h3><p>{E(s['lead'])}</p>{ul(s['fait'])}
-<div class="actions">{devis("Devis gratuit", service=s['slug'], cls="btn btn--sos")}{lien(f"/{s['slug']}/", "Tout le détail")}</div></div></article>""" for s in SERVICES)
+<div class="actions">{appel()}{whatsapp(service=s['nom'])}{devis("Devis gratuit", service=s['slug'])}{lien(f"/{s['slug']}/", "Tout le détail")}</div></div></article>""" for s in SERVICES)
     sauts = "".join(f'<a href="#m-{s["slug"]}">{E(s["court"])}</a>' for s in SERVICES)
     return f"""<section class="bloc" id="prestations"><div class="cadre">{titre("Nos prestations en détail", "Sept métiers, de la fuite sous l'évier à la salle de bain complète. Les prix de départ sont affichés, le prix exact est annoncé avant les travaux.")}
 <nav class="sauts" aria-label="Aller à une prestation">{sauts}</nav><div class="metiers">{blocs}</div><p class="note">{E(PRIX_NOTE)} <a href="/tarifs/">Voir les tarifs</a></p></div></section>"""
