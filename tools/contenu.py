@@ -295,6 +295,29 @@ SECTEURS = [
   "pannes": ["Petites salles de bain à réaménager", "Remise en eau des maisons de vacances", "Assainissement individuel des maisons isolées"]},
 ]
 
+# ------------------------------------------------------------------ chaque commune, avec ses mots (voir local.py)
+LOCAL = {'pannes': {'epoque': ['Tuyaux de plusieurs époques à raccorder proprement', "Vannes d'arrêt bloquées et vieilles évacuations", 'Fuites sous la dalle ou dans le jardin', "Joints, chasses d'eau et groupes de sécurité"],
+  'immeuble': 'Fuites entre deux étages', 'mer': 'Robinets et raccords rongés par le sel', 'campagne': 'Tuyaux gelés dans un garage ou une dépendance'},
+ 'cas': ['une fuite', 'un WC bouché', 'un chauffe-eau en panne', 'un évier qui refoule', 'un robinet qui goutte'],
+ 'epoque': ['Les tuyaux y ont été refaits par morceaux, avec du cuivre, du PVC et parfois encore du plomb. Avant de réparer, on regarde ce qui est raccordé à quoi.',
+            "Beaucoup ont encore leurs premières évacuations et des vannes que personne n'a tournées depuis longtemps. On les essaie doucement avant de compter dessus.",
+            'Les canalisations passent souvent dans la dalle ou sous le jardin. Quand le compteur tourne sans raison, on cherche la fuite avant de casser.',
+            "L'installation est encore jeune. Les pannes viennent plutôt des joints, du groupe de sécurité ou d'un mécanisme de chasse, et la réparation est souvent courte."],
+ 'aussi': ["des réseaux refaits par morceaux, où l'on trouve parfois encore du plomb.", "des vannes d'origine qui ne ferment plus toujours.", 'des tuyaux dans la dalle, où une fuite se cherche avant de casser.', 'une installation récente, où un joint ou un mécanisme suffit souvent.'],
+ 'immeuble': "Il y a aussi beaucoup d'appartements. En cas de fuite, prévenez vite le voisin du dessous et le syndic : la colonne d'eau est commune, et il faut parfois la couper pour tout l'immeuble.",
+ 'mer': "Au bord de la mer, le sel ronge les robinets extérieurs, les colliers et les raccords. Et dans une maison fermée l'hiver, une petite fuite peut couler longtemps : coupez l'eau avant de partir."}
+# Accueil : un lieu et une phrase par secteur.
+ICI = {'vannes': "Dans le centre, les tuyaux font des détours derrière les pans de bois. On cherche la fuite avant d'ouvrir un mur.",
+ 'auray': "Près de la mer, le sel ronge les robinets du jardin. Et le chauffe-eau souffre quand toute la famille arrive l'été.",
+ 'lorient': "Dans les immeubles d'après-guerre, les colonnes d'eau ont souvent le même âge. Dans les pavillons, la fuite se cache sous le jardin.",
+ 'pontivy': "Vers Gourin, il gèle assez pour fendre un tuyau dans une grange. On répare, puis on isole pour l'hiver d'après.",
+ 'ploermel': "Au bord de l'Oust, l'eau peut remonter par la douche quand il pleut fort. Un clapet bien posé l'en empêche.",
+ 'questembert': 'Les maisons en pierre ont été agrandies par morceaux, et la tuyauterie aussi. On démêle tout ça et on vous explique.'}
+
+# L'artisan. À remplir : le bloc « Qui vient chez vous » apparaît tout seul sur l'accueil et la page de présentation.
+# "photo" est le nom d'une image de assets/img, déclarée dans data/images.json.
+ARTISAN = {"prenom": "", "commune": "", "depuis": "", "photo": "", "mot": ""}
+
 # ------------------------------------------------------------------ confiance
 TOUJOURS = [
     ("Le prix avant les travaux", "Le plombier regarde, explique ce qu'il a trouvé et donne un montant. Vous dites oui ou non."),
@@ -308,10 +331,10 @@ JAMAIS = ["Vous faire payer avant que le travail soit fait.", "Vous faire signer
           "Casser un mur sans vous avoir montré pourquoi.", "Remplacer un appareil qui se répare.",
           "Envoyer quelqu'un sans vous dire qui vient."]
 ETAPES = [
-    ("Vous appelez", "Vous décrivez la panne. Nous vous disons quoi couper tout de suite et quel délai nous pouvons tenir."),
-    ("Un plombier se déplace", "Nous envoyons le plombier disponible le plus proche et vous confirmons son arrivée."),
-    ("Il diagnostique et annonce le prix", "Vous savez ce qui est en panne et combien coûte la réparation avant qu'elle commence."),
-    ("Il répare et vous remet la facture", "Le travail est contrôlé avec vous. La facture est prête pour votre assurance."),
+    ('Vous appelez', 'Racontez-nous ce qui se passe, avec vos mots. On vous dit quoi couper tout de suite et quand on peut venir.'),
+    ('On vient chez vous', 'On vous donne une heure. Si on a du retard, on vous prévient.'),
+    ('On regarde et on vous dit le prix', "Vous savez ce qui est en panne et combien ça coûte. Si c'est non, on ne touche à rien."),
+    ('On répare et on nettoie', "On fait couler l'eau devant vous, on range, et vous avez la facture pour votre assurance."),
 ]
 CHANTIERS = [
     ("ch-sdb", "Salle de bain refaite entièrement", "Murs mis à nu, réseaux repris, puis douche ouverte, vasque suspendue et miroir éclairé.", "renovation-salle-de-bain"),
@@ -334,11 +357,11 @@ FAQ = [
     ("Répondez-vous le week-end ?", "Oui, 7 jours sur 7, soirée comprise."),
     ("Où se trouve mon robinet d'arrêt général ?", "Près du compteur : placard technique, cave, garage, sous l'évier ou dans un regard dehors. En appartement, il est parfois sur le palier. Notre guide vous aide à le trouver avant d'en avoir besoin."),
     ("Que faire en vous attendant ?", "Coupez l'eau, puis l'électricité si l'eau approche des prises. Épongez et prenez des photos. La page urgence donne les gestes pour chaque situation.")]),
- ("L'entreprise", [
-    ("Qui vient chez moi ?", "Un plombier de notre entreprise. Nous vous disons à l'avance qui vient et vers quelle heure."),
+ ("Qui sommes-nous", [
+    ("Qui vient chez moi ?", "Nous, pas un sous-traitant trouvé au dernier moment. On vous dit à l'avance qui vient et vers quelle heure."),
     ("Êtes-vous assurés ?", "Oui : assurance décennale et responsabilité civile professionnelle. Demandez l'attestation avant les travaux, c'est votre droit et nous vous l'envoyons."),
-    ("Intervenez-vous dans tout le Morbihan ?", "Oui, dans les 249 communes du département. Pour les îles, le délai dépend des bateaux et de la météo : appelez-nous pour en convenir."),
-    ("Et s'il y a un souci après ?", f"Vous rappelez le {TEL_AFFICHE}. L'entreprise suit l'intervention jusqu'au bout.")]),
+    ("Vous venez jusque chez moi ?", "Oui, partout dans le Morbihan, au bourg comme dans les villages. Pour les îles, tout dépend du bateau et de la météo : appelez, on cale une date ensemble."),
+    ("Et s'il y a un souci après ?", f"Vous rappelez le {TEL_AFFICHE}. C'est nous qui répondons, et c'est nous qui revenons.")]),
  ("Assurance", [
     ("Votre facture convient-elle à mon assureur ?", "Elle indique l'origine de la panne, les pièces et la main-d'œuvre. Nos factures ont déjà été prises en charge par de nombreux assureurs. La décision dépend toujours de votre contrat."),
     ("Quel délai pour déclarer un dégât des eaux ?", "Cinq jours ouvrés à partir du moment où vous l'avez constaté."),
