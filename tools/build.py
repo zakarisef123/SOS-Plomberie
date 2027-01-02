@@ -349,12 +349,12 @@ def b_form(h2="Dites-nous ce qui se passe", commune="", service=""):
 
 # ------------------------------------------------------------------ données structurées
 def ld_plombier(zone=None):
-    d = {"@type": "Plumber", "@id": SITE + "/#entreprise", "name": f"{MARQUE} Morbihan", "alternateName": MARQUE, "telephone": "+33675898305",
+    d = {"@type": "Plumber", "@id": SITE + "/#entreprise", "name": f"{MARQUE} Morbihan", "alternateName": MARQUE, "telephone": "+33630538835",
          "description": "Dépannage et travaux de plomberie dans tout le Morbihan, 7 jours sur 7.",
          "areaServed": [{"@type": "AdministrativeArea", "name": "Morbihan", "identifier": "56"}] + ([{"@type": "City", "name": zone["nom"], "postalCode": zone["cp"][0], "geo": {"@type": "GeoCoordinates", "latitude": zone["lat"], "longitude": zone["lon"]}}] if zone else []),
          "address": {"@type": "PostalAddress", "addressRegion": "Morbihan", "addressCountry": "FR"},
          "knowsAbout": [s["nom"] for s in SERVICES],
-         "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+33675898305", "areaServed": "FR", "availableLanguage": "fr"}, {"@type": "ContactPoint", "contactType": "customer service", "name": "WhatsApp", "telephone": "+" + WA_NUMERO, "url": f"https://wa.me/{WA_NUMERO}", "areaServed": "FR", "availableLanguage": "fr"}],
+         "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+33630538835", "areaServed": "FR", "availableLanguage": "fr"}, {"@type": "ContactPoint", "contactType": "customer service", "name": "WhatsApp", "telephone": "+" + WA_NUMERO, "url": f"https://wa.me/{WA_NUMERO}", "areaServed": "FR", "availableLanguage": "fr"}],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Travaux de plomberie", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["nom"], **({"url": f"{SITE}/{s['slug']}/"} if SITE else {})}} for s in SERVICES]}}
     if SOCIETE: d |= {"legalName": SOCIETE, "identifier": {"@type": "PropertyValue", "propertyID": "SIRET", "value": SIRET.replace(" ", "")}}
     if SITE: d |= {"url": SITE + "/", "logo": SITE + "/icone-512.png", "image": SITE + "/partage.jpg"}
